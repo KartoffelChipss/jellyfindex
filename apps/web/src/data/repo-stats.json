@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T10:59:12.217Z",
+  "generatedAt": "2026-11-29T11:07:12.162Z",
   "entries": {
     "clients/afinity": {
       "repo": "MakD/AFinity",
@@ -15,25 +15,25 @@
     },
     "clients/jellycon": {
       "repo": "jellyfin/jellycon",
-      "stars": 572,
+      "stars": 573,
       "lastActivity": "2026-11-22T19:10:40Z",
       "isArchived": false
     },
     "clients/jellyfin-android": {
       "repo": "jellyfin/jellyfin-android",
-      "stars": 2887,
-      "lastActivity": "2026-11-21T18:22:45Z",
+      "stars": 2891,
+      "lastActivity": "2026-11-28T21:01:18Z",
       "isArchived": false
     },
     "clients/jellyfin-androidtv": {
       "repo": "jellyfin/jellyfin-androidtv",
-      "stars": 4773,
-      "lastActivity": "2026-11-28T10:49:46Z",
+      "stars": 4775,
+      "lastActivity": "2026-11-29T02:09:08Z",
       "isArchived": false
     },
     "clients/jellyfin-desktop": {
       "repo": "jellyfin/jellyfin-media-player",
-      "stars": 6091,
+      "stars": 6096,
       "lastActivity": "2026-11-20T20:47:05Z",
       "isArchived": false
     },
@@ -45,13 +45,13 @@
     },
     "clients/jellyfin-kodi": {
       "repo": "jellyfin/jellyfin-kodi",
-      "stars": 1159,
-      "lastActivity": "2026-11-24T12:24:30Z",
+      "stars": 1160,
+      "lastActivity": "2026-11-28T14:37:32Z",
       "isArchived": false
     },
     "clients/jellyfin-mpv-shim": {
       "repo": "jellyfin/jellyfin-mpv-shim",
-      "stars": 2632,
+      "stars": 2633,
       "lastActivity": "2026-11-28T10:09:36Z",
       "isArchived": false
     },
@@ -75,7 +75,7 @@
     },
     "clients/jellyfin-webos": {
       "repo": "jellyfin/jellyfin-webos",
-      "stars": 891,
+      "stars": 893,
       "lastActivity": "2026-11-11T13:10:14Z",
       "isArchived": false
     },
@@ -87,8 +87,8 @@
     },
     "clients/moonfin": {
       "repo": "Moonfin-Client/Moonfin-Core",
-      "stars": 1194,
-      "lastActivity": "2026-11-28T10:10:56Z",
+      "stars": 1209,
+      "lastActivity": "2026-11-29T04:14:47Z",
       "isArchived": false
     },
     "clients/pelagica": {
@@ -99,13 +99,13 @@
     },
     "clients/streamyfin": {
       "repo": "streamyfin/streamyfin",
-      "stars": 5393,
+      "stars": 5395,
       "lastActivity": "2026-11-27T18:02:35Z",
       "isArchived": false
     },
     "clients/swiftfin": {
       "repo": "jellyfin/Swiftfin",
-      "stars": 4309,
+      "stars": 4311,
       "lastActivity": "2026-11-28T01:40:28Z",
       "isArchived": false
     },
@@ -117,13 +117,13 @@
     },
     "clients/switchfin": {
       "repo": "dragonflylee/switchfin",
-      "stars": 913,
+      "stars": 915,
       "lastActivity": "2026-11-26T14:59:00Z",
       "isArchived": false
     },
     "plugins/file-transformation": {
       "repo": "IAmParadox27/jellyfin-plugin-file-transformation",
-      "stars": 592,
+      "stars": 593,
       "lastActivity": "2026-09-08T09:02:53Z",
       "isArchived": false
     },
@@ -141,8 +141,8 @@
     },
     "plugins/moonbase": {
       "repo": "Moonfin-Client/Plugin",
-      "stars": 492,
-      "lastActivity": "2026-11-25T16:26:22Z",
+      "stars": 494,
+      "lastActivity": "2026-11-28T22:13:34Z",
       "isArchived": false
     },
     "plugins/pelagica-jellyfin-plugin": {
@@ -177,7 +177,7 @@
     },
     "themes/elegantfin": {
       "repo": "lscambo13/ElegantFin",
-      "stars": 2288,
+      "stars": 2291,
       "lastActivity": "2026-11-27T18:02:37Z",
       "isArchived": false
     },
@@ -208,7 +208,7 @@
     "themes/infinitv": {
       "repo": "buesche87/infinitv",
       "stars": 22,
-      "lastActivity": "2026-10-02T19:19:15Z",
+      "lastActivity": "2026-11-28T22:32:15Z",
       "isArchived": false
     },
     "themes/jamfin": {
@@ -225,7 +225,7 @@
     },
     "themes/neutralfin": {
       "repo": "KartoffelChipss/NeutralFin",
-      "stars": 102,
+      "stars": 103,
       "lastActivity": "2026-09-15T15:31:29Z",
       "isArchived": false
     },
@@ -237,7 +237,7 @@
     },
     "themes/ultrachromic": {
       "repo": "CTalvio/Ultrachromic",
-      "stars": 1009,
+      "stars": 1008,
       "lastActivity": "2026-10-02T19:40:18Z",
       "isArchived": false
     },
