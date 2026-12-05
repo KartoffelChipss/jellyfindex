@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T03:39:37.124Z",
+  "generatedAt": "2026-12-05T11:16:39.810Z",
   "count": 15,
   "themes": [
     {
@@ -63,7 +63,7 @@
       ],
       "repoStats": {
         "repo": "AumGupta/abyss-jellyfin",
-        "stars": 880,
+        "stars": 882,
         "lastActivity": "2026-10-05T17:16:27Z",
         "isArchived": false
       }
@@ -179,7 +179,7 @@
       ],
       "repoStats": {
         "repo": "catppuccin/jellyfin",
-        "stars": 133,
+        "stars": 132,
         "lastActivity": "2026-09-11T11:37:31Z",
         "isArchived": false
       }
@@ -348,7 +348,7 @@
       ],
       "repoStats": {
         "repo": "tedhinklater/finimalism",
-        "stars": 470,
+        "stars": 471,
         "lastActivity": "2026-02-16T16:09:19Z",
         "isArchived": false
       }
@@ -680,7 +680,7 @@
       ],
       "repoStats": {
         "repo": "KartoffelChipss/NeutralFin",
-        "stars": 103,
+        "stars": 104,
         "lastActivity": "2026-09-15T15:31:29Z",
         "isArchived": false
       }
