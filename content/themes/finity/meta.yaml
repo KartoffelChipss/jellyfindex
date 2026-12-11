@@ -14,6 +14,7 @@ dateAdded: 2026-09-05
 dateCreated: 2025-05-14
 submittedBy: KartoffelChipss
 openSource: true
+abandoned: true
 license:
     name: GPL-3.0
     url: https://github.com/prism2001/finity/blob/main/LICENSE
