@@ -1,0 +1,62 @@
+name: Finamp
+logo: ./logo.webp
+developerName: Finamp Team
+developerGithub: finamp-app
+dateAdded: 2026-12-11
+dateCreated: 2020-08-31
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: MPL-2.0
+    url: https://github.com/finamp-app/finamp/blob/redesign/LICENSE
+shortDescription: A free, open-source Jellyfin music player for Android, iOS and desktop with gapless playback, offline downloads, lyrics, and adaptive theming.
+platforms:
+    - android
+    - ios
+    - windows
+    - macos
+    - linux
+mainPlatform: android
+pricing: free
+music: main
+links:
+    - type: github
+      url: https://github.com/finamp-app/finamp
+      sourcelink: true
+    - type: google-play
+      url: https://play.google.com/store/apps/details?id=com.unicornsonlsd.finamp
+    - type: app-store
+      url: https://apps.apple.com/us/app/finamp/id1574922594
+    - type: f-droid
+      url: https://f-droid.org/packages/com.unicornsonlsd.finamp/
+    - type: other
+      label: Flathub
+      url: https://flathub.org/en/apps/com.unicornsonlsd.finamp
+    - type: other
+      label: AUR
+      url: https://aur.archlinux.org/packages/finamp
+    - type: documentation
+      url: https://github.com/finamp-app/finamp/wiki
+    - type: discord
+      url: https://discord.gg/xh9SZ73jWk
+previewImages:
+    - image: ./preview-images/home.webp
+      title: Home
+    - image: ./preview-images/albums.webp
+      title: Albums
+    - image: ./preview-images/playlist.webp
+      title: Playlist
+    - image: ./preview-images/player.webp
+      title: Player
+    - image: ./preview-images/queue.webp
+      title: Queue
+    - image: ./preview-images/lyrics.webp
+      title: Lyrics
+    - image: ./preview-images/downloads.webp
+      title: Downloads
+features:
+    offline-download: true
+    gapless-playback: true
+    lyrics: true
+    android-auto: true
+    carplay: true
