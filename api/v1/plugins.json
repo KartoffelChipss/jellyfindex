@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T23:01:45.206Z",
+  "generatedAt": "2026-12-11T23:02:41.516Z",
   "count": 6,
   "plugins": [
     {
@@ -39,7 +39,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "IAmParadox27/jellyfin-plugin-file-transformation",
-        "stars": 601,
+        "stars": 602,
         "lastActivity": "2026-09-08T09:02:53Z",
         "isArchived": false
       }

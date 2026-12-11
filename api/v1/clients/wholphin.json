@@ -95,5 +95,10 @@
       "title": "Playlist"
     }
   ],
-  "repoStats": null
+  "repoStats": {
+    "repo": "damontecres/Wholphin",
+    "stars": 3500,
+    "lastActivity": "2026-12-10T16:20:35Z",
+    "isArchived": false
+  }
 }

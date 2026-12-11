@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T23:01:45.199Z",
+  "generatedAt": "2026-12-11T23:02:41.511Z",
   "count": 25,
   "clients": [
     {
@@ -93,7 +93,7 @@
       ],
       "repoStats": {
         "repo": "MakD/AFinity",
-        "stars": 288,
+        "stars": 289,
         "lastActivity": "2026-12-08T06:10:25Z",
         "isArchived": false
       }
@@ -279,7 +279,12 @@
           "title": "Downloads"
         }
       ],
-      "repoStats": null
+      "repoStats": {
+        "repo": "finamp-app/finamp",
+        "stars": 4664,
+        "lastActivity": "2026-12-05T20:44:23Z",
+        "isArchived": false
+      }
     },
     {
       "id": "findroid",
@@ -374,7 +379,12 @@
           "title": "Episode"
         }
       ],
-      "repoStats": null
+      "repoStats": {
+        "repo": "jarnedemeulemeester/findroid",
+        "stars": 4330,
+        "lastActivity": "2026-12-10T03:29:05Z",
+        "isArchived": false
+      }
     },
     {
       "id": "infuse",
@@ -664,8 +674,8 @@
       ],
       "repoStats": {
         "repo": "jellyfin/jellyfin-androidtv",
-        "stars": 4801,
-        "lastActivity": "2026-12-11T13:13:00Z",
+        "stars": 4802,
+        "lastActivity": "2026-12-11T22:10:55Z",
         "isArchived": false
       }
     },
@@ -726,8 +736,8 @@
       ],
       "repoStats": {
         "repo": "jellyfin/jellyfin-media-player",
-        "stars": 6159,
-        "lastActivity": "2026-12-11T17:07:02Z",
+        "stars": 6160,
+        "lastActivity": "2026-12-11T21:56:26Z",
         "isArchived": false
       }
     },
@@ -984,7 +994,7 @@
       ],
       "repoStats": {
         "repo": "jellyfin/jellyfin-roku",
-        "stars": 263,
+        "stars": 264,
         "lastActivity": "2026-12-11T12:37:51Z",
         "isArchived": false
       }
@@ -1399,8 +1409,8 @@
       ],
       "repoStats": {
         "repo": "Moonfin-Client/Moonfin-Core",
-        "stars": 1347,
-        "lastActivity": "2026-12-11T17:26:29Z",
+        "stars": 1349,
+        "lastActivity": "2026-12-11T18:51:55Z",
         "isArchived": false
       }
     },
@@ -2017,7 +2027,12 @@
           "title": "Playlist"
         }
       ],
-      "repoStats": null
+      "repoStats": {
+        "repo": "damontecres/Wholphin",
+        "stars": 3500,
+        "lastActivity": "2026-12-10T16:20:35Z",
+        "isArchived": false
+      }
     }
   ]
 }

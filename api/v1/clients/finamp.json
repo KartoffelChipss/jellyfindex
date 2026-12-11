@@ -106,5 +106,10 @@
       "title": "Downloads"
     }
   ],
-  "repoStats": null
+  "repoStats": {
+    "repo": "finamp-app/finamp",
+    "stars": 4664,
+    "lastActivity": "2026-12-05T20:44:23Z",
+    "isArchived": false
+  }
 }
