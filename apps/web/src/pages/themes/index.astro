@@ -4,23 +4,73 @@ import { Search } from 'lucide-react';
 import { ListFilters } from '@/components/ListFilters';
 import ThemeCard from '@/components/ThemeCard.astro';
 import { Input } from '@/components/ui/input';
+import ListSeoSection from '@/components/ListSeoSection.astro';
 import Layout from '@/layouts/Layout.astro';
 
 const entries = (await getCollection('themes')).sort(
     (a, b) => new Date(b.data.dateAdded).getTime() - new Date(a.data.dateAdded).getTime()
 );
-const defaultVisibleCount = entries.filter((entry) => !entry.data.abandoned).length;
+const activeEntries = entries.filter((entry) => !entry.data.abandoned);
+const defaultVisibleCount = activeEntries.length;
+
+const openSourceCount = activeEntries.filter((entry) => entry.data.openSource).length;
+
+const title = 'Jellyfin Themes — Custom Web UI Skins — jellyfindex';
+const description = `Browse ${defaultVisibleCount} custom Jellyfin themes to restyle the web interface. See screenshots, compare open-source options, and follow the installation steps.`;
+
+const faqs = [
+    {
+        question: 'What is a Jellyfin theme?',
+        answer: 'A Jellyfin theme is a set of custom styles, usually written in CSS, that changes how the Jellyfin web interface looks. Themes can change colors, fonts, layouts, and animations without modifying the server itself.',
+    },
+    {
+        question: 'How do I install a Jellyfin theme?',
+        answer: "Most themes are applied through a Custom CSS box, found in the dashboard under General → Branding or in your user settings under Display. Paste the theme's import line or stylesheet there, save, and refresh the page. Every theme page on jellyfindex includes its own installation instructions.",
+    },
+    {
+        question: 'Do Jellyfin themes work in the mobile and TV apps?',
+        answer: 'Custom CSS themes apply to the Jellyfin web interface, which includes the browser and any client that wraps the web UI. Native apps such as the ones for iOS or Android TV draw their own interface and do not use these themes. See the clients directory for apps with their own look.',
+    },
+    {
+        question: 'Are these themes free and open source?',
+        answer: `${openSourceCount} of the ${defaultVisibleCount} themes listed here are open source, and their license is shown on each theme page. Tick "Open source only" in the filters above to show just those.`,
+    },
+    {
+        question: 'Why are some themes hidden?',
+        answer: 'Themes that appear to be abandoned are hidden by default because they may break with newer Jellyfin versions. Untick "Hide abandoned" in the filters to see them anyway.',
+    },
+    {
+        question: 'How can I add my own Jellyfin theme?',
+        answer: 'jellyfindex is community-maintained. If a theme is missing, you can add it by opening a pull request on GitHub.',
+    },
+];
+
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Jellyfin themes',
+    description,
+    numberOfItems: activeEntries.length,
+    itemListElement: activeEntries.map((entry, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: entry.data.name,
+        url: new URL(`/themes/${entry.id}`, Astro.site).toString(),
+    })),
+};
 ---
 
-<Layout
-    title="Themes — jellyfindex"
-    description="A community-maintained directory of Jellyfin themes."
->
+<Layout title={title} description={description}>
+    <Fragment slot="head">
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+    </Fragment>
+
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <header class="mb-10 text-center">
-            <h1 class="font-heading text-4xl font-semibold tracking-tight">Themes</h1>
+            <h1 class="font-heading text-4xl font-semibold tracking-tight">Jellyfin Themes</h1>
             <p class="mx-auto mt-3 max-w-xl text-balance text-muted-foreground">
-                A community-maintained directory of Jellyfin themes.
+                A community-maintained directory of Jellyfin themes to give your web interface a new
+                look.
             </p>
         </header>
 
@@ -56,6 +106,30 @@ const defaultVisibleCount = entries.filter((entry) => !entry.data.abandoned).len
         <p id="empty-state" class="hidden py-16 text-center text-muted-foreground">
             No themes match your search.
         </p>
+
+        <ListSeoSection heading="Restyle Jellyfin with a custom theme" faqs={faqs}>
+            <p>
+                You do not have to stick with the look of Jellyfin's default web interface.
+                Community themes restyle the interface with new colors, layouts, typography, and
+                animations, from minimal dark designs to pastel palettes and interfaces inspired by
+                other media apps. jellyfindex lists {defaultVisibleCount} Jellyfin themes, {
+                    openSourceCount === defaultVisibleCount
+                        ? 'all of them open source'
+                        : `${openSourceCount} of them open source`
+                }.
+            </p>
+            <p>
+                Every theme page shows preview screenshots, the license, the developer, and
+                installation instructions, so you can compare how a theme looks before you apply it
+                to your server. Most themes only need a short snippet pasted into a custom CSS box
+                in Jellyfin's settings.
+            </p>
+            <p>
+                Themes change the web interface only. If you want a different experience on your
+                phone or TV, take a look at the <a href="/clients">Jellyfin clients</a> directory, or
+                add functionality to your server with <a href="/plugins">Jellyfin plugins</a>.
+            </p>
+        </ListSeoSection>
     </div>
 </Layout>
 

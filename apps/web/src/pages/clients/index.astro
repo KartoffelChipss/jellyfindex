@@ -4,23 +4,92 @@ import { Search } from 'lucide-react';
 import { ListFilters } from '@/components/ListFilters';
 import ClientCard from '@/components/ClientCard.astro';
 import { Input } from '@/components/ui/input';
+import ListSeoSection from '@/components/ListSeoSection.astro';
 import Layout from '@/layouts/Layout.astro';
+import { ALL_PLATFORMS, labelForPlatform, type Platform } from '@jellyfindex/schema';
 
 const entries = (await getCollection('clients')).sort(
     (a, b) => new Date(b.data.dateAdded).getTime() - new Date(a.data.dateAdded).getTime()
 );
-const defaultVisibleCount = entries.filter((entry) => !entry.data.abandoned).length;
+const activeEntries = entries.filter((entry) => !entry.data.abandoned);
+const defaultVisibleCount = activeEntries.length;
+
+const officialClients = activeEntries.filter((entry) => entry.data.official);
+const openSourceCount = activeEntries.filter((entry) => entry.data.openSource).length;
+const paidCount = activeEntries.filter((entry) => entry.data.pricing !== 'free').length;
+
+const platformCounts = (ALL_PLATFORMS as Platform[])
+    .map((platform) => ({
+        platform,
+        label: labelForPlatform(platform),
+        count: activeEntries.filter((entry) => entry.data.platforms.includes(platform)).length,
+    }))
+    .filter(({ count }) => count > 0)
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+
+const PREFERRED_PLATFORMS = ['android', 'ios', 'androidtv', 'windows', 'macos', 'linux'];
+const highlightedPlatformLabels = (
+    PREFERRED_PLATFORMS.filter((platform) =>
+        platformCounts.some((entry) => entry.platform === platform)
+    ) as Platform[]
+).map((platform) => labelForPlatform(platform));
+
+const title = 'Jellyfin Clients & Apps for Every Platform — jellyfindex';
+const description = `Compare ${defaultVisibleCount} Jellyfin clients and apps for ${highlightedPlatformLabels.join(', ')} and more. Filter by license and features to find your app.`;
+
+const faqs = [
+    {
+        question: 'What is a Jellyfin client?',
+        answer: 'A Jellyfin client is the app or interface you use to browse and play media from your Jellyfin server. The server stores your library and streams it, and clients run on your phone, TV, computer, or game console and connect to the server over your home network or the internet.',
+    },
+    {
+        question: 'Which Jellyfin client should I use?',
+        answer: `Start with the device you want to watch on, then compare playback features such as direct play, hardware decoding, and subtitle support. The platform pages list only the clients that run on a given device, and the official clients${officialClients.length > 0 ? ` (${officialClients.length} listed here)` : ''} are a safe starting point because they are maintained by the Jellyfin project.`,
+    },
+    {
+        question: 'Are Jellyfin clients free?',
+        answer: `Most are. ${defaultVisibleCount - paidCount} of the ${defaultVisibleCount} clients listed here are free to use, while ${paidCount} offer a subscription or a one-time purchase. The pricing is shown on each client's page.`,
+    },
+    {
+        question: 'Are these clients open source?',
+        answer: `${openSourceCount} of the ${defaultVisibleCount} listed clients are open source. Tick "Open source only" in the filters above to show only those. Each entry also links to its source code where it is public.`,
+    },
+    {
+        question: 'Why are some clients hidden?',
+        answer: 'Clients that appear to be abandoned are hidden by default because they may no longer work with current Jellyfin server versions. Untick "Hide abandoned" in the filters to see them anyway.',
+    },
+    {
+        question: 'How can I add a missing Jellyfin client?',
+        answer: 'jellyfindex is community-maintained. If a client is missing, you can add it by opening a pull request on GitHub.',
+    },
+];
+
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Jellyfin clients',
+    description,
+    numberOfItems: activeEntries.length,
+    itemListElement: activeEntries.map((entry, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: entry.data.name,
+        url: new URL(`/clients/${entry.id}`, Astro.site).toString(),
+    })),
+};
 ---
 
-<Layout
-    title="Clients — jellyfindex"
-    description="A community-maintained directory of Jellyfin clients."
->
+<Layout title={title} description={description}>
+    <Fragment slot="head">
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+    </Fragment>
+
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <header class="mb-10 text-center">
-            <h1 class="font-heading text-4xl font-semibold tracking-tight">Clients</h1>
+            <h1 class="font-heading text-4xl font-semibold tracking-tight">Jellyfin Clients</h1>
             <p class="mx-auto mt-3 max-w-xl text-balance text-muted-foreground">
-                A community-maintained directory of Jellyfin clients.
+                A community-maintained directory of Jellyfin clients and apps for phones, TVs,
+                desktops, and game consoles.
             </p>
         </header>
 
@@ -62,6 +131,55 @@ const defaultVisibleCount = entries.filter((entry) => !entry.data.abandoned).len
         <p id="empty-state" class="hidden py-16 text-center text-muted-foreground">
             No clients match your search.
         </p>
+
+        <ListSeoSection heading="Find the right Jellyfin client" faqs={faqs}>
+            <p>
+                Jellyfin is a free, open-source media server. It organizes your movies, shows,
+                music, and photos, but you watch them through a <strong>client</strong>: an app that
+                connects to your server and plays your library. jellyfindex lists {
+                    defaultVisibleCount
+                } Jellyfin clients covering {platformCounts.length} platforms, from the official Jellyfin
+                apps to community-built alternatives with their own interface, features, and playback
+                engines.
+            </p>
+            <p>
+                Every entry shows the supported platforms, whether the client is open source or
+                official, its pricing, and a short feature list, such as offline downloads, Quick
+                Connect, SyncPlay, and subtitle rendering. Open a client for screenshots,
+                installation instructions, and links to the project and its source code.
+            </p>
+            <p>
+                <strong>Browse by platform:</strong>{' '}
+                {
+                    platformCounts.map(({ platform, label, count }, index) => (
+                        <Fragment>
+                            {index > 0 && ', '}
+                            <a href={`/platforms/${platform}`}>
+                                {label} ({count})
+                            </a>
+                        </Fragment>
+                    ))
+                }.
+            </p>
+            {
+                officialClients.length > 0 && (
+                    <p>
+                        <strong>Official Jellyfin clients:</strong>{' '}
+                        {officialClients.map((entry, index) => (
+                            <Fragment>
+                                {index > 0 && ', '}
+                                <a href={`/clients/${entry.id}`}>{entry.data.name}</a>
+                            </Fragment>
+                        ))}
+                        .
+                    </p>
+                )
+            }
+            <p>
+                Looking to extend your server instead? Browse <a href="/plugins">Jellyfin plugins</a
+                > or restyle the web interface with a <a href="/themes">Jellyfin theme</a>.
+            </p>
+        </ListSeoSection>
     </div>
 </Layout>
 

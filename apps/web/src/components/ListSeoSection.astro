@@ -1,0 +1,39 @@
+---
+interface Props {
+    heading: string;
+    faqs?: { question: string; answer: string }[];
+}
+
+const { heading, faqs = [] } = Astro.props;
+---
+
+<section class="mt-16 border-t pt-10">
+    <div class="mx-auto max-w-3xl">
+        <h2 class="font-heading text-2xl font-semibold tracking-tight">{heading}</h2>
+        <div
+            class="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-foreground/80"
+        >
+            <slot />
+        </div>
+
+        {
+            faqs.length > 0 && (
+                <div class="mt-10">
+                    <h2 class="font-heading text-xl font-semibold tracking-tight">
+                        Frequently asked questions
+                    </h2>
+                    <dl class="mt-4 space-y-6">
+                        {faqs.map((faq) => (
+                            <div>
+                                <dt class="font-heading text-base font-medium">{faq.question}</dt>
+                                <dd class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                                    {faq.answer}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
+                </div>
+            )
+        }
+    </div>
+</section>

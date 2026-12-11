@@ -4,23 +4,98 @@ import { Search } from 'lucide-react';
 import { ListFilters } from '@/components/ListFilters';
 import PluginCard from '@/components/PluginCard.astro';
 import { Input } from '@/components/ui/input';
+import ListSeoSection from '@/components/ListSeoSection.astro';
 import Layout from '@/layouts/Layout.astro';
+import { PLUGIN_CATEGORIES, labelForPluginCategory } from '@jellyfindex/schema';
 
 const entries = (await getCollection('plugins')).sort(
     (a, b) => new Date(b.data.dateAdded).getTime() - new Date(a.data.dateAdded).getTime()
 );
-const defaultVisibleCount = entries.filter((entry) => !entry.data.abandoned).length;
+const activeEntries = entries.filter((entry) => !entry.data.abandoned);
+const defaultVisibleCount = activeEntries.length;
+
+const openSourceCount = activeEntries.filter((entry) => entry.data.openSource).length;
+const officialCount = activeEntries.filter((entry) => entry.data.official).length;
+
+const categoryCounts = Object.keys(PLUGIN_CATEGORIES)
+    .map((category) => ({
+        category,
+        label: labelForPluginCategory(category),
+        count: activeEntries.filter((entry) => entry.data.categories.includes(category)).length,
+    }))
+    .filter(({ count }) => count > 0)
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+
+const PREFERRED_CATEGORIES = [
+    'metadata',
+    'library',
+    'integrations',
+    'notifications',
+    'authentication',
+    'automation',
+];
+const highlightedCategories = PREFERRED_CATEGORIES.filter((category) =>
+    categoryCounts.some((entry) => entry.category === category)
+)
+    .slice(0, 4)
+    .map((category) => labelForPluginCategory(category).toLowerCase());
+
+const title = 'Jellyfin Plugins — Server Add-ons Directory — jellyfindex';
+const description = `Browse ${defaultVisibleCount} Jellyfin server plugins for ${highlightedCategories.length > 0 ? `${highlightedCategories.join(', ')}, and more` : 'extending your media server'}. Compare features, licenses, and installation steps.`;
+
+const faqs = [
+    {
+        question: 'What are Jellyfin plugins?',
+        answer: 'Jellyfin plugins are add-ons that run on your Jellyfin server and extend what it can do, for example by adding metadata sources, new library features, authentication methods, notifications, or integrations with other services.',
+    },
+    {
+        question: 'How do I install a Jellyfin plugin?',
+        answer: 'Most plugins are installed from the Jellyfin dashboard: add the plugin repository under Plugins → Repositories, install the plugin from the Catalog tab, and restart the server. Some plugins are installed manually instead. Every plugin page on jellyfindex includes its own installation instructions.',
+    },
+    {
+        question: 'Do plugins work with every Jellyfin client?',
+        answer: 'Plugins run on the server, so they apply to all clients that connect to it. However, features that need interface support only show up in clients that implement them, and some plugins are built to work together with a specific client. Plugin pages list related clients where that is the case.',
+    },
+    {
+        question: 'Are Jellyfin plugins safe to install?',
+        answer: `Plugins run with access to your server, so only install ones you trust. ${openSourceCount} of the ${defaultVisibleCount} plugins listed here are open source, which means their code can be reviewed. Use the "Open source only" filter to show just those, and check the minimum Jellyfin version on the plugin page before installing.`,
+    },
+    {
+        question: 'Why are some plugins hidden?',
+        answer: 'Plugins that appear to be abandoned are hidden by default because they may no longer work with current Jellyfin server versions. Untick "Hide abandoned" in the filters to see them anyway.',
+    },
+    {
+        question: 'How can I add a missing Jellyfin plugin?',
+        answer: 'jellyfindex is community-maintained. If a plugin is missing, you can add it by opening a pull request on GitHub.',
+    },
+];
+
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Jellyfin plugins',
+    description,
+    numberOfItems: activeEntries.length,
+    itemListElement: activeEntries.map((entry, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: entry.data.name,
+        url: new URL(`/plugins/${entry.id}`, Astro.site).toString(),
+    })),
+};
 ---
 
-<Layout
-    title="Plugins — jellyfindex"
-    description="A community-maintained directory of Jellyfin server plugins."
->
+<Layout title={title} description={description}>
+    <Fragment slot="head">
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+    </Fragment>
+
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <header class="mb-10 text-center">
-            <h1 class="font-heading text-4xl font-semibold tracking-tight">Plugins</h1>
+            <h1 class="font-heading text-4xl font-semibold tracking-tight">Jellyfin Plugins</h1>
             <p class="mx-auto mt-3 max-w-xl text-balance text-muted-foreground">
-                A community-maintained directory of Jellyfin server plugins.
+                A community-maintained directory of Jellyfin server plugins that add metadata,
+                integrations, and new features to your media server.
             </p>
         </header>
 
@@ -56,6 +131,36 @@ const defaultVisibleCount = entries.filter((entry) => !entry.data.abandoned).len
         <p id="empty-state" class="hidden py-16 text-center text-muted-foreground">
             No plugins match your search.
         </p>
+
+        <ListSeoSection heading="Extend your Jellyfin server with plugins" faqs={faqs}>
+            <p>
+                Plugins are the main way to customize a Jellyfin server beyond its built-in
+                features. They can fetch metadata from additional sources, reorganize your home
+                screen, connect Jellyfin to other services, send notifications, or change how users
+                sign in. jellyfindex lists {defaultVisibleCount} Jellyfin plugins{
+                    officialCount > 0 ? `, ${officialCount} of them official` : ''
+                }, {
+                    openSourceCount === defaultVisibleCount
+                        ? 'all of them open source'
+                        : `${openSourceCount} of them open source`
+                }.
+            </p>
+            <p>
+                Each plugin page shows what the plugin does, which categories it belongs to, the
+                minimum Jellyfin server version, any other plugins it requires, and step-by-step
+                installation instructions. Where a plugin is built to work with a specific app, the
+                related <a href="/clients">Jellyfin clients</a> are linked as well.
+            </p>
+            <p>
+                <strong>Plugin categories:</strong>{' '}
+                {categoryCounts.map(({ label, count }) => `${label} (${count})`).join(', ')}.
+            </p>
+            <p>
+                Want to change how Jellyfin looks instead? Have a look at our collection of <a
+                    href="/themes">Jellyfin themes</a
+                >.
+            </p>
+        </ListSeoSection>
     </div>
 </Layout>
 
