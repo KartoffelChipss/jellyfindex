@@ -9,6 +9,7 @@ import GitHubIcon from '@/components/icons/GitHub.astro';
 import { buttonVariants } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Layout from '@/layouts/Layout.astro';
+import { ALL_PLATFORMS, labelForPlatform, type Platform } from '@jellyfindex/schema';
 
 const REPO_URL =
     'https://github.com/KartoffelChipss/jellyfindex?tab=contributing-ov-file#contributing-to-jellyfindex';
@@ -28,17 +29,62 @@ const latest = [
             new Date(b.entry.data.dateAdded).getTime() - new Date(a.entry.data.dateAdded).getTime()
     )
     .slice(0, 6);
+
+const activeClients = clients.filter((entry) => !entry.data.abandoned);
+const activePlugins = plugins.filter((entry) => !entry.data.abandoned);
+const activeThemes = themes.filter((entry) => !entry.data.abandoned);
+
+const PREFERRED_PLATFORMS = ['android', 'ios', 'androidtv', 'windows', 'macos', 'linux'];
+const highlightedPlatformLabels = (PREFERRED_PLATFORMS as Platform[])
+    .filter(
+        (platform) =>
+            (ALL_PLATFORMS as readonly string[]).includes(platform) &&
+            activeClients.some((entry) => entry.data.platforms.includes(platform))
+    )
+    .map((platform) => labelForPlatform(platform));
+
+const title = 'Jellyfin Clients, Plugins & Themes Directory — jellyfindex';
+const description = `Browse ${activeClients.length} Jellyfin clients, ${activePlugins.length} plugins, and ${activeThemes.length} themes for ${highlightedPlatformLabels.join(', ')}, and more. A community-maintained directory.`;
+
+const siteUrl = new URL('/', Astro.site).toString();
+
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'WebSite',
+            '@id': `${siteUrl}#website`,
+            url: siteUrl,
+            name: 'jellyfindex',
+            description,
+            inLanguage: 'en',
+            publisher: { '@id': `${siteUrl}#organization` },
+        },
+        {
+            '@type': 'Organization',
+            '@id': `${siteUrl}#organization`,
+            name: 'jellyfindex',
+            url: siteUrl,
+            logo: new URL('/favicons/favicon-512x512.png', Astro.site).toString(),
+            sameAs: ['https://github.com/KartoffelChipss/jellyfindex'],
+        },
+    ],
+};
 ---
 
-<Layout>
+<Layout title={title} description={description}>
+    <Fragment slot="head">
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+    </Fragment>
+
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <section class="pt-16 pb-14 text-center sm:pt-24 sm:pb-20">
             <h1 class="font-heading text-4xl font-semibold tracking-tight sm:text-6xl">
-                jellyfindex
+                Find Jellyfin clients, plugins, and themes
             </h1>
             <p class="mx-auto mt-4 max-w-2xl text-balance text-lg text-muted-foreground">
-                Find the Jellyfin client, plugin, or theme that fits your setup. A
-                community-maintained directory covering every platform Jellyfin runs on.
+                jellyfindex is a community-maintained directory that helps you pick the right
+                Jellyfin setup, covering every platform Jellyfin runs on.
             </p>
             <p class="mt-6 text-sm text-muted-foreground">
                 {clients.length} client{clients.length === 1 ? '' : 's'} · {plugins.length} plugin{
