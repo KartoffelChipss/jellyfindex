@@ -1,0 +1,99 @@
+{
+  "id": "wholphin",
+  "url": "https://jellyfindex.com/clients/wholphin",
+  "name": "Wholphin",
+  "developerName": "damontecres",
+  "developerGithub": "damontecres",
+  "dateAdded": "2026-12-11T00:00:00.000Z",
+  "dateCreated": "2025-09-20T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "GPL-2.0",
+    "url": "https://github.com/damontecres/Wholphin/blob/main/LICENSE"
+  },
+  "shortDescription": "An open-source Android TV and Fire TV client for Jellyfin with a Plex-inspired UI, ExoPlayer and MPV playback, and Seerr integration.",
+  "description": "Wholphin is an open-source Android TV client for Jellyfin that aims to provide a different app UI inspired by Plex, which makes it a good fit for people migrating from Plex to Jellyfin. It is not a fork of the official client: the user interface and controls were written completely from scratch.\n\nPlayback works with either ExoPlayer, with optional extra audio, SSA/ASS and AV1 software decoding, or MPV, which can direct play practically anything and has great SSA/ASS subtitle support. Controls follow the Plex style: D-Pad left/right seeks, and chapters and the queue are quickly reachable during playback.\n\n## Features\n\n- **Customizable home page:** Use poster or thumb images, show or hide titles, and add, remove or re-order different types of rows. Continue Watching and Next Up can be combined into a single row, and collections, playlists, favorites, genres and studios can be pinned.\n- **Navigation drawer:** Quick access to libraries, favorites, search and settings from almost anywhere in the app.\n- **Library display options:** Choose image types and sizes, grid or list layouts, and play theme music when available.\n- **Seerr integration:** Discover new movies and TV shows and request them from within the app. Only available when installed from GitHub or the Play Store.\n- **Subtitles:** Customize the style of plain text subtitles with separate HDR settings, and search and download subtitles (requires a compatible server plugin such as OpenSubtitles).\n- **Live TV & DVR, music and music videos.**\n- **Trickplay:** Video previews while seeking, with the playback position subtly shown along the bottom of the screen.\n- **Cinema mode / pre-roll intros** (requires a compatible server plugin such as Intros).\n- **Auto play next episode** with pass out protection.\n- **Refresh rate and resolution switching** on supported displays.\n- **Profiles:** Protect user profile switches with a PIN code or require a server login, and change the interface language per user.\n- **Themes and screensaver:** Multiple app color themes, plus in-app and Android OS screensaver support.\n\n## Compatibility\n\nRequires Android 6+ (or Fire TV OS 6+) and Jellyfin server 10.10.x or 10.11.x (primarily tested on 10.11).",
+  "platforms": [
+    "androidtv",
+    "fireos"
+  ],
+  "mainPlatform": "androidtv",
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "pricing": "free",
+  "music": "supported",
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/damontecres/Wholphin"
+    },
+    {
+      "type": "google-play",
+      "url": "https://play.google.com/store/apps/details?id=com.github.damontecres.wholphin"
+    },
+    {
+      "type": "other",
+      "url": "https://www.amazon.com/gp/product/B0G8RQQR9T/ref=mas_pm_wholphin",
+      "label": "Amazon Appstore"
+    },
+    {
+      "type": "translations",
+      "url": "https://translate.codeberg.org/engage/wholphin/",
+      "label": "Help translate"
+    },
+    {
+      "type": "donation",
+      "url": "https://buymeacoffee.com/damontecres"
+    }
+  ],
+  "installationInstructions": {
+    "androidtv": "Installing from Google Play is the fastest way to get Wholphin on Android TV.\n\nIf you prefer to sideload it:\n\n1. Enable installing apps from \"unknown sources\" on your device.\n2. Install the APK from the [latest release](https://github.com/damontecres/Wholphin/releases/latest) using one of these options:\n    - Install a browser app such as Downloader and use short code `8668671` or the URL http://aftv.news/8668671.\n    - Put the APK on an SD card, USB stick or network share and open it with a file manager app from the Play Store (e.g. FX File Explorer). The preinstalled file manager will probably not work.\n    - Use \"Send files to TV\" from the Play Store on your phone and TV.\n    - (Expert) Use ADB to install the APK from your computer.\n\nAfter the initial install, the app automatically checks for updates, which can be installed in the settings. If you installed from the Play Store, the store handles updates instead.",
+    "fireos": "Installing from the [Amazon Appstore](https://www.amazon.com/gp/product/B0G8RQQR9T/ref=mas_pm_wholphin) is the fastest way to get Wholphin on Fire TV.\n\nIf you prefer to sideload it:\n\n1. [Enable installing apps from unknown sources](https://www.aftvnews.com/how-to-enable-apps-from-unknown-sources-on-an-amazon-fire-tv-or-fire-tv-stick/) on your Fire TV.\n2. Install a browser app such as Downloader and use it to get the [latest APK](https://github.com/damontecres/Wholphin/releases/latest) with short code `8668671` or the URL http://aftv.news/8668671.\n\nAfter the initial install, the app automatically checks for updates, which can be installed in the settings. If you installed from the Amazon Appstore, the store handles updates instead."
+  },
+  "features": {
+    "direct-play": true,
+    "trickplay": true,
+    "pgs-ass-subtitles": true,
+    "external-subtitles": true,
+    "live-tv-dvr": true,
+    "seerr-integration": true,
+    "user-profiles": true
+  },
+  "relatedPlugins": [],
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.CXc0MLGG_1UAr9i.webp",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/home.OJDsjpIB_1EIdYt.webp",
+      "title": "Home"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/custom-home.DDTt9nnv_1Pu9YC.webp",
+      "title": "Customized home page"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/library.B1h-ofTJ_mbvnK.webp",
+      "title": "Movie library"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/movie.gk7lphlT_Z14uyf4.webp",
+      "title": "Movie"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/series.CLhxBo2W_Yawv8.webp",
+      "title": "Series"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/genres.BIxLKxiS_Z1F1sJV.webp",
+      "title": "Genres"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/playlist.Q0ltD2Lk_2m1gOo.webp",
+      "title": "Playlist"
+    }
+  ],
+  "repoStats": null
+}

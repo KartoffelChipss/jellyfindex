@@ -1,0 +1,110 @@
+{
+  "id": "finamp",
+  "url": "https://jellyfindex.com/clients/finamp",
+  "name": "Finamp",
+  "developerName": "Finamp Team",
+  "developerGithub": "finamp-app",
+  "dateAdded": "2026-12-11T00:00:00.000Z",
+  "dateCreated": "2020-08-31T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "MPL-2.0",
+    "url": "https://github.com/finamp-app/finamp/blob/redesign/LICENSE"
+  },
+  "shortDescription": "A free, open-source Jellyfin music player for Android, iOS and desktop with gapless playback, offline downloads, lyrics, and adaptive theming.",
+  "description": "Finamp is a free, open-source music player for Jellyfin on Android, iOS and desktop. It streams the music you own from your server or downloads it for offline listening, with a modern design that adapts its colors to the current track and your device theme.\n\nIt is built for music first: gapless playback, a powerful queue with an advanced \"Next Up\" list, a dedicated home tab and library browsing, and time-synced lyrics. Finamp also respects your privacy and keeps your listening data between you and your server.\n\n## Features\n\n- **Gapless playback** between tracks.\n- **Offline downloads:** Download music to listen without a connection.\n- **Transcoded streaming:** Reduce mobile data usage by streaming at a lower bitrate.\n- **Dynamic colors:** The theme follows the current track and your device's colors, with light and dark modes.\n- **Lyrics:** Time-synced lyrics support.\n- **Volume normalization:** ReplayGain-style audio volume normalization.\n- **Android Auto and CarPlay** support.\n- **AudioMuse integration:** Sonic analysis for improved mixes.\n- **Listening tracking:** Reports playback through the Playback Reporting plugin, even when you were offline.\n\n## Compatibility\n\nRequires a Jellyfin server. Navidrome and Lyra also work but are not actively supported.",
+  "platforms": [
+    "android",
+    "ios",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "mainPlatform": "android",
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "pricing": "free",
+  "music": "main",
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/finamp-app/finamp",
+      "sourcelink": true
+    },
+    {
+      "type": "google-play",
+      "url": "https://play.google.com/store/apps/details?id=com.unicornsonlsd.finamp"
+    },
+    {
+      "type": "app-store",
+      "url": "https://apps.apple.com/us/app/finamp/id1574922594"
+    },
+    {
+      "type": "f-droid",
+      "url": "https://f-droid.org/packages/com.unicornsonlsd.finamp/"
+    },
+    {
+      "type": "other",
+      "url": "https://flathub.org/en/apps/com.unicornsonlsd.finamp",
+      "label": "Flathub"
+    },
+    {
+      "type": "other",
+      "url": "https://aur.archlinux.org/packages/finamp",
+      "label": "AUR"
+    },
+    {
+      "type": "documentation",
+      "url": "https://github.com/finamp-app/finamp/wiki"
+    },
+    {
+      "type": "discord",
+      "url": "https://discord.gg/xh9SZ73jWk"
+    }
+  ],
+  "installationInstructions": {},
+  "features": {
+    "offline-download": true,
+    "gapless-playback": true,
+    "lyrics": true,
+    "android-auto": true,
+    "carplay": true
+  },
+  "relatedPlugins": [],
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.DSnTnsdm_ZrusS0.webp",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/home.B0C5-KUE_Z1JlC0X.webp",
+      "title": "Home"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/albums.sLHKDO-t_Z1dwrBj.webp",
+      "title": "Albums"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/playlist.BxTBg6Cd_1PWKS9.webp",
+      "title": "Playlist"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/player.Ch2LNWMo_Z1jn8Gt.webp",
+      "title": "Player"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/queue.BearvJNe_Z1s66sS.webp",
+      "title": "Queue"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/lyrics.BEQP2r8v_Z1IRfAa.webp",
+      "title": "Lyrics"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/downloads.Cm4zZpo9_Z1epcfh.webp",
+      "title": "Downloads"
+    }
+  ],
+  "repoStats": null
+}
