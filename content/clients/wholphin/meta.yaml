@@ -1,0 +1,54 @@
+name: Wholphin
+logo: ./logo.webp
+developerName: damontecres
+developerGithub: damontecres
+dateAdded: 2026-12-11
+dateCreated: 2025-09-20
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: GPL-2.0
+    url: https://github.com/damontecres/Wholphin/blob/main/LICENSE
+shortDescription: An open-source Android TV and Fire TV client for Jellyfin with a Plex-inspired UI, ExoPlayer and MPV playback, and Seerr integration.
+platforms:
+    - androidtv
+    - fireos
+mainPlatform: androidtv
+pricing: free
+music: supported
+links:
+    - type: github
+      url: https://github.com/damontecres/Wholphin
+    - type: google-play
+      url: https://play.google.com/store/apps/details?id=com.github.damontecres.wholphin
+    - type: other
+      label: Amazon Appstore
+      url: https://www.amazon.com/gp/product/B0G8RQQR9T/ref=mas_pm_wholphin
+    - type: translations
+      url: https://translate.codeberg.org/engage/wholphin/
+      label: Help translate
+    - type: donation
+      url: https://buymeacoffee.com/damontecres
+previewImages:
+    - image: ./preview-images/home.webp
+      title: Home
+    - image: ./preview-images/custom-home.webp
+      title: Customized home page
+    - image: ./preview-images/library.webp
+      title: Movie library
+    - image: ./preview-images/movie.webp
+      title: Movie
+    - image: ./preview-images/series.webp
+      title: Series
+    - image: ./preview-images/genres.webp
+      title: Genres
+    - image: ./preview-images/playlist.webp
+      title: Playlist
+features:
+    direct-play: true
+    trickplay: true
+    pgs-ass-subtitles: true
+    external-subtitles: true
+    live-tv-dvr: true
+    seerr-integration: true
+    user-profiles: true
