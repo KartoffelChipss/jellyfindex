@@ -11,6 +11,7 @@ import {
 } from '@jellyfindex/schema';
 import ClientCard from '@/components/ClientCard.astro';
 import { Input } from '@/components/ui/input';
+import PlatformIcon from '@/components/PlatformIcon.astro';
 import Layout from '@/layouts/Layout.astro';
 
 export const getStaticPaths = (async () => {
@@ -77,6 +78,7 @@ const jsonLd = {
         </nav>
 
         <header class="mb-10 text-center">
+            <PlatformIcon platform={platform} class="mx-auto mb-4 size-10 text-muted-foreground" />
             <h1 class="font-heading text-4xl font-semibold tracking-tight">
                 Jellyfin clients for {label}
             </h1>
@@ -130,8 +132,9 @@ const jsonLd = {
                         {siblingPlatforms.map((p) => (
                             <a
                                 href={`/platforms/${p}`}
-                                class="rounded-lg border px-3 py-1.5 text-sm transition-colors hover:bg-muted/50"
+                                class="inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm transition-colors hover:bg-muted/50"
                             >
+                                <PlatformIcon platform={p} class="text-muted-foreground" />
                                 {labelForPlatform(p)}
                             </a>
                         ))}

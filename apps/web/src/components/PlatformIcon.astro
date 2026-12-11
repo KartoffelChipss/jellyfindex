@@ -1,0 +1,73 @@
+---
+import {
+    Box,
+    Gamepad2,
+    Glasses,
+    Globe,
+    Monitor,
+    Smartphone,
+    Terminal,
+    Tv,
+    Watch,
+} from 'lucide-react';
+import { categoryForPlatform, type Platform } from '@jellyfindex/schema';
+import Android from '@/components/icons/Android.astro';
+import Lg from '@/components/icons/Lg.astro';
+import Linux from '@/components/icons/Linux.astro';
+import Playstation from '@/components/icons/Playstation.astro';
+import Tizen from '@/components/icons/Tizen.astro';
+import Windows from '@/components/icons/Windows.astro';
+import Apple from '@/components/icons/Apple.astro';
+import NintendoSwitch from '@/components/icons/NintendoSwitch.astro';
+import Xbox from '@/components/icons/Xbox.astro';
+
+export interface Props {
+    platform: Platform;
+    class?: string;
+}
+
+const { platform, class: className } = Astro.props;
+
+const brandIcons: Record<string, any> = {
+    android: Android,
+    androidtv: Android,
+    windows: Windows,
+    linux: Linux,
+    tizen: Tizen,
+    webos: Lg,
+    playstation: Playstation,
+    macos: Apple,
+    ios: Apple,
+    tvos: Apple,
+    switch: NintendoSwitch,
+    'nintendo-switch': NintendoSwitch,
+    xbox: Xbox,
+};
+
+const lucideByPlatform: Record<string, any> = {
+    macos: Apple,
+    watchos: Apple,
+    web: Globe,
+    cli: Terminal,
+};
+const lucideByCategory: Record<string, any> = {
+    mobile: Smartphone,
+    desktop: Monitor,
+    tv: Tv,
+    console: Gamepad2,
+    wearable: Watch,
+    vr: Glasses,
+    other: Box,
+};
+
+const Brand = brandIcons[platform];
+const Lucide = lucideByPlatform[platform] ?? lucideByCategory[categoryForPlatform(platform)] ?? Box;
+---
+
+{
+    Brand ? (
+        <Brand class:list={['size-4 shrink-0', className]} aria-hidden="true" />
+    ) : (
+        <Lucide className={`size-4 shrink-0 ${className ?? ''}`} aria-hidden="true" />
+    )
+}
