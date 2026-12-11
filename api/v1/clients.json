@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T11:41:07.635Z",
+  "generatedAt": "2026-12-11T18:46:28.752Z",
   "count": 22,
   "clients": [
     {
@@ -93,7 +93,7 @@
       ],
       "repoStats": {
         "repo": "MakD/AFinity",
-        "stars": 287,
+        "stars": 288,
         "lastActivity": "2026-12-08T06:10:25Z",
         "isArchived": false
       }
@@ -296,7 +296,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "jellyfin/jellycon",
-        "stars": 577,
+        "stars": 578,
         "lastActivity": "2026-12-06T23:10:55Z",
         "isArchived": false
       }
@@ -372,7 +372,7 @@
       ],
       "repoStats": {
         "repo": "jellyfin/jellyfin-android",
-        "stars": 2913,
+        "stars": 2916,
         "lastActivity": "2026-12-09T22:01:50Z",
         "isArchived": false
       }
@@ -459,8 +459,8 @@
       ],
       "repoStats": {
         "repo": "jellyfin/jellyfin-androidtv",
-        "stars": 4800,
-        "lastActivity": "2026-12-09T22:01:41Z",
+        "stars": 4801,
+        "lastActivity": "2026-12-11T13:13:00Z",
         "isArchived": false
       }
     },
@@ -521,8 +521,8 @@
       ],
       "repoStats": {
         "repo": "jellyfin/jellyfin-media-player",
-        "stars": 6156,
-        "lastActivity": "2026-12-09T18:14:53Z",
+        "stars": 6159,
+        "lastActivity": "2026-12-11T17:07:02Z",
         "isArchived": false
       }
     },
@@ -779,8 +779,8 @@
       ],
       "repoStats": {
         "repo": "jellyfin/jellyfin-roku",
-        "stars": 262,
-        "lastActivity": "2026-12-10T16:10:55Z",
+        "stars": 263,
+        "lastActivity": "2026-12-11T12:37:51Z",
         "isArchived": false
       }
     },
@@ -833,7 +833,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "jellyfin/jellyfin-tizen",
-        "stars": 1776,
+        "stars": 1778,
         "lastActivity": "2025-10-24T13:59:32Z",
         "isArchived": false
       }
@@ -948,7 +948,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "jellyfin/jellyfin-webos",
-        "stars": 893,
+        "stars": 892,
         "lastActivity": "2026-11-11T13:10:14Z",
         "isArchived": false
       }
@@ -1194,8 +1194,8 @@
       ],
       "repoStats": {
         "repo": "Moonfin-Client/Moonfin-Core",
-        "stars": 1342,
-        "lastActivity": "2026-12-10T16:49:04Z",
+        "stars": 1347,
+        "lastActivity": "2026-12-11T17:26:29Z",
         "isArchived": false
       }
     },
@@ -1343,7 +1343,7 @@
       ],
       "repoStats": {
         "repo": "PelagicaApp/Pelagica",
-        "stars": 395,
+        "stars": 399,
         "lastActivity": "2026-11-17T16:23:24Z",
         "isArchived": false
       }
@@ -1442,8 +1442,8 @@
       ],
       "repoStats": {
         "repo": "streamyfin/streamyfin",
-        "stars": 5418,
-        "lastActivity": "2026-12-10T13:41:56Z",
+        "stars": 5423,
+        "lastActivity": "2026-12-11T17:37:04Z",
         "isArchived": false
       }
     },
@@ -1519,7 +1519,7 @@
       ],
       "repoStats": {
         "repo": "jellyfin/Swiftfin",
-        "stars": 4331,
+        "stars": 4332,
         "lastActivity": "2026-12-10T14:48:45Z",
         "isArchived": false
       }
@@ -1610,7 +1610,7 @@
       "repoStats": {
         "repo": "paulherter/swiftly-player",
         "stars": 68,
-        "lastActivity": "2026-12-10T16:43:44Z",
+        "lastActivity": "2026-12-11T01:36:47Z",
         "isArchived": false
       }
     },
