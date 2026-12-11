@@ -1,0 +1,52 @@
+name: Findroid
+logo: ./logo.webp
+developerName: Jarne Demeulemeester
+developerGithub: jarnedemeulemeester
+dateAdded: 2026-12-11
+dateCreated: 2021-05-29
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: GPL-3.0
+    url: https://github.com/jarnedemeulemeester/findroid/blob/main/LICENSE
+shortDescription: A native Android client for Jellyfin with ExoPlayer and mpv playback, offline downloads, trickplay, and media segment skipping.
+platforms:
+    - android
+mainPlatform: android
+pricing: free
+links:
+    - type: github
+      url: https://github.com/jarnedemeulemeester/findroid
+      sourcelink: true
+    - type: google-play
+      url: https://play.google.com/store/apps/details?id=dev.jdtech.jellyfin
+    - type: f-droid
+      url: https://f-droid.org/packages/dev.jdtech.jellyfin
+    - type: other
+      label: Amazon Appstore
+      url: https://www.amazon.com/gp/product/B0BTWC8DNZ
+    - type: other
+      label: IzzyOnDroid
+      url: https://apt.izzysoft.de/fdroid/index/apk/dev.jdtech.jellyfin
+    - type: translations
+      url: https://weblate.jdtech.dev
+      label: Help translate
+    - type: discord
+      url: https://discord.gg/tg5VvTFwTV
+previewImages:
+    - image: ./preview-images/home.webp
+      title: Home
+    - image: ./preview-images/library.webp
+      title: Library
+    - image: ./preview-images/movie.webp
+      title: Movie
+    - image: ./preview-images/season.webp
+      title: Season
+    - image: ./preview-images/episode.webp
+      title: Episode
+features:
+    offline-download: true
+    hw-decode: true
+    direct-play: true
+    trickplay: true
+    pgs-ass-subtitles: true
