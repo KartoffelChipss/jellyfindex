@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T23:02:41.529Z",
+  "generatedAt": "2026-12-12T17:28:42.279Z",
   "count": 15,
   "themes": [
     {
@@ -63,7 +63,7 @@
       ],
       "repoStats": {
         "repo": "AumGupta/abyss-jellyfin",
-        "stars": 898,
+        "stars": 900,
         "lastActivity": "2026-10-05T17:16:27Z",
         "isArchived": false
       }
@@ -858,7 +858,7 @@
       ],
       "repoStats": {
         "repo": "stpnwf/ZestyTheme",
-        "stars": 527,
+        "stars": 528,
         "lastActivity": "2025-11-07T03:30:27Z",
         "isArchived": false
       }

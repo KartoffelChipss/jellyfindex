@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T23:02:41.516Z",
+  "generatedAt": "2026-12-12T17:28:42.264Z",
   "count": 6,
   "plugins": [
     {
@@ -216,7 +216,7 @@
       "repoStats": {
         "repo": "Moonfin-Client/Plugin",
         "stars": 522,
-        "lastActivity": "2026-12-10T02:03:09Z",
+        "lastActivity": "2026-12-12T17:14:20Z",
         "isArchived": false
       }
     },
