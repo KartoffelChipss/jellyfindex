@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:28:42.264Z",
+  "generatedAt": "2026-12-13T16:45:58.161Z",
   "count": 6,
   "plugins": [
     {
@@ -39,7 +39,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "IAmParadox27/jellyfin-plugin-file-transformation",
-        "stars": 602,
+        "stars": 603,
         "lastActivity": "2026-09-08T09:02:53Z",
         "isArchived": false
       }
@@ -103,7 +103,7 @@
       ],
       "repoStats": {
         "repo": "IAmParadox27/jellyfin-plugin-home-sections",
-        "stars": 570,
+        "stars": 571,
         "lastActivity": "2026-11-29T19:11:15Z",
         "isArchived": false
       }
@@ -163,7 +163,7 @@
       ],
       "repoStats": {
         "repo": "streamyfin/jellyfin-plugin-streamyfin",
-        "stars": 321,
+        "stars": 322,
         "lastActivity": "2026-12-10T14:03:16Z",
         "isArchived": false
       }
@@ -215,8 +215,8 @@
       "previewImages": [],
       "repoStats": {
         "repo": "Moonfin-Client/Plugin",
-        "stars": 522,
-        "lastActivity": "2026-12-12T17:14:20Z",
+        "stars": 524,
+        "lastActivity": "2026-12-13T02:39:28Z",
         "isArchived": false
       }
     },
@@ -309,7 +309,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "IAmParadox27/jellyfin-plugin-pages",
-        "stars": 197,
+        "stars": 198,
         "lastActivity": "2026-09-16T09:19:40Z",
         "isArchived": false
       }
