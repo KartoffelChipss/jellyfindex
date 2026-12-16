@@ -1,0 +1,20 @@
+name: Archive on Delete
+logo: logo.webp
+developerName: thatsage
+developerGithub: thatsage
+dateAdded: 2026-12-16
+dateCreated: 2026-12-15
+submittedBy: thatsage
+openSource: true
+shortDescription: Free up disk space without losing your Jellyfin collection - deleting a title swaps in a tiny stub and keeps the item, metadata and watch history.
+categories:
+    - library
+links:
+    - type: github
+      url: https://github.com/thatsage/jellyfin-archive-on-delete
+aiUsage: vibe-coded
+aiDescription: Developed primarily with AI under human direction and review - code, tests and docs are AI-drafted; the maintainer reviews and approves everything.
+license:
+    name: MIT
+    url: https://github.com/thatsage/jellyfin-archive-on-delete/blob/main/LICENSE
+minimumJellyfinVersion: '12.4'
