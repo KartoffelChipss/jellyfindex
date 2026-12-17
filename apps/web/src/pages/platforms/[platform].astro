@@ -9,6 +9,7 @@ import {
     labelForPlatform,
     type Platform,
 } from '@jellyfindex/schema';
+import { ListFilters } from '@/components/ListFilters';
 import { ListSort } from '@/components/ListSort';
 import ClientCard from '@/components/ClientCard.astro';
 import { Input } from '@/components/ui/input';
@@ -17,14 +18,14 @@ import Layout from '@/layouts/Layout.astro';
 import { getSortKeys, sortEntries } from '@/lib/sort-entries';
 
 export const getStaticPaths = (async () => {
-    const clients = (await getCollection('clients')).filter((entry) => !entry.data.abandoned);
+    const clients = await getCollection('clients');
 
     const withEntries = (ALL_PLATFORMS as Platform[])
         .map((platform) => ({
             platform,
             entries: clients.filter((entry) => entry.data.platforms.includes(platform)),
         }))
-        .filter(({ entries }) => entries.length > 0);
+        .filter(({ entries }) => entries.some((entry) => !entry.data.abandoned));
 
     const availablePlatforms = withEntries.map(({ platform }) => platform);
 
@@ -38,6 +39,8 @@ const { platform, entries, availablePlatforms } = Astro.props;
 const label = labelForPlatform(platform);
 
 const sortedEntries = sortEntries(entries);
+// Abandoned clients are rendered too, but hidden until the filter is changed.
+const activeEntries = sortedEntries.filter((entry) => !entry.data.abandoned);
 
 const category = categoryForPlatform(platform);
 const siblingPlatforms = (
@@ -45,15 +48,15 @@ const siblingPlatforms = (
 ).filter((p) => p !== platform && availablePlatforms.includes(p));
 
 const title = `Jellyfin clients for ${label} — jellyfindex`;
-const description = `Browse ${entries.length} Jellyfin client${entries.length === 1 ? '' : 's'} available on ${label}. A community-maintained directory of Jellyfin apps.`;
+const description = `Browse ${activeEntries.length} Jellyfin client${activeEntries.length === 1 ? '' : 's'} available on ${label}. A community-maintained directory of Jellyfin apps.`;
 
 const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: `Jellyfin clients for ${label}`,
     description,
-    numberOfItems: sortedEntries.length,
-    itemListElement: sortedEntries.map((entry, index) => ({
+    numberOfItems: activeEntries.length,
+    itemListElement: activeEntries.map((entry, index) => ({
         '@type': 'ListItem',
         position: index + 1,
         name: entry.data.name,
@@ -83,8 +86,8 @@ const jsonLd = {
                 Jellyfin clients for {label}
             </h1>
             <p class="mx-auto mt-3 max-w-xl text-balance text-muted-foreground">
-                {entries.length} community-maintained Jellyfin client{
-                    entries.length === 1 ? '' : 's'
+                {activeEntries.length} community-maintained Jellyfin client{
+                    activeEntries.length === 1 ? '' : 's'
                 } available on {label}.
             </p>
         </header>
@@ -101,9 +104,10 @@ const jsonLd = {
                     className="pl-8"
                 />
             </div>
+            <ListFilters client:load />
             <ListSort client:load />
-            <p class="ml-auto shrink-0 text-sm text-muted-foreground">
-                {entries.length} client{entries.length === 1 ? '' : 's'}
+            <p id="result-count" class="ml-auto shrink-0 text-sm text-muted-foreground">
+                {activeEntries.length} client{activeEntries.length === 1 ? '' : 's'}
             </p>
         </div>
 
@@ -112,6 +116,10 @@ const jsonLd = {
                 sortedEntries.map((entry) => (
                     <div
                         data-search={`${entry.data.name} ${entry.data.developerName} ${entry.data.shortDescription}`.toLowerCase()}
+                        data-abandoned={entry.data.abandoned}
+                        data-beta={entry.data.beta}
+                        data-open-source={entry.data.openSource}
+                        data-ai-usage={entry.data.aiUsage}
                         data-sort-keys={JSON.stringify(getSortKeys(entry))}
                     >
                         <ClientCard client={entry.data} id={entry.id} />
@@ -148,23 +156,10 @@ const jsonLd = {
 </Layout>
 
 <script>
+    import { initListFilter } from '@/lib/list-filter';
     import { initListSort } from '@/lib/list-sort';
 
-    const input = document.querySelector<HTMLInputElement>('#search');
     const grid = document.querySelector<HTMLDivElement>('#client-grid');
-    const emptyState = document.querySelector<HTMLParagraphElement>('#empty-state');
-    const cards = grid ? (Array.from(grid.children) as HTMLElement[]) : [];
-
+    initListFilter(grid, 'client');
     initListSort(grid);
-
-    input?.addEventListener('input', () => {
-        const query = input.value.trim().toLowerCase();
-        let visibleCount = 0;
-        for (const card of cards) {
-            const matches = card.dataset.search?.includes(query) ?? true;
-            card.classList.toggle('hidden', !matches);
-            if (matches) visibleCount++;
-        }
-        emptyState?.classList.toggle('hidden', visibleCount !== 0);
-    });
 </script>
