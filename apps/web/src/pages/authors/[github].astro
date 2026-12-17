@@ -9,11 +9,12 @@ import ThemeCard from '@/components/ThemeCard.astro';
 import GitHubIcon from 'astro-simple-icons/icons/github';
 import { buttonVariants } from '@/components/ui/button';
 import Layout from '@/layouts/Layout.astro';
+import { sortEntries } from '@/lib/sort-entries';
 
 export const getStaticPaths = (async () => {
-    const clients = await getCollection('clients');
-    const plugins = await getCollection('plugins');
-    const themes = await getCollection('themes');
+    const clients = sortEntries(await getCollection('clients'));
+    const plugins = sortEntries(await getCollection('plugins'));
+    const themes = sortEntries(await getCollection('themes'));
 
     const githubs = new Map<string, string>();
     for (const entry of [...clients, ...plugins, ...themes]) {

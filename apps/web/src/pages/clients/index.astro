@@ -2,15 +2,15 @@
 import { getCollection } from 'astro:content';
 import { Search } from 'lucide-react';
 import { ListFilters } from '@/components/ListFilters';
+import { ListSort } from '@/components/ListSort';
 import ClientCard from '@/components/ClientCard.astro';
 import { Input } from '@/components/ui/input';
 import ListSeoSection from '@/components/ListSeoSection.astro';
 import Layout from '@/layouts/Layout.astro';
+import { getSortKeys, sortEntries } from '@/lib/sort-entries';
 import { ALL_PLATFORMS, labelForPlatform, type Platform } from '@jellyfindex/schema';
 
-const entries = (await getCollection('clients')).sort(
-    (a, b) => new Date(b.data.dateAdded).getTime() - new Date(a.data.dateAdded).getTime()
-);
+const entries = sortEntries(await getCollection('clients'));
 const activeEntries = entries.filter((entry) => !entry.data.abandoned);
 const defaultVisibleCount = activeEntries.length;
 
@@ -101,6 +101,7 @@ const jsonLd = {
                 <Input id="search" type="search" placeholder="Search clients…" className="pl-8" />
             </div>
             <ListFilters client:load />
+            <ListSort client:load />
             <a
                 href="/platforms"
                 class="inline-block text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
@@ -121,6 +122,7 @@ const jsonLd = {
                         data-beta={entry.data.beta}
                         data-open-source={entry.data.openSource}
                         data-ai-usage={entry.data.aiUsage}
+                        data-sort-keys={JSON.stringify(getSortKeys(entry))}
                     >
                         <ClientCard client={entry.data} id={entry.id} />
                     </div>
@@ -189,6 +191,7 @@ const jsonLd = {
         LIST_FILTERS_EVENT,
         type ListFiltersState,
     } from '@/components/ListFilters';
+    import { initListSort } from '@/lib/list-sort';
 
     const input = document.querySelector<HTMLInputElement>('#search');
     const grid = document.querySelector<HTMLDivElement>('#client-grid');
@@ -230,5 +233,6 @@ const jsonLd = {
         applyFilters();
     });
 
+    initListSort(grid);
     applyFilters();
 </script>

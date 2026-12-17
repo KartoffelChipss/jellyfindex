@@ -9,10 +9,12 @@ import {
     labelForPlatform,
     type Platform,
 } from '@jellyfindex/schema';
+import { ListSort } from '@/components/ListSort';
 import ClientCard from '@/components/ClientCard.astro';
 import { Input } from '@/components/ui/input';
 import PlatformIcon from '@/components/PlatformIcon.astro';
 import Layout from '@/layouts/Layout.astro';
+import { getSortKeys, sortEntries } from '@/lib/sort-entries';
 
 export const getStaticPaths = (async () => {
     const clients = (await getCollection('clients')).filter((entry) => !entry.data.abandoned);
@@ -35,9 +37,7 @@ export const getStaticPaths = (async () => {
 const { platform, entries, availablePlatforms } = Astro.props;
 const label = labelForPlatform(platform);
 
-const sortedEntries = [...entries].sort(
-    (a, b) => new Date(b.data.dateAdded).getTime() - new Date(a.data.dateAdded).getTime()
-);
+const sortedEntries = sortEntries(entries);
 
 const category = categoryForPlatform(platform);
 const siblingPlatforms = (
@@ -89,8 +89,8 @@ const jsonLd = {
             </p>
         </header>
 
-        <div class="mb-8 flex items-center justify-between gap-4">
-            <div class="relative max-w-sm flex-1">
+        <div class="mb-8 flex flex-wrap items-center gap-4">
+            <div class="relative min-w-50 max-w-sm flex-1">
                 <Search
                     className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
                 />
@@ -101,7 +101,8 @@ const jsonLd = {
                     className="pl-8"
                 />
             </div>
-            <p class="shrink-0 text-sm text-muted-foreground">
+            <ListSort client:load />
+            <p class="ml-auto shrink-0 text-sm text-muted-foreground">
                 {entries.length} client{entries.length === 1 ? '' : 's'}
             </p>
         </div>
@@ -111,6 +112,7 @@ const jsonLd = {
                 sortedEntries.map((entry) => (
                     <div
                         data-search={`${entry.data.name} ${entry.data.developerName} ${entry.data.shortDescription}`.toLowerCase()}
+                        data-sort-keys={JSON.stringify(getSortKeys(entry))}
                     >
                         <ClientCard client={entry.data} id={entry.id} />
                     </div>
@@ -146,10 +148,14 @@ const jsonLd = {
 </Layout>
 
 <script>
+    import { initListSort } from '@/lib/list-sort';
+
     const input = document.querySelector<HTMLInputElement>('#search');
     const grid = document.querySelector<HTMLDivElement>('#client-grid');
     const emptyState = document.querySelector<HTMLParagraphElement>('#empty-state');
     const cards = grid ? (Array.from(grid.children) as HTMLElement[]) : [];
+
+    initListSort(grid);
 
     input?.addEventListener('input', () => {
         const query = input.value.trim().toLowerCase();

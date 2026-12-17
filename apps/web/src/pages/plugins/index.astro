@@ -2,15 +2,15 @@
 import { getCollection } from 'astro:content';
 import { Search } from 'lucide-react';
 import { ListFilters } from '@/components/ListFilters';
+import { ListSort } from '@/components/ListSort';
 import PluginCard from '@/components/PluginCard.astro';
 import { Input } from '@/components/ui/input';
 import ListSeoSection from '@/components/ListSeoSection.astro';
 import Layout from '@/layouts/Layout.astro';
+import { getSortKeys, sortEntries } from '@/lib/sort-entries';
 import { PLUGIN_CATEGORIES, labelForPluginCategory } from '@jellyfindex/schema';
 
-const entries = (await getCollection('plugins')).sort(
-    (a, b) => new Date(b.data.dateAdded).getTime() - new Date(a.data.dateAdded).getTime()
-);
+const entries = sortEntries(await getCollection('plugins'));
 const activeEntries = entries.filter((entry) => !entry.data.abandoned);
 const defaultVisibleCount = activeEntries.length;
 
@@ -107,6 +107,7 @@ const jsonLd = {
                 <Input id="search" type="search" placeholder="Search plugins…" className="pl-8" />
             </div>
             <ListFilters client:load />
+            <ListSort client:load />
             <p id="result-count" class="ml-auto shrink-0 text-sm text-muted-foreground">
                 {defaultVisibleCount} plugin{defaultVisibleCount === 1 ? '' : 's'}
             </p>
@@ -121,6 +122,7 @@ const jsonLd = {
                         data-beta={entry.data.beta}
                         data-open-source={entry.data.openSource}
                         data-ai-usage={entry.data.aiUsage}
+                        data-sort-keys={JSON.stringify(getSortKeys(entry))}
                     >
                         <PluginCard plugin={entry.data} id={entry.id} />
                     </div>
@@ -170,6 +172,7 @@ const jsonLd = {
         LIST_FILTERS_EVENT,
         type ListFiltersState,
     } from '@/components/ListFilters';
+    import { initListSort } from '@/lib/list-sort';
 
     const input = document.querySelector<HTMLInputElement>('#search');
     const grid = document.querySelector<HTMLDivElement>('#plugin-grid');
@@ -211,5 +214,6 @@ const jsonLd = {
         applyFilters();
     });
 
+    initListSort(grid);
     applyFilters();
 </script>
