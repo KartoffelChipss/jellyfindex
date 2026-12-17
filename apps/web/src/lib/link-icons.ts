@@ -9,6 +9,7 @@ import AppStore from 'astro-simple-icons/icons/appstore';
 import GooglePlay from 'astro-simple-icons/icons/googleplay';
 import Fdroid from 'astro-simple-icons/icons/fdroid';
 import Flathub from 'astro-simple-icons/icons/flathub';
+import ArchLinux from 'astro-simple-icons/icons/archlinux';
 import Obtainium from 'astro-simple-icons/icons/obtainium';
 import Discord from 'astro-simple-icons/icons/discord';
 
@@ -42,6 +43,8 @@ export function iconForLink(type: LinkType, isInstall: boolean) {
             return Fdroid;
         case 'flathub':
             return Flathub;
+        case 'aur':
+            return ArchLinux;
         case 'obtainium':
             return Obtainium;
         case 'discord':

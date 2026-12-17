@@ -102,7 +102,7 @@ links:
       url: https://your-project.dev
 ```
 
-`type` is one of: `github`, `gitlab`, `bitbucket`, `sourcehut`, `codeberg`, `website`, `documentation`, `translations`, `donation`, `app-store`, `google-play`, `f-droid`, `flathub`, `obtainium`, `discord`, `other`.
+`type` is one of: `github`, `gitlab`, `bitbucket`, `sourcehut`, `codeberg`, `website`, `documentation`, `translations`, `donation`, `app-store`, `google-play`, `f-droid`, `flathub`, `aur`, `obtainium`, `discord`, `other`.
 
 Repository host types (`github`, `gitlab`, `bitbucket`, `sourcehut`, `codeberg`) count as the "source link" automatically. For anything else, add `sourcelink: true` to mark it explicitly. If `openSource: true`, at least one link must resolve to a source link. Validation will fail otherwise.
 

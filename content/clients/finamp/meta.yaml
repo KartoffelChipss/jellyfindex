@@ -31,8 +31,7 @@ links:
       url: https://f-droid.org/packages/com.unicornsonlsd.finamp/
     - type: flathub
       url: https://flathub.org/en/apps/com.unicornsonlsd.finamp
-    - type: other
-      label: AUR
+    - type: aur
       url: https://aur.archlinux.org/packages/finamp
     - type: documentation
       url: https://github.com/finamp-app/finamp/wiki

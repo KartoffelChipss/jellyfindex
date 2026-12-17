@@ -104,6 +104,7 @@
               "google-play",
               "f-droid",
               "flathub",
+              "aur",
               "obtainium",
               "discord",
               "other"
@@ -145,6 +146,7 @@
             "google-play",
             "f-droid",
             "flathub",
+            "aur",
             "obtainium",
             "discord",
             "other"

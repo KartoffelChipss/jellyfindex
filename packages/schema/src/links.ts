@@ -58,6 +58,11 @@ export const LINK_TYPES = {
         defaultSourceLink: false,
         domains: [/^flathub\.org$/],
     },
+    aur: {
+        label: 'AUR',
+        defaultSourceLink: false,
+        domains: [/^aur\.archlinux\.org$/],
+    },
     obtainium: {
         label: 'Obtainium',
         defaultSourceLink: false,
