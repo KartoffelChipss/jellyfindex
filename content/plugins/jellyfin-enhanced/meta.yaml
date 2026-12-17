@@ -1,0 +1,38 @@
+name: Jellyfin Enhanced
+logo: ./logo.webp
+developerName: n00bcodr
+developerGithub: n00bcodr
+dateAdded: 2026-12-17
+dateCreated: 2025-06-27
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: GPL-3.0
+    url: https://github.com/n00bcodr/Jellyfin-Enhanced/blob/main/LICENSE
+shortDescription: Adds a large set of optional features to the Jellyfin web client, including Seerr requests, quality tags on posters, spoiler protection, bookmarks, a release calendar, and keyboard shortcuts.
+previewImages:
+    - image: ./preview-images/library-tags.webp
+      title: Poster tags
+    - image: ./preview-images/details.webp
+      title: Movie details
+    - image: ./preview-images/requests.webp
+      title: Requests
+    - image: ./preview-images/calendar.webp
+      title: Release calendar
+    - image: ./preview-images/recommendations.webp
+      title: Recommendations
+    - image: ./preview-images/pause-screen.webp
+      title: Pause screen
+categories:
+    - general
+    - integrations
+minimumJellyfinVersion: '10.11.0'
+links:
+    - type: github
+      url: https://github.com/n00bcodr/Jellyfin-Enhanced
+    - type: documentation
+      url: https://n00bcodr.github.io/Jellyfin-Enhanced/
+    - type: discord
+      url: https://discord.gg/EYNFf7y4CG
+    - type: donation
+      url: https://ko-fi.com/n00bcodr
