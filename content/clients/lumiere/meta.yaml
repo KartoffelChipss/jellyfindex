@@ -1,0 +1,22 @@
+name: Lumière
+logo: ./logo.svg
+developerName: Artem Svitelskyi
+developerGithub: artemsvit
+dateAdded: 2026-12-14
+submittedBy: artemsvit
+openSource: false
+shortDescription: An independent media player for Apple TV, iPhone, iPad and Mac that connects to an existing Jellyfin server. Free to download, with optional Lumière Plus.
+platforms:
+    - ios
+    - tvos
+    - macos
+mainPlatform: tvos
+pricing: subscription
+links:
+    - type: website
+      url: https://lumiere.artsvit.com/
+    - type: app-store
+      url: https://apps.apple.com/app/id6830332402
+installationLink:
+    type: app-store
+    url: https://apps.apple.com/app/id6830332402

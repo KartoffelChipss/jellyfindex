@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#54269a"/><stop offset=".58" stop-color="#302067"/><stop offset="1" stop-color="#54269a"/></linearGradient>
+    <radialGradient id="light" cx="1" cy="0" r=".88"><stop stop-color="#a579ff" stop-opacity=".42"/><stop offset="1" stop-color="#a579ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x1="10.16" y1="53.84" x2="53.84" y2="10.16" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff60c3"/><stop offset=".5" stop-color="#9678e6"/><stop offset="1" stop-color="#1ec3ff"/>
+    </linearGradient>
+    <clipPath id="clip"><rect width="64" height="64" rx="16.6"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="64" height="64" fill="url(#tile)"/>
+    <rect width="64" height="64" fill="url(#light)"/>
+    <g fill="url(#glass)" fill-opacity=".7" style="mix-blend-mode:screen">
+      <circle cx="24.72" cy="24.72" r="14.56"/><circle cx="39.28" cy="24.72" r="14.56"/>
+      <circle cx="24.72" cy="39.28" r="14.56"/><circle cx="39.28" cy="39.28" r="14.56"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".4">
+      <circle cx="24.72" cy="24.72" r="14.36" /><circle cx="39.28" cy="24.72" r="14.36"/>
+      <circle cx="24.72" cy="39.28" r="14.36"/><circle cx="39.28" cy="39.28" r="14.36"/>
+    </g>
+  </g>
+  <rect x=".5" y=".5" width="63" height="63" rx="16.1" fill="none" stroke="#fff" stroke-opacity=".2"/>
+</svg>
