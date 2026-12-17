@@ -21,7 +21,7 @@ links:
     - type: github
       url: https://github.com/jellyfin/jellyfin-mpv-shim
       sourcelink: true
-    - type: other
+    - type: flathub
       label: Flathub (Linux)
       url: https://flathub.org/apps/details/com.github.iwalton3.jellyfin-mpv-shim
     - type: other

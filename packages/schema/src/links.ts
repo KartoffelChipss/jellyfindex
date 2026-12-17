@@ -53,6 +53,11 @@ export const LINK_TYPES = {
         defaultSourceLink: false,
         domains: [/^f-droid\.org$/],
     },
+    flathub: {
+        label: 'Flathub',
+        defaultSourceLink: false,
+        domains: [/^flathub\.org$/],
+    },
     obtainium: {
         label: 'Obtainium',
         defaultSourceLink: false,

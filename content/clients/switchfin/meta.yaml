@@ -31,8 +31,7 @@ links:
     - type: other
       label: PS4 (pkg-zone)
       url: https://pkg-zone.com/details/SFIN00000
-    - type: other
-      label: Flathub
+    - type: flathub
       url: https://flathub.org/apps/fun.dragonfly.switchfin
 previewImages:
     - image: ./preview-images/1.webp

@@ -224,6 +224,7 @@
               "app-store",
               "google-play",
               "f-droid",
+              "flathub",
               "obtainium",
               "discord",
               "other"
@@ -264,6 +265,7 @@
             "app-store",
             "google-play",
             "f-droid",
+            "flathub",
             "obtainium",
             "discord",
             "other"
