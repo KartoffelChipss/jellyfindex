@@ -64,10 +64,10 @@ const seenDevelopers = new Set<string>();
 const riders = [
     ...activeClients
         .toSorted(byStars('clients'))
-        .map((entry) => ({ href: `/clients/${entry.id}`, data: entry.data })),
+        .map((entry) => ({ collection: 'clients' as const, id: entry.id, data: entry.data })),
     ...activePlugins
         .toSorted(byStars('plugins'))
-        .map((entry) => ({ href: `/plugins/${entry.id}`, data: entry.data })),
+        .map((entry) => ({ collection: 'plugins' as const, id: entry.id, data: entry.data })),
 ]
     .filter(({ data }) => {
         if (seenDevelopers.has(data.developerName)) return false;
@@ -75,7 +75,7 @@ const riders = [
         return true;
     })
     .slice(0, 12)
-    .map(({ href, data }) => ({ href, name: data.name, logo: data.logo }));
+    .map(({ collection, id, data }) => ({ collection, id, name: data.name, logo: data.logo }));
 
 const showcasePlatforms = (
     [

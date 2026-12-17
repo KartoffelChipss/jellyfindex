@@ -1,9 +1,11 @@
 ---
-import { Image } from 'astro:assets';
+import ProjectLogo from '@/components/ProjectLogo.astro';
+import type { LogoCollection } from '@/lib/logo-shape';
 import type { ImageMetadata } from 'astro';
 
 interface Rider {
-    href: string;
+    collection: LogoCollection;
+    id: string;
     name: string;
     logo: ImageMetadata;
 }
@@ -92,15 +94,21 @@ const placedRiders = riders.map((rider, index) => {
         }
     </svg>
     {
-        placedRiders.map(({ href, name, logo, style }) => (
-            <a href={href} aria-label={name} title={name} style={style} class="rider">
-                <Image
-                    src={logo}
-                    alt=""
-                    width={128}
-                    height={128}
+        placedRiders.map(({ collection, id, name, logo, style }) => (
+            <a
+                href={`/${collection}/${id}`}
+                aria-label={name}
+                title={name}
+                style={style}
+                class="rider"
+            >
+                <ProjectLogo
+                    collection={collection}
+                    id={id}
+                    logo={logo}
+                    size={128}
                     loading="eager"
-                    class="size-12 max-w-none rounded-xl bg-neutral-900 object-contain shadow-lg ring-1 ring-foreground/10 transition-transform duration-200 hover:scale-110 sm:size-16 sm:rounded-2xl"
+                    class="size-12 rounded-xl shadow-lg ring-1 ring-foreground/10 transition-transform duration-200 hover:scale-110 sm:size-16 sm:rounded-2xl"
                 />
             </a>
         ))

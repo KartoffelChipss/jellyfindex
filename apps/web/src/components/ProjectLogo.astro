@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { isBareLogo, type LogoCollection } from '@/lib/logo-shape';
+
+interface Props {
+    collection: LogoCollection;
+    id: string;
+    logo: ImageMetadata;
+    alt?: string;
+    /** Rendered size in px, used to pick the resolution. Set the box size through `class`. */
+    size: number;
+    loading?: 'eager' | 'lazy';
+    class?: string;
+}
+
+const { collection, id, logo, alt = '', size, loading = 'lazy', class: className } = Astro.props;
+
+const bare = await isBareLogo(collection, id);
+---
+
+<span
+    class:list={['block shrink-0 overflow-hidden', bare ? 'bg-neutral-900' : 'bg-card', className]}
+>
+    <Image
+        src={logo}
+        alt={alt}
+        width={size}
+        height={size}
+        loading={loading}
+        class:list={['size-full object-contain', { 'p-[12%]': bare }]}
+    />
+</span>

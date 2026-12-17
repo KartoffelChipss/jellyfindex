@@ -8,6 +8,7 @@ import NewBadge from '@/components/badges/NewBadge.astro';
 import OfficialBadge from '@/components/badges/OfficialBadge.astro';
 import OpenSourceBadge from '@/components/badges/OpenSourceBadge.astro';
 import LogoBackdrop from '@/components/LogoBackdrop.astro';
+import ProjectLogo from '@/components/ProjectLogo.astro';
 import RepoStat from '@/components/RepoStat.astro';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -41,12 +42,12 @@ const extraCategoryCount = plugin.categories.length - visibleCategories.length;
                 <LogoBackdrop logo={plugin.logo} class="h-20 w-full" />
             )
         }
-        <Image
-            src={plugin.logo}
-            alt=""
-            width={48}
-            height={48}
-            class="absolute -bottom-6 left-4 size-12 rounded-lg bg-card object-contain shadow-md ring-4 ring-card"
+        <ProjectLogo
+            collection="plugins"
+            id={id}
+            logo={plugin.logo}
+            size={48}
+            class="absolute -bottom-6 left-4 size-12 rounded-lg shadow-md ring-4 ring-card"
         />
     </a>
     <CardHeader className="gap-1 pt-8">

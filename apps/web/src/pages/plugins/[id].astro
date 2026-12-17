@@ -22,6 +22,7 @@ import { Separator } from '@/components/ui/separator';
 import AiDisclosureBox from '@/components/AiDisclosureBox.astro';
 import { PreviewCarousel } from '@/components/PreviewCarousel';
 import LogoBackdrop from '@/components/LogoBackdrop.astro';
+import ProjectLogo from '@/components/ProjectLogo.astro';
 import RepoStat from '@/components/RepoStat.astro';
 import ReportButton from '@/components/ReportButton.astro';
 import { iconForLink } from '@/lib/link-icons';
@@ -106,13 +107,14 @@ const previewImages = await Promise.all(
         }
 
         <header class="mb-8 flex items-start gap-4">
-            <Image
-                src={plugin.logo}
+            <ProjectLogo
+                collection="plugins"
+                id={entry.id}
+                logo={plugin.logo}
                 alt={plugin.name + ' logo'}
-                width={64}
-                height={64}
+                size={64}
                 loading="eager"
-                class="size-16 shrink-0 rounded-xl object-contain ring-1 ring-foreground/10"
+                class="size-16 rounded-xl ring-1 ring-foreground/10"
             />
             <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
@@ -229,12 +231,12 @@ const previewImages = await Promise.all(
                                 href={`/plugins/${required.id}`}
                                 class="flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm transition-colors hover:bg-muted/50"
                             >
-                                <Image
-                                    src={required.data.logo}
-                                    alt=""
-                                    width={20}
-                                    height={20}
-                                    class="size-5 shrink-0 rounded object-contain"
+                                <ProjectLogo
+                                    collection="plugins"
+                                    id={required.id}
+                                    logo={required.data.logo}
+                                    size={20}
+                                    class="size-5 rounded"
                                 />
                                 {required.data.name}
                             </a>
@@ -254,12 +256,12 @@ const previewImages = await Promise.all(
                                 href={`/clients/${related.id}`}
                                 class="flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm transition-colors hover:bg-muted/50"
                             >
-                                <Image
-                                    src={related.data.logo}
-                                    alt=""
-                                    width={20}
-                                    height={20}
-                                    class="size-5 shrink-0 rounded object-contain"
+                                <ProjectLogo
+                                    collection="clients"
+                                    id={related.id}
+                                    logo={related.data.logo}
+                                    size={20}
+                                    class="size-5 rounded"
                                 />
                                 {related.data.name}
                             </a>
