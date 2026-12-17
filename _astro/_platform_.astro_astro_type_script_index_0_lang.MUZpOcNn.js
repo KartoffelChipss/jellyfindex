@@ -1,0 +1,1 @@
+import{t as e}from"./list-filter.CdkvO4Os.js";import{i as t}from"./list-sort.CvR6A525.js";var n=document.querySelector(`#client-grid`);e(n,`client`),t(n);
