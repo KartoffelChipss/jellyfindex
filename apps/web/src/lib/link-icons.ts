@@ -1,15 +1,15 @@
 import { Book, Download, ExternalLink, Globe, Languages, PiggyBank } from 'lucide-react';
 import type { LinkType } from '@jellyfindex/schema';
-import GitHub from '@/components/icons/GitHub.astro';
-import GitLab from '@/components/icons/GitLab.astro';
-import Bitbucket from '@/components/icons/Bitbucket.astro';
-import Sourcehut from '@/components/icons/Sourcehut.astro';
-import Codeberg from '@/components/icons/Codeberg.astro';
-import AppStore from '@/components/icons/AppStore.astro';
-import GooglePlay from '@/components/icons/GooglePlay.astro';
-import Fdroid from '@/components/icons/FDroid.astro';
-import Obtainium from '@/components/icons/Obtainium.astro';
-import Discord from '@/components/icons/Discord.astro';
+import GitHub from 'astro-simple-icons/icons/github';
+import GitLab from 'astro-simple-icons/icons/gitlab';
+import Bitbucket from 'astro-simple-icons/icons/bitbucket';
+import Sourcehut from 'astro-simple-icons/icons/sourcehut';
+import Codeberg from 'astro-simple-icons/icons/codeberg';
+import AppStore from 'astro-simple-icons/icons/appstore';
+import GooglePlay from 'astro-simple-icons/icons/googleplay';
+import Fdroid from 'astro-simple-icons/icons/fdroid';
+import Obtainium from 'astro-simple-icons/icons/obtainium';
+import Discord from 'astro-simple-icons/icons/discord';
 
 /** Picks an icon for a client link, preferring a brand mark for known hosts/stores. */
 export function iconForLink(type: LinkType, isInstall: boolean) {
