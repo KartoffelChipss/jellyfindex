@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectLogo from '@/components/ProjectLogo.astro';
+
+interface Props {
+    entries: CollectionEntry<'clients' | 'plugins'>[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="-mx-2">
+    {
+        entries.map(({ collection, id, data }) => (
+            <li>
+                <a
+                    href={`/${collection}/${id}`}
+                    class="flex items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-muted"
+                >
+                    <ProjectLogo
+                        collection={collection}
+                        id={id}
+                        logo={data.logo}
+                        size={28}
+                        class="size-7 rounded-md"
+                    />
+                    {data.name}
+                </a>
+            </li>
+        ))
+    }
+</ul>

@@ -7,6 +7,7 @@ import PluginCard from '@/components/PluginCard.astro';
 import ThemeCard from '@/components/ThemeCard.astro';
 import DiscordIcon from 'astro-simple-icons/icons/discord';
 import GitHubIcon from 'astro-simple-icons/icons/github';
+import { cn } from 'cn';
 import { buttonVariants } from '@/components/ui/button';
 import PlatformIcon from '@/components/PlatformIcon.astro';
 import Waves from '@/components/Waves.astro';
@@ -294,7 +295,9 @@ const jsonLd = {
                     href={DISCORD_URL}
                     target="_blank"
                     rel="noreferrer"
-                    class={buttonVariants({ variant: 'outline', size: 'lg', className: 'mt-auto' })}
+                    class={cn(
+                        buttonVariants({ variant: 'outline', size: 'lg', className: 'mt-auto' })
+                    )}
                 >
                     <DiscordIcon class="size-4" />
                     Join the Discord

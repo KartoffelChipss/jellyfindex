@@ -7,6 +7,7 @@ import ClientCard from '@/components/ClientCard.astro';
 import PluginCard from '@/components/PluginCard.astro';
 import ThemeCard from '@/components/ThemeCard.astro';
 import GitHubIcon from 'astro-simple-icons/icons/github';
+import { cn } from 'cn';
 import { buttonVariants } from '@/components/ui/button';
 import Layout from '@/layouts/Layout.astro';
 import { sortEntries } from '@/lib/sort-entries';
@@ -85,7 +86,7 @@ const total = clients.length + plugins.length + themes.length;
                 href={`https://github.com/${github}`}
                 target="_blank"
                 rel="noreferrer"
-                class={buttonVariants({ variant: 'outline', size: 'sm' })}
+                class={cn(buttonVariants({ variant: 'outline', size: 'sm' }))}
             >
                 <GitHubIcon class="size-4" />
                 @{github}

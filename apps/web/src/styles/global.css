@@ -135,3 +135,23 @@
         scroll-behavior: auto;
     }
 }
+
+.prose {
+    :not(pre) > code {
+        border-radius: var(--radius-sm);
+        background: var(--muted);
+        padding: 0.15em 0.35em;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+
+        &::before,
+        &::after {
+            content: none;
+        }
+    }
+
+    blockquote p::before,
+    blockquote p::after {
+        content: none;
+    }
+}

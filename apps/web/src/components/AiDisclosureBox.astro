@@ -5,9 +5,10 @@ import type { AiUsage } from '@jellyfindex/schema';
 interface Props {
     aiUsage?: AiUsage;
     aiDescription?: string;
+    class?: string;
 }
 
-const { aiUsage, aiDescription } = Astro.props;
+const { aiUsage, aiDescription, class: className } = Astro.props;
 
 const COPY = {
     unknown: {
@@ -39,10 +40,11 @@ const Icon = info.icon;
 
 <div
     class:list={[
-        'mb-8 flex items-start gap-2 rounded-lg border p-3 text-sm',
+        'flex items-start gap-2 rounded-2xl border p-4 text-sm',
         aiUsage === 'unknown' || aiUsage === undefined
             ? 'border-dashed text-muted-foreground/80'
             : 'bg-muted/50 text-muted-foreground',
+        className,
     ]}
 >
     <Icon className="mt-0.5 size-4 shrink-0" />

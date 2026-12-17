@@ -1,0 +1,12 @@
+---
+interface Props {
+    label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="px-5 py-4">
+    <dt class="text-sm text-muted-foreground">{label}</dt>
+    <dd class="mt-1.5 text-sm font-medium"><slot /></dd>
+</div>

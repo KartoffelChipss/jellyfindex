@@ -1,0 +1,286 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import { ArrowLeft, Download } from 'lucide-react';
+import { LINK_TYPES, labelForPlatform, type LinkType, type Platform } from '@jellyfindex/schema';
+import AbandonedBadge from '@/components/badges/AbandonedBadge.astro';
+import BetaBadge from '@/components/badges/BetaBadge.astro';
+import MusicBadge from '@/components/badges/MusicBadge.astro';
+import NewBadge from '@/components/badges/NewBadge.astro';
+import OfficialBadge from '@/components/badges/OfficialBadge.astro';
+import AiDisclosureBox from '@/components/AiDisclosureBox.astro';
+import Fact from '@/components/Fact.astro';
+import { PreviewCarousel } from '@/components/PreviewCarousel';
+import ProjectLogo from '@/components/ProjectLogo.astro';
+import RepoStat from '@/components/RepoStat.astro';
+import ReportButton from '@/components/ReportButton.astro';
+import { cn } from 'cn';
+import { buttonVariants } from '@/components/ui/button';
+import Layout from '@/layouts/Layout.astro';
+import { iconForLink } from '@/lib/link-icons';
+import { getRepoStats } from '@/lib/repo-stats';
+
+interface Props {
+    entry: CollectionEntry<'clients' | 'plugins' | 'themes'>;
+    hasInstructions: boolean;
+}
+
+const { entry, hasInstructions } = Astro.props;
+const project = entry.data;
+const { Content } = await render(entry);
+
+const entryType = ({ clients: 'Client', plugins: 'Plugin', themes: 'Theme' } as const)[
+    entry.collection
+];
+
+const { installationLink } = project;
+const otherLinks = project.links.filter((link) => link.url !== installationLink?.url);
+
+const previews = project.previewImages.map((preview) => {
+    const isObject = 'image' in preview;
+    const platform = isObject && 'platform' in preview ? preview.platform : undefined;
+    return {
+        image: isObject ? preview.image : preview,
+        title:
+            [
+                isObject ? preview.title : undefined,
+                platform ? labelForPlatform(platform as Platform) : undefined,
+            ]
+                .filter(Boolean)
+                .join(' · ') || undefined,
+    };
+});
+
+const previewImages = await Promise.all(
+    previews.map(async ({ image, title }) => {
+        const optimized = await getImage({ src: image, height: 512 });
+        return {
+            src: optimized.src,
+            width: optimized.attributes.width,
+            height: optimized.attributes.height,
+            title,
+        };
+    })
+);
+
+const artwork = entry.collection === 'themes' ? previews[0].image : entry.data.logo;
+
+const formatDate = (date: Date, options: Intl.DateTimeFormatOptions) =>
+    new Date(date).toLocaleDateString('en-US', options);
+---
+
+<Layout title={`${project.name} — jellyfindex`} description={project.shortDescription}>
+    <div class="relative">
+        <div
+            class="pointer-events-none absolute inset-x-0 -top-24 -z-10 h-120 overflow-hidden opacity-30 mask-b-from-10% mask-b-to-95% dark:opacity-35"
+            aria-hidden="true"
+        >
+            <Image
+                src={artwork}
+                alt=""
+                width={64}
+                height={64}
+                loading="eager"
+                class="size-full max-w-none scale-125 object-cover blur-3xl saturate-150"
+            />
+        </div>
+
+        <div class="mx-auto max-w-6xl px-4 pt-6 pb-12 sm:px-6 lg:px-8">
+            <a
+                href={`/${entry.collection}`}
+                class="inline-flex items-center gap-1.5 text-sm text-foreground/70 transition-colors hover:text-foreground"
+            >
+                <ArrowLeft className="size-4" />
+                All {entry.collection}
+            </a>
+
+            <header class="mt-8 flex flex-col gap-5 sm:mt-12 sm:flex-row sm:gap-8">
+                {
+                    entry.collection !== 'themes' && (
+                        <ProjectLogo
+                            collection={entry.collection}
+                            id={entry.id}
+                            logo={entry.data.logo}
+                            alt=""
+                            size={256}
+                            loading="eager"
+                            class="size-20 rounded-2xl shadow-xl ring-1 ring-foreground/10 sm:size-32 sm:rounded-3xl"
+                        />
+                    )
+                }
+                <div class="min-w-0 flex-1">
+                    <h1
+                        class="text-balance font-heading text-4xl font-semibold tracking-tighter wrap-break-word sm:text-6xl"
+                    >
+                        {project.name}
+                    </h1>
+                    <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+                        <p class="text-foreground/70">
+                            by{' '}
+                            {
+                                project.developerGithub ? (
+                                    <a
+                                        href={`/authors/${project.developerGithub.toLowerCase()}`}
+                                        class="font-medium text-foreground underline-offset-4 hover:underline"
+                                    >
+                                        {project.developerName}
+                                    </a>
+                                ) : (
+                                    <span class="font-medium text-foreground">
+                                        {project.developerName}
+                                    </span>
+                                )
+                            }
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 empty:hidden">
+                            <OfficialBadge official={project.official} />
+                            <NewBadge dateCreated={project.dateCreated} />
+                            <AbandonedBadge abandoned={project.abandoned} />
+                            <BetaBadge beta={project.beta} />
+                            {'music' in project && <MusicBadge music={project.music} />}
+                        </div>
+                    </div>
+                    <p class="mt-5 max-w-2xl text-pretty text-lg text-foreground/80">
+                        {project.shortDescription}
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        {
+                            (installationLink || hasInstructions) && (
+                                <a
+                                    href={installationLink?.url ?? '#installation-instructions'}
+                                    target={installationLink ? '_blank' : undefined}
+                                    rel={installationLink ? 'noreferrer' : undefined}
+                                    class={buttonVariants({ size: 'lg' })}
+                                >
+                                    <Download />
+                                    Install
+                                </a>
+                            )
+                        }
+                        {
+                            otherLinks.map((link) => {
+                                const Icon = iconForLink(link.type as LinkType, false);
+                                return (
+                                    <a
+                                        href={link.url}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        class={cn(
+                                            buttonVariants({ size: 'lg', variant: 'outline' })
+                                        )}
+                                    >
+                                        <Icon />
+                                        {link.label ?? LINK_TYPES[link.type as LinkType].label}
+                                    </a>
+                                );
+                            })
+                        }
+                    </div>
+                </div>
+            </header>
+
+            {
+                previewImages.length > 0 && (
+                    <section class="mt-12" aria-label="Previews">
+                        <PreviewCarousel client:visible images={previewImages} />
+                    </section>
+                )
+            }
+
+            {/* On small screens the facts sit between the description and the longer sections. */}
+            <div
+                class="mt-14 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr]"
+            >
+                <section>
+                    <h2 class="mb-4 font-heading text-2xl font-semibold tracking-tight">About</h2>
+                    <div class="prose dark:prose-invert max-w-none">
+                        {project.description ? <Content /> : <p>{project.shortDescription}</p>}
+                    </div>
+                </section>
+
+                <aside class="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                    <dl class="divide-y rounded-2xl bg-card ring-1 ring-foreground/10">
+                        <slot name="facts" />
+                        <Fact label="Source">
+                            {project.openSource ? 'Open source' : 'Closed source'}
+                            {
+                                project.license && (
+                                    <>
+                                        {' · '}
+                                        {project.license.url ? (
+                                            <a
+                                                href={project.license.url}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                class="underline underline-offset-4 hover:text-foreground/80"
+                                            >
+                                                {project.license.name}
+                                            </a>
+                                        ) : (
+                                            project.license.name
+                                        )}
+                                    </>
+                                )
+                            }
+                        </Fact>
+                        {
+                            getRepoStats(entry.collection, entry.id) && (
+                                <Fact label="Activity">
+                                    <RepoStat collection={entry.collection} id={entry.id} />
+                                </Fact>
+                            )
+                        }
+                        {
+                            project.dateCreated && (
+                                <Fact label="Project started">
+                                    {formatDate(project.dateCreated, {
+                                        year: 'numeric',
+                                        month: 'long',
+                                    })}
+                                </Fact>
+                            )
+                        }
+                    </dl>
+                    <AiDisclosureBox
+                        aiUsage={project.aiUsage}
+                        aiDescription={project.aiDescription}
+                        class="mt-4"
+                    />
+                    <div
+                        class="mt-4 flex items-start justify-between gap-4 px-1 text-xs text-muted-foreground"
+                    >
+                        <p>
+                            Added {
+                                formatDate(project.dateAdded, {
+                                    year: 'numeric',
+                                    month: 'long',
+                                    day: 'numeric',
+                                })
+                            } by {project.submittedBy}
+                        </p>
+                        <ReportButton
+                            entryType={entryType}
+                            name={project.name}
+                            path={`/${entry.collection}/${entry.id}`}
+                        />
+                    </div>
+                </aside>
+
+                <div class="flex min-w-0 flex-col gap-12 empty:hidden">
+                    <slot />
+                    {
+                        hasInstructions && (
+                            <section id="installation-instructions" class="scroll-mt-24">
+                                <h2 class="mb-4 font-heading text-2xl font-semibold tracking-tight">
+                                    Installation
+                                </h2>
+                                <slot name="install" />
+                            </section>
+                        )
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</Layout>
