@@ -28,7 +28,7 @@ const extraCategoryCount = plugin.categories.length - visibleCategories.length;
 <Card
     className="flex h-full flex-col gap-0 pt-0 transition-shadow hover:shadow-lg hover:ring-foreground/30"
 >
-    <a href={'/plugins/' + id} class="relative">
+    <a href={'/plugins/' + id} class="relative" tabindex="-1" aria-hidden="true">
         {
             plugin.banner ? (
                 <Image

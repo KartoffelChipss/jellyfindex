@@ -31,7 +31,7 @@ const extraPlatformCount = client.platforms.length - visiblePlatforms.length;
 <Card
     className="flex h-full flex-col gap-0 pt-0 transition-shadow hover:shadow-lg hover:ring-foreground/30"
 >
-    <a href={'/clients/' + id} class="relative">
+    <a href={'/clients/' + id} class="relative" tabindex="-1" aria-hidden="true">
         {
             client.banner ? (
                 <Image
