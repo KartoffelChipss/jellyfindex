@@ -75,7 +75,11 @@ const formatDate = (date: Date, options: Intl.DateTimeFormatOptions) =>
     new Date(date).toLocaleDateString('en-US', options);
 ---
 
-<Layout title={`${project.name} — jellyfindex`} description={project.shortDescription}>
+<Layout
+    title={`${project.name} — jellyfindex`}
+    description={project.shortDescription}
+    ogImage={`/og/${entry.collection}/${entry.id}.png`}
+>
     <div class="relative">
         <div
             class="pointer-events-none absolute inset-x-0 -top-24 -z-10 h-120 overflow-hidden opacity-30 mask-b-from-10% mask-b-to-95% dark:opacity-35"

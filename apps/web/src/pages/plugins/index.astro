@@ -86,7 +86,7 @@ const jsonLd = {
 };
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} ogImage="/og/plugins.png">
     <Fragment slot="head">
         <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
     </Fragment>
