@@ -47,14 +47,12 @@
       "url": "https://f-droid.org/packages/com.unicornsonlsd.finamp/"
     },
     {
-      "type": "other",
-      "url": "https://flathub.org/en/apps/com.unicornsonlsd.finamp",
-      "label": "Flathub"
+      "type": "flathub",
+      "url": "https://flathub.org/en/apps/com.unicornsonlsd.finamp"
     },
     {
-      "type": "other",
-      "url": "https://aur.archlinux.org/packages/finamp",
-      "label": "AUR"
+      "type": "aur",
+      "url": "https://aur.archlinux.org/packages/finamp"
     },
     {
       "type": "documentation",

@@ -33,7 +33,7 @@
       "sourcelink": true
     },
     {
-      "type": "other",
+      "type": "flathub",
       "url": "https://flathub.org/apps/details/com.github.iwalton3.jellyfin-mpv-shim",
       "label": "Flathub (Linux)"
     },

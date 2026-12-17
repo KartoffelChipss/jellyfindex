@@ -50,9 +50,8 @@
       "label": "PS4 (pkg-zone)"
     },
     {
-      "type": "other",
-      "url": "https://flathub.org/apps/fun.dragonfly.switchfin",
-      "label": "Flathub"
+      "type": "flathub",
+      "url": "https://flathub.org/apps/fun.dragonfly.switchfin"
     }
   ],
   "installationInstructions": {},

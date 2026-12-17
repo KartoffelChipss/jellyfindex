@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T20:31:15.291Z",
+  "generatedAt": "2026-12-17T20:45:47.411Z",
   "count": 25,
   "clients": [
     {
@@ -220,14 +220,12 @@
           "url": "https://f-droid.org/packages/com.unicornsonlsd.finamp/"
         },
         {
-          "type": "other",
-          "url": "https://flathub.org/en/apps/com.unicornsonlsd.finamp",
-          "label": "Flathub"
+          "type": "flathub",
+          "url": "https://flathub.org/en/apps/com.unicornsonlsd.finamp"
         },
         {
-          "type": "other",
-          "url": "https://aur.archlinux.org/packages/finamp",
-          "label": "AUR"
+          "type": "aur",
+          "url": "https://aur.archlinux.org/packages/finamp"
         },
         {
           "type": "documentation",
@@ -896,7 +894,7 @@
           "sourcelink": true
         },
         {
-          "type": "other",
+          "type": "flathub",
           "url": "https://flathub.org/apps/details/com.github.iwalton3.jellyfin-mpv-shim",
           "label": "Flathub (Linux)"
         },
@@ -1881,9 +1879,8 @@
           "label": "PS4 (pkg-zone)"
         },
         {
-          "type": "other",
-          "url": "https://flathub.org/apps/fun.dragonfly.switchfin",
-          "label": "Flathub"
+          "type": "flathub",
+          "url": "https://flathub.org/apps/fun.dragonfly.switchfin"
         }
       ],
       "installationInstructions": {},
