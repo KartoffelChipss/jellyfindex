@@ -1,0 +1,17 @@
+name: Skin Manager
+logo: ./logo.webp
+developerName: danieladov
+developerGithub: danieladov
+dateAdded: 2026-12-17
+dateCreated: 2020-11-08
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: MIT
+    url: https://github.com/danieladov/jellyfin-plugin-skin-manager/blob/master/LICENSE
+shortDescription: Browse, customize, preview, and apply Jellyfin themes directly from the dashboard, without copying CSS by hand.
+categories:
+    - theme
+links:
+    - type: github
+      url: https://github.com/danieladov/jellyfin-plugin-skin-manager
