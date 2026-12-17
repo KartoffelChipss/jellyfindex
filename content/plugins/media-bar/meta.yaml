@@ -1,0 +1,33 @@
+name: Media Bar
+logo: ./logo.webp
+developerName: IAmParadox27
+developerGithub: IAmParadox27
+dateAdded: 2026-12-17
+dateCreated: 2025-02-06
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: DBAD
+    url: https://github.com/IAmParadox27/jellyfin-plugin-media-bar/blob/main/LICENSE.md
+shortDescription: Adds a large featured content slideshow to the top of the Jellyfin home screen to show off movies and shows from your library.
+previewImages:
+    - image: ./preview-images/desktop.webp
+      title: Desktop
+    - image: ./preview-images/mobile.webp
+      title: Mobile
+categories:
+    - general
+requires:
+    - file-transformation
+minimumJellyfinVersion: '10.10.6'
+links:
+    - type: github
+      url: https://github.com/IAmParadox27/jellyfin-plugin-media-bar
+    - type: other
+      url: https://github.com/MakD/Jellyfin-Media-Bar
+      label: Original project
+    - type: other
+      url: https://features.iamparadox.dev/
+      label: Feature requests
+    - type: donation
+      url: https://ko-fi.com/iamparadox27
