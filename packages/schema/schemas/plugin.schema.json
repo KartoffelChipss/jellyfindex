@@ -98,6 +98,13 @@
         "type": "string"
       }
     },
+    "worksWith": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "relatedClients": {
       "default": [],
       "type": "array",

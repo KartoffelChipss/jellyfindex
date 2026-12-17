@@ -174,14 +174,15 @@ content/clients/<slug>/install/ios.md
 
 ### Plugins (`content/plugins/<slug>/`)
 
-| Field                      | Notes                                                                                          |
-| -------------------------- | ---------------------------------------------------------------------------------------------- |
-| `logo`                     | Required                                                                                       |
-| `categories`               | Required, at least one. See the [full category list](packages/schema/src/plugin-categories.ts) |
-| `requires`                 | Slugs of other plugin entries this plugin depends on                                           |
-| `relatedClients`           | Slugs of companion client entries in `content/clients/`                                        |
-| `minimumJellyfinVersion`   | Optional version string                                                                        |
-| `installationInstructions` | A single string of steps, inline or in an `install.md` file (not per-platform)                 |
+| Field                      | Notes                                                                                                                      |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `logo`                     | Required                                                                                                                   |
+| `categories`               | Required, at least one. See the [full category list](packages/schema/src/plugin-categories.ts)                             |
+| `requires`                 | Slugs of other plugin entries this plugin depends on                                                                       |
+| `worksWith`                | Slugs of other plugin entries that complement this one but aren't needed to use it. Don't repeat anything from `requires`. |
+| `relatedClients`           | Slugs of companion client entries in `content/clients/`                                                                    |
+| `minimumJellyfinVersion`   | Optional version string                                                                                                    |
+| `installationInstructions` | A single string of steps, inline or in an `install.md` file (not per-platform)                                             |
 
 For plugins, installation steps go in `content/plugins/<slug>/install.md`, or inline as a plain string under `installationInstructions` in `meta.yaml`.
 
@@ -195,7 +196,7 @@ Themes have no `logo`/`banner`/`platforms`/`categories`. The theme's `previewIma
 pnpm run validate
 ```
 
-This checks that every entry's directory name is a valid lowercase kebab-case slug, validates its schema, verifies referenced images exist and fit the size/dimension limits, and checks cross-references (`relatedPlugins`, `relatedClients`, `requires`) point at real entries. Fix anything it reports before opening a PR.
+This checks that every entry's directory name is a valid lowercase kebab-case slug, validates its schema, verifies referenced images exist and fit the size/dimension limits, and checks cross-references (`relatedPlugins`, `relatedClients`, `requires`, `worksWith`) point at real entries. Fix anything it reports before opening a PR.
 
 Also run:
 

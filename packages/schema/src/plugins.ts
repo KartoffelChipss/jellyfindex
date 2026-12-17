@@ -29,6 +29,8 @@ function buildPluginFields<ImageSchema extends z.ZodType>(imageSchema: ImageSche
 
         // Ids (directory slugs) of other plugin entries this plugin requires
         requires: z.array(z.string()).default([]),
+        // Ids of other plugin entries that complement this one, but aren't needed to use it
+        worksWith: z.array(z.string()).default([]),
         relatedClients: z.array(z.string()).default([]),
 
         official: z.boolean().default(false),
@@ -59,6 +61,16 @@ export function buildPluginSchema<ImageSchema extends z.ZodType>(imageSchema: Im
                 message:
                     'openSource is true but no link has sourcelink true (add a link with sourcelink: true, or set the type to github/gitlab/bitbucket/sourcehut/codeberg)',
             });
+        }
+
+        for (const id of data.worksWith) {
+            if (data.requires.includes(id)) {
+                ctx.addIssue({
+                    code: 'custom',
+                    path: ['worksWith'],
+                    message: `"${id}" is already listed in requires, remove it from one of the two`,
+                });
+            }
         }
     });
 }

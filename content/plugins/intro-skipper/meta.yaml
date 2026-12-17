@@ -13,6 +13,8 @@ shortDescription: Automatically detects intros and credits in your library so yo
 categories:
     - automation
     - library
+worksWith:
+    - file-transformation
 links:
     - type: github
       url: https://github.com/intro-skipper/intro-skipper

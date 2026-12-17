@@ -27,6 +27,10 @@ const requiredPlugins = (
     await Promise.all(plugin.requires.map((id) => getEntry('plugins', id)))
 ).filter((entry) => entry !== undefined);
 
+const worksWithPlugins = (
+    await Promise.all(plugin.worksWith.map((id) => getEntry('plugins', id)))
+).filter((entry) => entry !== undefined);
+
 const relatedClients = (
     await Promise.all(plugin.relatedClients.map((id) => getEntry('clients', id)))
 ).filter((entry) => entry !== undefined);
@@ -43,6 +47,13 @@ const relatedClients = (
             requiredPlugins.length > 0 && (
                 <Fact label="Requires">
                     <ProjectLinks entries={requiredPlugins} />
+                </Fact>
+            )
+        }
+        {
+            worksWithPlugins.length > 0 && (
+                <Fact label="Works well with">
+                    <ProjectLinks entries={worksWithPlugins} />
                 </Fact>
             )
         }

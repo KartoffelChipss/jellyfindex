@@ -26,6 +26,9 @@ previewImages:
 categories:
     - general
     - integrations
+worksWith:
+    - intro-skipper
+    - plugin-pages
 minimumJellyfinVersion: '10.11.0'
 links:
     - type: github

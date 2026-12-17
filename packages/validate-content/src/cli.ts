@@ -127,6 +127,7 @@ const COLLECTIONS: {
         buildInstallationInstructions: readSingleInstallationInstructions,
         crossReferenceFields: [
             { field: 'requires', target: 'plugins' },
+            { field: 'worksWith', target: 'plugins' },
             { field: 'relatedClients', target: 'clients' },
         ],
     },
