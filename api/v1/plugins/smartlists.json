@@ -1,0 +1,60 @@
+{
+  "id": "smartlists",
+  "url": "https://jellyfindex.com/plugins/smartlists",
+  "name": "SmartLists",
+  "developerName": "jyourstone",
+  "developerGithub": "jyourstone",
+  "dateAdded": "2026-12-17T00:00:00.000Z",
+  "dateCreated": "2025-06-27T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "AGPL-3.0",
+    "url": "https://github.com/jyourstone/jellyfin-smartlists-plugin/blob/main/LICENSE"
+  },
+  "shortDescription": "Create rule-based playlists and collections that keep themselves up to date, for movies, shows, music, and everything else in your library.",
+  "description": "SmartLists creates playlists and collections from rules instead of hand-picked items. A list can be as simple as one genre, or combine several groups of rules, such as unwatched action movies from the 90s. Lists refresh automatically when your library or playback status changes, or on a schedule.\n\nEverything is set up through a web interface in the Jellyfin dashboard, where you can build rules, choose how items are sorted, and start from built-in templates. Lists can also be filled from external sources such as IMDb, Letterboxd, Trakt, TMDB, MDBList, and ListenBrainz, and the plugin shows which of those titles are missing from your library.\n\nServer admins can use SmartLists on its own. To let regular users manage their own lists from the sidebar, install [Plugin Pages](/plugins/plugin-pages) and the [File Transformation](/plugins/file-transformation) plugin it depends on.\n\nThe project is based on the original [SmartPlaylist plugin](https://github.com/ankenyr/jellyfin-smartplaylist-plugin) by ankenyr.",
+  "categories": [
+    "library",
+    "automation"
+  ],
+  "requires": [],
+  "worksWith": [
+    "plugin-pages"
+  ],
+  "relatedClients": [],
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "minimumJellyfinVersion": "10.11.0",
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/jyourstone/jellyfin-smartlists-plugin"
+    },
+    {
+      "type": "documentation",
+      "url": "https://jellyfin-smartlists-plugin.dinsten.se"
+    }
+  ],
+  "installationInstructions": "1. Add `https://raw.githubusercontent.com/jyourstone/jellyfin-plugin-manifest/main/manifest.json` as a plugin repository in **Dashboard → Plugins → Repositories**.\n2. Find **SmartLists** in the catalogue and install it.\n3. Restart Jellyfin.\n4. Open **Dashboard → My Plugins → SmartLists** and create your first list in the **Create List** tab.\n\nNew releases require Jellyfin 12. Servers on Jellyfin 10.11 are offered version 12.0.1.0, which keeps working but doesn't get new features. If the plugin shows as not supported after upgrading to Jellyfin 12, update it to the latest version.\n\nTo give regular users access, also install [File Transformation](/plugins/file-transformation) and then [Plugin Pages](/plugins/plugin-pages) (version 3.0.0.0 or newer), and restart Jellyfin.",
+  "aiUsage": "ai-assisted",
+  "aiDescription": "According to the project's README, much of the recent work has been AI-assisted, while the repository, releases, and documentation are reviewed and maintained by the project owner.",
+  "logo": "https://jellyfindex.com/_astro/logo.ujGZjS26_Z2dWtpk.webp",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/create.CjwaT4SZ_232dlQ.webp",
+      "title": "Create a list"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/manage.C5--XmNK_Z1Ajii0.webp",
+      "title": "Manage lists"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/status.B8fpmgAa_Z160Q0I.webp",
+      "title": "Refresh status"
+    }
+  ],
+  "repoStats": null
+}

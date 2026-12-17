@@ -1,0 +1,80 @@
+{
+  "id": "jellyfin-enhanced",
+  "url": "https://jellyfindex.com/plugins/jellyfin-enhanced",
+  "name": "Jellyfin Enhanced",
+  "developerName": "n00bcodr",
+  "developerGithub": "n00bcodr",
+  "dateAdded": "2026-12-17T00:00:00.000Z",
+  "dateCreated": "2025-06-27T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://github.com/n00bcodr/Jellyfin-Enhanced/blob/main/LICENSE"
+  },
+  "shortDescription": "Adds a large set of optional features to the Jellyfin web client, including Seerr requests, quality tags on posters, spoiler protection, bookmarks, a release calendar, and keyboard shortcuts.",
+  "description": "Jellyfin Enhanced bundles many browsing and playback improvements for the Jellyfin web client into a single plugin. It can show quality, language, and rating tags on posters, add reviews and streaming availability to detail pages, and hide spoilers for episodes you haven't watched yet. The player gains a custom pause screen, timeline bookmarks, subtitle styling, and configurable keyboard shortcuts.\n\nIt also connects to other services. With Seerr, users can search for and request missing titles without leaving Jellyfin. Sonarr and Radarr add a release calendar and download progress. Some features, such as streaming availability, need a TMDB API key.\n\nServer admins choose which features are available, and many are off by default. Users can then adjust their own settings in the Enhanced panel. Most of the interface changes only appear in clients that load the server's web interface, while some server-side features, such as Spoiler Guard, also work in native apps.\n\nThe plugin works on its own. If [Intro Skipper](/plugins/intro-skipper) is installed, its segments can be used to skip intros and outros automatically. [Plugin Pages](/plugins/plugin-pages) can optionally be used to add links to the plugin's pages to the sidebar.",
+  "categories": [
+    "general",
+    "integrations"
+  ],
+  "requires": [],
+  "worksWith": [
+    "intro-skipper",
+    "plugin-pages"
+  ],
+  "relatedClients": [],
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "minimumJellyfinVersion": "10.11.0",
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/n00bcodr/Jellyfin-Enhanced"
+    },
+    {
+      "type": "documentation",
+      "url": "https://n00bcodr.github.io/Jellyfin-Enhanced/"
+    },
+    {
+      "type": "discord",
+      "url": "https://discord.gg/EYNFf7y4CG"
+    },
+    {
+      "type": "donation",
+      "url": "https://ko-fi.com/n00bcodr"
+    }
+  ],
+  "installationInstructions": "1. Add `https://raw.githubusercontent.com/n00bcodr/jellyfin-plugins/main/manifest.json` as a plugin repository in **Dashboard → Plugins → Repositories**. Jellyfin installs the build that matches your server version.\n2. Find **Jellyfin Enhanced** in the catalogue and install it.\n3. Restart Jellyfin and refresh your browser with `Ctrl` + `F5`.\n4. Press `?` in the web client to open the Enhanced panel and check that the plugin has loaded.\n\nAdmin settings are under **Dashboard → Plugins → Jellyfin Enhanced**. See the [documentation](https://n00bcodr.github.io/Jellyfin-Enhanced/) for setting up Seerr, Sonarr, Radarr, and other integrations.",
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.B6yiQEeT_23N2Cd.webp",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/library-tags.CAD_rH83_XpiCI.webp",
+      "title": "Poster tags"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/details.BwmNhgiI_1TeROV.webp",
+      "title": "Movie details"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/requests.yhFYGspB_Z15O1th.webp",
+      "title": "Requests"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/calendar.BMF03qrY_Z1pAfqY.webp",
+      "title": "Release calendar"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/recommendations.BdfwSu1Y_cFgLK.webp",
+      "title": "Recommendations"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/pause-screen.fPwsKHtD_ZvoaaE.webp",
+      "title": "Pause screen"
+    }
+  ],
+  "repoStats": null
+}

@@ -20,6 +20,7 @@
   "requires": [
     "file-transformation"
   ],
+  "worksWith": [],
   "relatedClients": [],
   "official": false,
   "beta": false,

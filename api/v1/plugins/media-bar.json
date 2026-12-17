@@ -1,0 +1,64 @@
+{
+  "id": "media-bar",
+  "url": "https://jellyfindex.com/plugins/media-bar",
+  "name": "Media Bar",
+  "developerName": "IAmParadox27",
+  "developerGithub": "IAmParadox27",
+  "dateAdded": "2026-12-17T00:00:00.000Z",
+  "dateCreated": "2025-02-06T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "DBAD",
+    "url": "https://github.com/IAmParadox27/jellyfin-plugin-media-bar/blob/main/LICENSE.md"
+  },
+  "shortDescription": "Adds a large featured content slideshow to the top of the Jellyfin home screen to show off movies and shows from your library.",
+  "description": "Media Bar adds a fullscreen slideshow to the top of the Jellyfin home screen. Each slide features a movie or show from your library with its artwork, ratings, genres, and plot, along with buttons to play it or open its details. Slides can also play trailers.\n\nBy default, the bar shows a random selection. Server admins can feature specific titles instead by choosing a playlist or providing a list of items, and can change settings such as the number of slides, how long each one is shown, and whether trailers and animations are enabled.\n\nThe slideshow itself is made by [MakD](https://github.com/MakD/Jellyfin-Media-Bar). This plugin packages it so it can be installed and configured from the dashboard, without editing Jellyfin's web files by hand. It requires the [File Transformation](/plugins/file-transformation) plugin.",
+  "categories": [
+    "general"
+  ],
+  "requires": [
+    "file-transformation"
+  ],
+  "worksWith": [],
+  "relatedClients": [],
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "minimumJellyfinVersion": "10.10.6",
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/IAmParadox27/jellyfin-plugin-media-bar"
+    },
+    {
+      "type": "other",
+      "url": "https://github.com/MakD/Jellyfin-Media-Bar",
+      "label": "Original project"
+    },
+    {
+      "type": "other",
+      "url": "https://features.iamparadox.dev/",
+      "label": "Feature requests"
+    },
+    {
+      "type": "donation",
+      "url": "https://ko-fi.com/iamparadox27"
+    }
+  ],
+  "installationInstructions": "1. Add `https://www.iamparadox.dev/jellyfin/plugins/manifest.json` as a plugin repository in **Dashboard → Plugins → Repositories**.\n2. Install [File Transformation](/plugins/file-transformation) (version 2.2.1.0 or newer) from the catalogue. It is required.\n3. Install **Media Bar** from the catalogue, then restart Jellyfin.\n4. Force-refresh the page (or app) to see the bar at the top of the home screen.\n\nEach release is built for specific Jellyfin versions. If the plugin is missing from the catalogue after a Jellyfin update, a compatible version may not be available yet.\n\nTo feature a playlist, open the plugin's settings, turn off **Use physical avatars file**, and enter the playlist's name under **Avatars Playlist**.",
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.DLKVPWff_FEqmb.webp",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/desktop.BskZsu8q_htbFc.webp",
+      "title": "Desktop"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/mobile.I3mFAAyy_1E44eP.webp",
+      "title": "Mobile"
+    }
+  ],
+  "repoStats": null
+}

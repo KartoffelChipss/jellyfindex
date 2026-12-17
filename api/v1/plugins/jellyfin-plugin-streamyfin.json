@@ -20,6 +20,7 @@
     "notifications"
   ],
   "requires": [],
+  "worksWith": [],
   "relatedClients": [
     "streamyfin"
   ],

@@ -18,6 +18,7 @@
     "companion"
   ],
   "requires": [],
+  "worksWith": [],
   "relatedClients": [
     "pelagica"
   ],

@@ -21,6 +21,7 @@
     "file-transformation",
     "plugin-pages"
   ],
+  "worksWith": [],
   "relatedClients": [],
   "official": false,
   "beta": false,

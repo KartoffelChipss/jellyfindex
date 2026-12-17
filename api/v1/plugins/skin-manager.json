@@ -1,0 +1,38 @@
+{
+  "id": "skin-manager",
+  "url": "https://jellyfindex.com/plugins/skin-manager",
+  "name": "Skin Manager",
+  "developerName": "danieladov",
+  "developerGithub": "danieladov",
+  "dateAdded": "2026-12-17T00:00:00.000Z",
+  "dateCreated": "2020-11-08T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "MIT",
+    "url": "https://github.com/danieladov/jellyfin-plugin-skin-manager/blob/master/LICENSE"
+  },
+  "shortDescription": "Browse, customize, preview, and apply Jellyfin themes directly from the dashboard, without copying CSS by hand.",
+  "description": "Skin Manager lets server admins install and customize themes from the Jellyfin dashboard instead of pasting CSS by hand. Its built-in catalog includes many popular themes, such as [Abyss](/themes/abyss), [ElegantFin](/themes/elegantfin), [Catppuccin](/themes/catppuccin), and [Scyfin](/themes/scyfin), and can be filtered by Jellyfin version and layout.\n\nEach theme comes with its own options, such as colors, fonts, and toggles, and changes show up in a live preview before you apply them. You can also add your own CSS, export your setup to share it, import themes from others, and subscribe to additional theme catalogs.\n\nSkin Manager applies themes through Jellyfin's custom CSS setting, so they affect the whole server. It keeps a history of applied themes and backs up any existing custom CSS before replacing it, so you can go back to an earlier setup.",
+  "categories": [
+    "theme"
+  ],
+  "requires": [],
+  "worksWith": [],
+  "relatedClients": [],
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/danieladov/jellyfin-plugin-skin-manager"
+    }
+  ],
+  "installationInstructions": "1. Add `https://raw.githubusercontent.com/danieladov/JellyfinPluginManifest/master/manifest.json` as a plugin repository in **Dashboard → Plugins → Repositories**.\n2. Find **Skin Manager** in the catalogue and install it.\n3. Restart Jellyfin.\n4. Open **Dashboard → Plugins → Skin Manager**, pick a theme under **Presets**, adjust it under **Customize**, and click **Apply Skin**.\n\nVersion 3 requires Jellyfin 12.0 or newer. Older servers are offered version 2, which doesn't have all of the features described here.\n\nIf your reverse proxy sets a strict `Content-Security-Policy`, you may need to allow the domains that themes load their files from, such as `cdn.jsdelivr.net`.",
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.DNeDQ2u4_Z25yW1r.webp",
+  "previewImages": [],
+  "repoStats": null
+}

@@ -1,0 +1,49 @@
+{
+  "id": "intro-skipper",
+  "url": "https://jellyfindex.com/plugins/intro-skipper",
+  "name": "Intro Skipper",
+  "developerName": "Intro Skipper Team",
+  "developerGithub": "intro-skipper",
+  "dateAdded": "2026-12-17T00:00:00.000Z",
+  "dateCreated": "2023-10-02T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://github.com/intro-skipper/intro-skipper/blob/12.0/LICENSE"
+  },
+  "shortDescription": "Automatically detects intros and credits in your library so you can skip them with a button or have them skipped for you.",
+  "description": "Intro Skipper analyzes the media in your library to find intros and credits. It compares audio fingerprints between episodes of a season to spot the parts they share, and can also use chapter information and black frames. All analysis runs locally on your own server.\n\nThe results are stored as Jellyfin media segments, so any client that supports them can offer a skip button or skip automatically, depending on each user's playback settings. A dashboard page lets you review the detected timestamps, correct them by hand, or turn off automatic detection for individual items.\n\nSome optional web client tweaks, such as changing how long the skip button stays visible, need the [File Transformation](/plugins/file-transformation) plugin. Everything else works without it.",
+  "categories": [
+    "automation",
+    "library"
+  ],
+  "requires": [],
+  "worksWith": [
+    "file-transformation"
+  ],
+  "relatedClients": [],
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/intro-skipper/intro-skipper"
+    },
+    {
+      "type": "documentation",
+      "url": "https://github.com/intro-skipper/intro-skipper/wiki"
+    },
+    {
+      "type": "discord",
+      "url": "https://discord.intro-skipper.org"
+    }
+  ],
+  "installationInstructions": "1. Add `https://intro-skipper.org/manifest.json` as a plugin repository in **Dashboard → Plugins → Repositories**. Jellyfin is automatically offered a release that matches its version.\n2. Find **Intro Skipper** in the catalogue and install it.\n3. Restart Jellyfin.\n4. Go to **Dashboard → Scheduled Tasks** and run **Detect and Analyze Media Segments** to start the first analysis.\n\nThe current release requires Jellyfin 12.4.0 or newer and Jellyfin's own `ffmpeg` build (7.1.3-1 or newer). The official and LinuxServer.io Docker images already include it. See the [installation guide](https://github.com/intro-skipper/intro-skipper/wiki/Installation) for other setups.",
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.B5UDlXNe_Z1dzo2G.webp",
+  "previewImages": [],
+  "repoStats": null
+}

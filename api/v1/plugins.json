@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T21:39:45.125Z",
-  "count": 7,
+  "generatedAt": "2026-12-17T22:15:00.180Z",
+  "count": 12,
   "plugins": [
     {
       "id": "archive-on-delete",
@@ -22,6 +22,7 @@
         "library"
       ],
       "requires": [],
+      "worksWith": [],
       "relatedClients": [],
       "official": false,
       "beta": false,
@@ -61,6 +62,7 @@
         "general"
       ],
       "requires": [],
+      "worksWith": [],
       "relatedClients": [],
       "official": false,
       "beta": false,
@@ -106,6 +108,7 @@
         "file-transformation",
         "plugin-pages"
       ],
+      "worksWith": [],
       "relatedClients": [],
       "official": false,
       "beta": false,
@@ -148,6 +151,135 @@
       }
     },
     {
+      "id": "intro-skipper",
+      "url": "https://jellyfindex.com/plugins/intro-skipper",
+      "name": "Intro Skipper",
+      "developerName": "Intro Skipper Team",
+      "developerGithub": "intro-skipper",
+      "dateAdded": "2026-12-17T00:00:00.000Z",
+      "dateCreated": "2023-10-02T00:00:00.000Z",
+      "submittedBy": "KartoffelChipss",
+      "openSource": true,
+      "license": {
+        "name": "GPL-3.0",
+        "url": "https://github.com/intro-skipper/intro-skipper/blob/12.0/LICENSE"
+      },
+      "shortDescription": "Automatically detects intros and credits in your library so you can skip them with a button or have them skipped for you.",
+      "description": "Intro Skipper analyzes the media in your library to find intros and credits. It compares audio fingerprints between episodes of a season to spot the parts they share, and can also use chapter information and black frames. All analysis runs locally on your own server.\n\nThe results are stored as Jellyfin media segments, so any client that supports them can offer a skip button or skip automatically, depending on each user's playback settings. A dashboard page lets you review the detected timestamps, correct them by hand, or turn off automatic detection for individual items.\n\nSome optional web client tweaks, such as changing how long the skip button stays visible, need the [File Transformation](/plugins/file-transformation) plugin. Everything else works without it.",
+      "categories": [
+        "automation",
+        "library"
+      ],
+      "requires": [],
+      "worksWith": [
+        "file-transformation"
+      ],
+      "relatedClients": [],
+      "official": false,
+      "beta": false,
+      "abandoned": false,
+      "ignoreAbandonedCheck": false,
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/intro-skipper/intro-skipper"
+        },
+        {
+          "type": "documentation",
+          "url": "https://github.com/intro-skipper/intro-skipper/wiki"
+        },
+        {
+          "type": "discord",
+          "url": "https://discord.intro-skipper.org"
+        }
+      ],
+      "installationInstructions": "1. Add `https://intro-skipper.org/manifest.json` as a plugin repository in **Dashboard → Plugins → Repositories**. Jellyfin is automatically offered a release that matches its version.\n2. Find **Intro Skipper** in the catalogue and install it.\n3. Restart Jellyfin.\n4. Go to **Dashboard → Scheduled Tasks** and run **Detect and Analyze Media Segments** to start the first analysis.\n\nThe current release requires Jellyfin 12.4.0 or newer and Jellyfin's own `ffmpeg` build (7.1.3-1 or newer). The official and LinuxServer.io Docker images already include it. See the [installation guide](https://github.com/intro-skipper/intro-skipper/wiki/Installation) for other setups.",
+      "aiUsage": "unknown",
+      "logo": "https://jellyfindex.com/_astro/logo.B5UDlXNe_Z1dzo2G.webp",
+      "previewImages": [],
+      "repoStats": null
+    },
+    {
+      "id": "jellyfin-enhanced",
+      "url": "https://jellyfindex.com/plugins/jellyfin-enhanced",
+      "name": "Jellyfin Enhanced",
+      "developerName": "n00bcodr",
+      "developerGithub": "n00bcodr",
+      "dateAdded": "2026-12-17T00:00:00.000Z",
+      "dateCreated": "2025-06-27T00:00:00.000Z",
+      "submittedBy": "KartoffelChipss",
+      "openSource": true,
+      "license": {
+        "name": "GPL-3.0",
+        "url": "https://github.com/n00bcodr/Jellyfin-Enhanced/blob/main/LICENSE"
+      },
+      "shortDescription": "Adds a large set of optional features to the Jellyfin web client, including Seerr requests, quality tags on posters, spoiler protection, bookmarks, a release calendar, and keyboard shortcuts.",
+      "description": "Jellyfin Enhanced bundles many browsing and playback improvements for the Jellyfin web client into a single plugin. It can show quality, language, and rating tags on posters, add reviews and streaming availability to detail pages, and hide spoilers for episodes you haven't watched yet. The player gains a custom pause screen, timeline bookmarks, subtitle styling, and configurable keyboard shortcuts.\n\nIt also connects to other services. With Seerr, users can search for and request missing titles without leaving Jellyfin. Sonarr and Radarr add a release calendar and download progress. Some features, such as streaming availability, need a TMDB API key.\n\nServer admins choose which features are available, and many are off by default. Users can then adjust their own settings in the Enhanced panel. Most of the interface changes only appear in clients that load the server's web interface, while some server-side features, such as Spoiler Guard, also work in native apps.\n\nThe plugin works on its own. If [Intro Skipper](/plugins/intro-skipper) is installed, its segments can be used to skip intros and outros automatically. [Plugin Pages](/plugins/plugin-pages) can optionally be used to add links to the plugin's pages to the sidebar.",
+      "categories": [
+        "general",
+        "integrations"
+      ],
+      "requires": [],
+      "worksWith": [
+        "intro-skipper",
+        "plugin-pages"
+      ],
+      "relatedClients": [],
+      "official": false,
+      "beta": false,
+      "abandoned": false,
+      "ignoreAbandonedCheck": false,
+      "minimumJellyfinVersion": "10.11.0",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/n00bcodr/Jellyfin-Enhanced"
+        },
+        {
+          "type": "documentation",
+          "url": "https://n00bcodr.github.io/Jellyfin-Enhanced/"
+        },
+        {
+          "type": "discord",
+          "url": "https://discord.gg/EYNFf7y4CG"
+        },
+        {
+          "type": "donation",
+          "url": "https://ko-fi.com/n00bcodr"
+        }
+      ],
+      "installationInstructions": "1. Add `https://raw.githubusercontent.com/n00bcodr/jellyfin-plugins/main/manifest.json` as a plugin repository in **Dashboard → Plugins → Repositories**. Jellyfin installs the build that matches your server version.\n2. Find **Jellyfin Enhanced** in the catalogue and install it.\n3. Restart Jellyfin and refresh your browser with `Ctrl` + `F5`.\n4. Press `?` in the web client to open the Enhanced panel and check that the plugin has loaded.\n\nAdmin settings are under **Dashboard → Plugins → Jellyfin Enhanced**. See the [documentation](https://n00bcodr.github.io/Jellyfin-Enhanced/) for setting up Seerr, Sonarr, Radarr, and other integrations.",
+      "aiUsage": "unknown",
+      "logo": "https://jellyfindex.com/_astro/logo.B6yiQEeT_23N2Cd.webp",
+      "previewImages": [
+        {
+          "image": "https://jellyfindex.com/_astro/library-tags.CAD_rH83_XpiCI.webp",
+          "title": "Poster tags"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/details.BwmNhgiI_1TeROV.webp",
+          "title": "Movie details"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/requests.yhFYGspB_Z15O1th.webp",
+          "title": "Requests"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/calendar.BMF03qrY_Z1pAfqY.webp",
+          "title": "Release calendar"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/recommendations.BdfwSu1Y_cFgLK.webp",
+          "title": "Recommendations"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/pause-screen.fPwsKHtD_ZvoaaE.webp",
+          "title": "Pause screen"
+        }
+      ],
+      "repoStats": null
+    },
+    {
       "id": "jellyfin-plugin-streamyfin",
       "url": "https://jellyfindex.com/plugins/jellyfin-plugin-streamyfin",
       "name": "Streamyfin Companion Plugin",
@@ -169,6 +301,7 @@
         "notifications"
       ],
       "requires": [],
+      "worksWith": [],
       "relatedClients": [
         "streamyfin"
       ],
@@ -208,6 +341,70 @@
       }
     },
     {
+      "id": "media-bar",
+      "url": "https://jellyfindex.com/plugins/media-bar",
+      "name": "Media Bar",
+      "developerName": "IAmParadox27",
+      "developerGithub": "IAmParadox27",
+      "dateAdded": "2026-12-17T00:00:00.000Z",
+      "dateCreated": "2025-02-06T00:00:00.000Z",
+      "submittedBy": "KartoffelChipss",
+      "openSource": true,
+      "license": {
+        "name": "DBAD",
+        "url": "https://github.com/IAmParadox27/jellyfin-plugin-media-bar/blob/main/LICENSE.md"
+      },
+      "shortDescription": "Adds a large featured content slideshow to the top of the Jellyfin home screen to show off movies and shows from your library.",
+      "description": "Media Bar adds a fullscreen slideshow to the top of the Jellyfin home screen. Each slide features a movie or show from your library with its artwork, ratings, genres, and plot, along with buttons to play it or open its details. Slides can also play trailers.\n\nBy default, the bar shows a random selection. Server admins can feature specific titles instead by choosing a playlist or providing a list of items, and can change settings such as the number of slides, how long each one is shown, and whether trailers and animations are enabled.\n\nThe slideshow itself is made by [MakD](https://github.com/MakD/Jellyfin-Media-Bar). This plugin packages it so it can be installed and configured from the dashboard, without editing Jellyfin's web files by hand. It requires the [File Transformation](/plugins/file-transformation) plugin.",
+      "categories": [
+        "general"
+      ],
+      "requires": [
+        "file-transformation"
+      ],
+      "worksWith": [],
+      "relatedClients": [],
+      "official": false,
+      "beta": false,
+      "abandoned": false,
+      "ignoreAbandonedCheck": false,
+      "minimumJellyfinVersion": "10.10.6",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/IAmParadox27/jellyfin-plugin-media-bar"
+        },
+        {
+          "type": "other",
+          "url": "https://github.com/MakD/Jellyfin-Media-Bar",
+          "label": "Original project"
+        },
+        {
+          "type": "other",
+          "url": "https://features.iamparadox.dev/",
+          "label": "Feature requests"
+        },
+        {
+          "type": "donation",
+          "url": "https://ko-fi.com/iamparadox27"
+        }
+      ],
+      "installationInstructions": "1. Add `https://www.iamparadox.dev/jellyfin/plugins/manifest.json` as a plugin repository in **Dashboard → Plugins → Repositories**.\n2. Install [File Transformation](/plugins/file-transformation) (version 2.2.1.0 or newer) from the catalogue. It is required.\n3. Install **Media Bar** from the catalogue, then restart Jellyfin.\n4. Force-refresh the page (or app) to see the bar at the top of the home screen.\n\nEach release is built for specific Jellyfin versions. If the plugin is missing from the catalogue after a Jellyfin update, a compatible version may not be available yet.\n\nTo feature a playlist, open the plugin's settings, turn off **Use physical avatars file**, and enter the playlist's name under **Avatars Playlist**.",
+      "aiUsage": "unknown",
+      "logo": "https://jellyfindex.com/_astro/logo.DLKVPWff_FEqmb.webp",
+      "previewImages": [
+        {
+          "image": "https://jellyfindex.com/_astro/desktop.BskZsu8q_htbFc.webp",
+          "title": "Desktop"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/mobile.I3mFAAyy_1E44eP.webp",
+          "title": "Mobile"
+        }
+      ],
+      "repoStats": null
+    },
+    {
       "id": "moonbase",
       "url": "https://jellyfindex.com/plugins/moonbase",
       "name": "Moonbase",
@@ -229,6 +426,7 @@
         "notifications"
       ],
       "requires": [],
+      "worksWith": [],
       "relatedClients": [
         "moonfin"
       ],
@@ -279,6 +477,7 @@
         "companion"
       ],
       "requires": [],
+      "worksWith": [],
       "relatedClients": [
         "pelagica"
       ],
@@ -330,6 +529,7 @@
       "requires": [
         "file-transformation"
       ],
+      "worksWith": [],
       "relatedClients": [],
       "official": false,
       "beta": false,
@@ -352,6 +552,104 @@
         "lastActivity": "2026-09-16T09:19:40Z",
         "isArchived": false
       }
+    },
+    {
+      "id": "skin-manager",
+      "url": "https://jellyfindex.com/plugins/skin-manager",
+      "name": "Skin Manager",
+      "developerName": "danieladov",
+      "developerGithub": "danieladov",
+      "dateAdded": "2026-12-17T00:00:00.000Z",
+      "dateCreated": "2020-11-08T00:00:00.000Z",
+      "submittedBy": "KartoffelChipss",
+      "openSource": true,
+      "license": {
+        "name": "MIT",
+        "url": "https://github.com/danieladov/jellyfin-plugin-skin-manager/blob/master/LICENSE"
+      },
+      "shortDescription": "Browse, customize, preview, and apply Jellyfin themes directly from the dashboard, without copying CSS by hand.",
+      "description": "Skin Manager lets server admins install and customize themes from the Jellyfin dashboard instead of pasting CSS by hand. Its built-in catalog includes many popular themes, such as [Abyss](/themes/abyss), [ElegantFin](/themes/elegantfin), [Catppuccin](/themes/catppuccin), and [Scyfin](/themes/scyfin), and can be filtered by Jellyfin version and layout.\n\nEach theme comes with its own options, such as colors, fonts, and toggles, and changes show up in a live preview before you apply them. You can also add your own CSS, export your setup to share it, import themes from others, and subscribe to additional theme catalogs.\n\nSkin Manager applies themes through Jellyfin's custom CSS setting, so they affect the whole server. It keeps a history of applied themes and backs up any existing custom CSS before replacing it, so you can go back to an earlier setup.",
+      "categories": [
+        "theme"
+      ],
+      "requires": [],
+      "worksWith": [],
+      "relatedClients": [],
+      "official": false,
+      "beta": false,
+      "abandoned": false,
+      "ignoreAbandonedCheck": false,
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/danieladov/jellyfin-plugin-skin-manager"
+        }
+      ],
+      "installationInstructions": "1. Add `https://raw.githubusercontent.com/danieladov/JellyfinPluginManifest/master/manifest.json` as a plugin repository in **Dashboard → Plugins → Repositories**.\n2. Find **Skin Manager** in the catalogue and install it.\n3. Restart Jellyfin.\n4. Open **Dashboard → Plugins → Skin Manager**, pick a theme under **Presets**, adjust it under **Customize**, and click **Apply Skin**.\n\nVersion 3 requires Jellyfin 12.0 or newer. Older servers are offered version 2, which doesn't have all of the features described here.\n\nIf your reverse proxy sets a strict `Content-Security-Policy`, you may need to allow the domains that themes load their files from, such as `cdn.jsdelivr.net`.",
+      "aiUsage": "unknown",
+      "logo": "https://jellyfindex.com/_astro/logo.DNeDQ2u4_Z25yW1r.webp",
+      "previewImages": [],
+      "repoStats": null
+    },
+    {
+      "id": "smartlists",
+      "url": "https://jellyfindex.com/plugins/smartlists",
+      "name": "SmartLists",
+      "developerName": "jyourstone",
+      "developerGithub": "jyourstone",
+      "dateAdded": "2026-12-17T00:00:00.000Z",
+      "dateCreated": "2025-06-27T00:00:00.000Z",
+      "submittedBy": "KartoffelChipss",
+      "openSource": true,
+      "license": {
+        "name": "AGPL-3.0",
+        "url": "https://github.com/jyourstone/jellyfin-smartlists-plugin/blob/main/LICENSE"
+      },
+      "shortDescription": "Create rule-based playlists and collections that keep themselves up to date, for movies, shows, music, and everything else in your library.",
+      "description": "SmartLists creates playlists and collections from rules instead of hand-picked items. A list can be as simple as one genre, or combine several groups of rules, such as unwatched action movies from the 90s. Lists refresh automatically when your library or playback status changes, or on a schedule.\n\nEverything is set up through a web interface in the Jellyfin dashboard, where you can build rules, choose how items are sorted, and start from built-in templates. Lists can also be filled from external sources such as IMDb, Letterboxd, Trakt, TMDB, MDBList, and ListenBrainz, and the plugin shows which of those titles are missing from your library.\n\nServer admins can use SmartLists on its own. To let regular users manage their own lists from the sidebar, install [Plugin Pages](/plugins/plugin-pages) and the [File Transformation](/plugins/file-transformation) plugin it depends on.\n\nThe project is based on the original [SmartPlaylist plugin](https://github.com/ankenyr/jellyfin-smartplaylist-plugin) by ankenyr.",
+      "categories": [
+        "library",
+        "automation"
+      ],
+      "requires": [],
+      "worksWith": [
+        "plugin-pages"
+      ],
+      "relatedClients": [],
+      "official": false,
+      "beta": false,
+      "abandoned": false,
+      "ignoreAbandonedCheck": false,
+      "minimumJellyfinVersion": "10.11.0",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/jyourstone/jellyfin-smartlists-plugin"
+        },
+        {
+          "type": "documentation",
+          "url": "https://jellyfin-smartlists-plugin.dinsten.se"
+        }
+      ],
+      "installationInstructions": "1. Add `https://raw.githubusercontent.com/jyourstone/jellyfin-plugin-manifest/main/manifest.json` as a plugin repository in **Dashboard → Plugins → Repositories**.\n2. Find **SmartLists** in the catalogue and install it.\n3. Restart Jellyfin.\n4. Open **Dashboard → My Plugins → SmartLists** and create your first list in the **Create List** tab.\n\nNew releases require Jellyfin 12. Servers on Jellyfin 10.11 are offered version 12.0.1.0, which keeps working but doesn't get new features. If the plugin shows as not supported after upgrading to Jellyfin 12, update it to the latest version.\n\nTo give regular users access, also install [File Transformation](/plugins/file-transformation) and then [Plugin Pages](/plugins/plugin-pages) (version 3.0.0.0 or newer), and restart Jellyfin.",
+      "aiUsage": "ai-assisted",
+      "aiDescription": "According to the project's README, much of the recent work has been AI-assisted, while the repository, releases, and documentation are reviewed and maintained by the project owner.",
+      "logo": "https://jellyfindex.com/_astro/logo.ujGZjS26_Z2dWtpk.webp",
+      "previewImages": [
+        {
+          "image": "https://jellyfindex.com/_astro/create.CjwaT4SZ_232dlQ.webp",
+          "title": "Create a list"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/manage.C5--XmNK_Z1Ajii0.webp",
+          "title": "Manage lists"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/status.B8fpmgAa_Z160Q0I.webp",
+          "title": "Refresh status"
+        }
+      ],
+      "repoStats": null
     }
   ]
 }
