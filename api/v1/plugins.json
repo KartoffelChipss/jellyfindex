@@ -1,7 +1,46 @@
 {
-  "generatedAt": "2026-12-17T20:49:30.959Z",
-  "count": 6,
+  "generatedAt": "2026-12-17T20:51:16.971Z",
+  "count": 7,
   "plugins": [
+    {
+      "id": "archive-on-delete",
+      "url": "https://jellyfindex.com/plugins/archive-on-delete",
+      "name": "Archive on Delete",
+      "developerName": "thatsage",
+      "developerGithub": "thatsage",
+      "dateAdded": "2026-12-16T00:00:00.000Z",
+      "dateCreated": "2026-12-15T00:00:00.000Z",
+      "submittedBy": "thatsage",
+      "openSource": true,
+      "license": {
+        "name": "MIT",
+        "url": "https://github.com/thatsage/jellyfin-archive-on-delete/blob/main/LICENSE"
+      },
+      "shortDescription": "Free up disk space without losing your Jellyfin collection - deleting a title swaps in a tiny stub and keeps the item, metadata and watch history.",
+      "description": "Archive on Delete frees up disk space without losing your Jellyfin collection.\nDeleting a title replaces its media file with a tiny (~3 kB) stub — the library\nitem, metadata and watch history stay. Delete an archived title again to remove\nthe stub and entry for good; a deletion record remains, so it can still be\nre-requested.\n\nPress Play to request the title back through Radarr, Sonarr or Seerr (all\noptional), or drop the real file back at its recorded path — restoration is\nrecognized during Jellyfin's library scans (no additional scheduled task).\nMovies, TV, anime, seasons and series; standard Jellyfin clients work as-is.\nMarkers clean up on verified restore. Standalone: nothing required unless you\nconfigure a provider.\n\nNot a backup: the original media file is removed. Source is MIT; compiled\nbinaries are GPL-3.0 (they link against Jellyfin's GPLv3 assemblies).",
+      "categories": [
+        "library"
+      ],
+      "requires": [],
+      "relatedClients": [],
+      "official": false,
+      "beta": false,
+      "abandoned": false,
+      "ignoreAbandonedCheck": false,
+      "minimumJellyfinVersion": "12.4",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/thatsage/jellyfin-archive-on-delete"
+        }
+      ],
+      "installationInstructions": "**Catalog (recommended):** Dashboard → Plugins → Repositories, add:\n\n    https://raw.githubusercontent.com/thatsage/jellyfin-archive-on-delete/main/manifest.json\n\nInstall **Archive on Delete** from the catalog and restart Jellyfin.\n\n**Manual:** download the zip from the [latest release](https://github.com/thatsage/jellyfin-archive-on-delete/releases/latest)\nand extract the entire release ZIP — including the license files — into a folder\nof your choice under `<data dir>/plugins/` (e.g. `ArchiveOnDelete`; it contains\n`Jellyfin.Plugin.ArchiveOnDelete.dll`, `meta.json` and both licenses), then\nrestart Jellyfin. On Windows the plugin folder must stay writable by the\nservice account (`NT AUTHORITY\\NETWORK SERVICE`); the catalog installer handles\nthis for you.",
+      "aiUsage": "vibe-coded",
+      "aiDescription": "Developed primarily with AI under human direction and review - code, tests and docs are AI-drafted; the maintainer reviews and approves everything.",
+      "logo": "https://jellyfindex.com/_astro/logo.BdL7ajwb_Z1a1Ruu.webp",
+      "previewImages": [],
+      "repoStats": null
+    },
     {
       "id": "file-transformation",
       "url": "https://jellyfindex.com/plugins/file-transformation",
