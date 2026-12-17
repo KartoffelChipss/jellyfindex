@@ -1,0 +1,41 @@
+name: KefinTweaks
+logo: ./logo.webp
+developerName: ranaldsgift
+developerGithub: ranaldsgift
+dateAdded: 2026-12-17
+dateCreated: 2025-09-09
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: MIT
+    url: https://github.com/ranaldsgift/KefinTweaks/blob/main/LICENSE
+shortDescription: A collection of tweaks for the Jellyfin web client, including a watchlist, a customizable home screen, better search, and viewing statistics. Runs through the JavaScript Injector plugin.
+previewImages:
+    - image: ./preview-images/watchlist.webp
+      title: Watchlist
+    - image: ./preview-images/progress.webp
+      title: Series progress
+    - image: ./preview-images/statistics.webp
+      title: Statistics
+    - image: ./preview-images/configuration.webp
+      title: Configuration
+categories:
+    - general
+requires:
+    - javascript-injector
+worksWith:
+    - file-transformation
+    - jellyfin-enhanced
+    - home-screen-sections
+relatedClients:
+    - pelagica
+    - afinity
+    - streamyfin
+minimumJellyfinVersion: '10.10.7'
+links:
+    - type: github
+      url: https://github.com/ranaldsgift/KefinTweaks
+    - type: discord
+      url: https://discord.gg/ussYu37xKG
+aiUsage: vibe-coded
+aiDescription: The developer describes the project as vibe coded. They say they act as a project manager who writes detailed prompts, and that they don't blindly include all of the generated code.

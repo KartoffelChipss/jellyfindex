@@ -1,0 +1,20 @@
+name: JavaScript Injector
+logo: ./logo.webp
+developerName: n00bcodr
+developerGithub: n00bcodr
+dateAdded: 2026-12-17
+dateCreated: 2025-07-30
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: GPL-3.0
+    url: https://github.com/n00bcodr/Jellyfin-JavaScript-Injector/blob/main/LICENSE
+shortDescription: Add custom JavaScript snippets to the Jellyfin web client and manage them from the dashboard, without editing Jellyfin's web files.
+categories:
+    - general
+minimumJellyfinVersion: '10.9.9'
+links:
+    - type: github
+      url: https://github.com/n00bcodr/Jellyfin-JavaScript-Injector
+    - type: donation
+      url: https://ko-fi.com/n00bcodr
