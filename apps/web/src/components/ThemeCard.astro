@@ -20,7 +20,9 @@ const { theme, id } = Astro.props;
 const cover = resolvePreviewImage(theme.previewImages[0]);
 ---
 
-<Card className="flex h-full flex-col gap-0 pt-0">
+<Card
+    className="flex h-full flex-col gap-0 pt-0 transition-shadow hover:shadow-lg hover:ring-foreground/30"
+>
     <a href={'/themes/' + id} class="relative block w-full overflow-hidden rounded-t-lg">
         <Image
             src={cover.image}

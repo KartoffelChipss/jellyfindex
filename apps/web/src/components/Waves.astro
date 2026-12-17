@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Rider {
+    href: string;
+    name: string;
+    logo: ImageMetadata;
+}
+
+interface Props {
+    riders?: Rider[];
+    periods?: number;
+    gap?: number;
+    thickness?: number;
+    amplitude?: number;
+    animated?: boolean;
+    class?: string;
+}
+
+const {
+    riders = [],
+    periods = 1.5,
+    gap = 84,
+    thickness = 36,
+    amplitude = 22,
+    animated = false,
+    class: className,
+} = Astro.props;
+
+const DURATION = 26;
+const LINE_OPACITY = [0.05, 0.08, 0.12];
+/** Phase shift of each line, in periods. */
+const LINE_PHASE = [0, 0.12, 0.28];
+
+const height = gap * 4;
+
+function wavePath(line: number) {
+    const base = gap * (line + 1);
+    let x = (LINE_PHASE[line] - 1) * 100;
+    let down = true;
+    let d = `M${x},${base + amplitude}`;
+    while (x < periods * 200) {
+        const from = base + (down ? amplitude : -amplitude);
+        const to = base + (down ? -amplitude : amplitude);
+        d += `C${(x + 18.21).toFixed(2)},${from} ${(x + 31.79).toFixed(2)},${to} ${x + 50},${to}`;
+        x += 50;
+        down = !down;
+    }
+    return d;
+}
+
+const perLine = Math.ceil(riders.length / 3);
+const placedRiders = riders.map((rider, index) => {
+    const line = index % 3;
+    const column = Math.floor(index / 3);
+    const x = (column + 0.28 + line * 0.22) / perLine;
+    const phase = (((x * periods - LINE_PHASE[line]) % 1) + 1) % 1;
+    return {
+        ...rider,
+        style: [
+            `left:${(x * 100).toFixed(2)}%`,
+            `top:${gap * (line + 1)}px`,
+            `--rest:${(amplitude * Math.cos(2 * Math.PI * phase)).toFixed(1)}px`,
+            `animation-delay:${(-DURATION * phase).toFixed(2)}s`,
+        ].join(';'),
+    };
+});
+---
+
+<div
+    class:list={['waves relative overflow-hidden', { animated }, className]}
+    style={`height:${height}px;--amplitude:${amplitude}px;--duration:${DURATION}s;--period:${100 / (2 * periods)}%`}
+>
+    <svg
+        viewBox={`0 0 ${periods * 200} ${height}`}
+        preserveAspectRatio="none"
+        fill="none"
+        stroke="currentColor"
+        stroke-width={thickness}
+        class="absolute inset-y-0 left-0 h-full w-[200%] max-w-none"
+        aria-hidden="true"
+    >
+        {
+            LINE_OPACITY.map((opacity, line) => (
+                <path
+                    d={wavePath(line)}
+                    stroke-opacity={opacity}
+                    vector-effect="non-scaling-stroke"
+                />
+            ))
+        }
+    </svg>
+    {
+        placedRiders.map(({ href, name, logo, style }) => (
+            <a href={href} aria-label={name} title={name} style={style} class="rider">
+                <Image
+                    src={logo}
+                    alt=""
+                    width={128}
+                    height={128}
+                    loading="eager"
+                    class="size-12 max-w-none rounded-xl bg-neutral-900 object-contain shadow-lg ring-1 ring-foreground/10 transition-transform duration-200 hover:scale-110 sm:size-16 sm:rounded-2xl"
+                />
+            </a>
+        ))
+    }
+</div>
+
+<style>
+    .rider {
+        position: absolute;
+        width: max-content;
+        translate: -50% calc(-50% + var(--rest));
+        border-radius: 1rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .animated svg {
+            animation: drift var(--duration) linear infinite;
+        }
+        .animated .rider {
+            animation: ride calc(var(--duration) / 2) cubic-bezier(0.3642, 0, 0.6358, 1) infinite
+                alternate;
+        }
+        /* Hold still while someone is hovering to clik a logo */
+        .animated:is(:hover, :focus-within) :is(svg, .rider) {
+            animation-play-state: paused;
+        }
+    }
+
+    @keyframes drift {
+        to {
+            transform: translateX(calc(-1 * var(--period)));
+        }
+    }
+
+    @keyframes ride {
+        from {
+            translate: -50% calc(-50% + var(--amplitude));
+        }
+        to {
+            translate: -50% calc(-50% - var(--amplitude));
+        }
+    }
+</style>

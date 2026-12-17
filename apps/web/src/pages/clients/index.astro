@@ -6,6 +6,7 @@ import { ListSort } from '@/components/ListSort';
 import ClientCard from '@/components/ClientCard.astro';
 import { Input } from '@/components/ui/input';
 import ListSeoSection from '@/components/ListSeoSection.astro';
+import PageHeader from '@/components/PageHeader.astro';
 import Layout from '@/layouts/Layout.astro';
 import { getSortKeys, sortEntries } from '@/lib/sort-entries';
 import { ALL_PLATFORMS, labelForPlatform, type Platform } from '@jellyfindex/schema';
@@ -85,13 +86,10 @@ const jsonLd = {
     </Fragment>
 
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <header class="mb-10 text-center">
-            <h1 class="font-heading text-4xl font-semibold tracking-tight">Jellyfin Clients</h1>
-            <p class="mx-auto mt-3 max-w-xl text-balance text-muted-foreground">
-                A community-maintained directory of Jellyfin clients and apps for phones, TVs,
-                desktops, and game consoles.
-            </p>
-        </header>
+        <PageHeader title="Jellyfin Clients">
+            A community-maintained directory of Jellyfin clients and apps for phones, TVs, desktops,
+            and game consoles.
+        </PageHeader>
 
         <div class="mb-8 flex flex-wrap items-center gap-4">
             <div class="relative min-w-50 max-w-sm flex-1">

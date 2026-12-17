@@ -10,6 +10,7 @@ import NewBadge from '@/components/badges/NewBadge.astro';
 import OfficialBadge from '@/components/badges/OfficialBadge.astro';
 import OpenSourceBadge from '@/components/badges/OpenSourceBadge.astro';
 import PricingBadge from '@/components/badges/PricingBadge.astro';
+import LogoBackdrop from '@/components/LogoBackdrop.astro';
 import RepoStat from '@/components/RepoStat.astro';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -26,7 +27,9 @@ const visiblePlatforms = client.platforms.slice(0, maxPlatforms);
 const extraPlatformCount = client.platforms.length - visiblePlatforms.length;
 ---
 
-<Card className="flex h-full flex-col gap-0 pt-0">
+<Card
+    className="flex h-full flex-col gap-0 pt-0 transition-shadow hover:shadow-lg hover:ring-foreground/30"
+>
     <a href={'/clients/' + id} class="relative">
         {
             client.banner ? (
@@ -38,7 +41,7 @@ const extraPlatformCount = client.platforms.length - visiblePlatforms.length;
                     class="h-20 w-full object-cover"
                 />
             ) : (
-                <div class="h-20 w-full bg-muted/50" />
+                <LogoBackdrop logo={client.logo} class="h-20 w-full" />
             )
         }
         <Image

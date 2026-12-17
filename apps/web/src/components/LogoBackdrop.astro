@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+    logo: ImageMetadata;
+    class?: string;
+}
+
+const { logo, class: className } = Astro.props;
+---
+
+<div class:list={['relative overflow-hidden bg-muted', className]} aria-hidden="true">
+    <Image
+        src={logo}
+        alt=""
+        width={64}
+        height={64}
+        class="absolute inset-0 size-full max-w-none scale-125 object-cover opacity-70 blur-2xl saturate-150"
+    />
+</div>

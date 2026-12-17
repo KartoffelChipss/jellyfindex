@@ -7,6 +7,7 @@ import BetaBadge from '@/components/badges/BetaBadge.astro';
 import NewBadge from '@/components/badges/NewBadge.astro';
 import OfficialBadge from '@/components/badges/OfficialBadge.astro';
 import OpenSourceBadge from '@/components/badges/OpenSourceBadge.astro';
+import LogoBackdrop from '@/components/LogoBackdrop.astro';
 import RepoStat from '@/components/RepoStat.astro';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -23,7 +24,9 @@ const visibleCategories = plugin.categories.slice(0, maxCategories);
 const extraCategoryCount = plugin.categories.length - visibleCategories.length;
 ---
 
-<Card className="flex h-full flex-col gap-0 pt-0">
+<Card
+    className="flex h-full flex-col gap-0 pt-0 transition-shadow hover:shadow-lg hover:ring-foreground/30"
+>
     <a href={'/plugins/' + id} class="relative">
         {
             plugin.banner ? (
@@ -35,7 +38,7 @@ const extraCategoryCount = plugin.categories.length - visibleCategories.length;
                     class="h-20 w-full object-cover"
                 />
             ) : (
-                <div class="h-20 w-full bg-muted/50" />
+                <LogoBackdrop logo={plugin.logo} class="h-20 w-full" />
             )
         }
         <Image

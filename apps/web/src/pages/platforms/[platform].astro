@@ -14,6 +14,7 @@ import { ListSort } from '@/components/ListSort';
 import ClientCard from '@/components/ClientCard.astro';
 import { Input } from '@/components/ui/input';
 import PlatformIcon from '@/components/PlatformIcon.astro';
+import PageHeader from '@/components/PageHeader.astro';
 import Layout from '@/layouts/Layout.astro';
 import { getSortKeys, sortEntries } from '@/lib/sort-entries';
 
@@ -80,17 +81,12 @@ const jsonLd = {
             <a href="/platforms" class="hover:text-foreground">Platforms</a>
         </nav>
 
-        <header class="mb-10 text-center">
-            <PlatformIcon platform={platform} class="mx-auto mb-4 size-10 text-muted-foreground" />
-            <h1 class="font-heading text-4xl font-semibold tracking-tight">
-                Jellyfin clients for {label}
-            </h1>
-            <p class="mx-auto mt-3 max-w-xl text-balance text-muted-foreground">
-                {activeEntries.length} community-maintained Jellyfin client{
-                    activeEntries.length === 1 ? '' : 's'
-                } available on {label}.
-            </p>
-        </header>
+        <PageHeader title={`Jellyfin clients for ${label}`}
+            ><PlatformIcon slot="icon" platform={platform} class="size-28" />
+            {activeEntries.length} community-maintained Jellyfin client{
+                activeEntries.length === 1 ? '' : 's'
+            } available on {label}.
+        </PageHeader>
 
         <div class="mb-8 flex flex-wrap items-center gap-4">
             <div class="relative min-w-50 max-w-sm flex-1">

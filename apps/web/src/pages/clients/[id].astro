@@ -26,6 +26,7 @@ import { Separator } from '@/components/ui/separator';
 import AiDisclosureBox from '@/components/AiDisclosureBox.astro';
 import { InstallTabs } from '@/components/InstallTabs';
 import { PreviewCarousel } from '@/components/PreviewCarousel';
+import LogoBackdrop from '@/components/LogoBackdrop.astro';
 import RepoStat from '@/components/RepoStat.astro';
 import ReportButton from '@/components/ReportButton.astro';
 import { iconForLink } from '@/lib/link-icons';
@@ -124,7 +125,7 @@ const previewImages = await Promise.all(
         </a>
 
         {
-            client.banner && (
+            client.banner ? (
                 <Image
                     src={client.banner}
                     alt={client.name + ' banner'}
@@ -132,6 +133,11 @@ const previewImages = await Promise.all(
                     height={400}
                     loading="eager"
                     class="mb-6 aspect-5/1 w-full rounded-xl object-cover ring-1 ring-foreground/10"
+                />
+            ) : (
+                <LogoBackdrop
+                    logo={client.logo}
+                    class="mb-6 h-28 w-full rounded-xl ring-1 ring-foreground/10 sm:h-40"
                 />
             )
         }

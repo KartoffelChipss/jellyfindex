@@ -1,15 +1,25 @@
 ---
 import { getCollection } from 'astro:content';
-import { ArrowRight, Blocks, Paintbrush, Smartphone } from 'lucide-react';
+import { Image } from 'astro:assets';
+import { ArrowRight } from 'lucide-react';
 import ClientCard from '@/components/ClientCard.astro';
 import PluginCard from '@/components/PluginCard.astro';
 import ThemeCard from '@/components/ThemeCard.astro';
 import DiscordIcon from 'astro-simple-icons/icons/discord';
 import GitHubIcon from 'astro-simple-icons/icons/github';
 import { buttonVariants } from '@/components/ui/button';
-import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import PlatformIcon from '@/components/PlatformIcon.astro';
+import Waves from '@/components/Waves.astro';
 import Layout from '@/layouts/Layout.astro';
-import { ALL_PLATFORMS, labelForPlatform, type Platform } from '@jellyfindex/schema';
+import { getRepoStats } from '@/lib/repo-stats';
+import {
+    ALL_PLATFORMS,
+    PLUGIN_CATEGORIES,
+    labelForPlatform,
+    labelForPluginCategory,
+    resolvePreviewImage,
+    type Platform,
+} from '@jellyfindex/schema';
 
 const REPO_URL =
     'https://github.com/KartoffelChipss/jellyfindex?tab=contributing-ov-file#contributing-to-jellyfindex';
@@ -42,6 +52,75 @@ const highlightedPlatformLabels = (PREFERRED_PLATFORMS as Platform[])
             activeClients.some((entry) => entry.data.platforms.includes(platform))
     )
     .map((platform) => labelForPlatform(platform));
+
+const byStars =
+    (collection: string) =>
+    (a: { id: string }, b: { id: string }): number =>
+        (getRepoStats(collection, b.id)?.stars ?? 0) - (getRepoStats(collection, a.id)?.stars ?? 0);
+
+// Logos on the hero waves: the most starred projects, one per developer because
+// related projects tend to share a logo.
+const seenDevelopers = new Set<string>();
+const riders = [
+    ...activeClients
+        .toSorted(byStars('clients'))
+        .map((entry) => ({ href: `/clients/${entry.id}`, data: entry.data })),
+    ...activePlugins
+        .toSorted(byStars('plugins'))
+        .map((entry) => ({ href: `/plugins/${entry.id}`, data: entry.data })),
+]
+    .filter(({ data }) => {
+        if (seenDevelopers.has(data.developerName)) return false;
+        seenDevelopers.add(data.developerName);
+        return true;
+    })
+    .slice(0, 12)
+    .map(({ href, data }) => ({ href, name: data.name, logo: data.logo }));
+
+const showcasePlatforms = (
+    [
+        'android',
+        'ios',
+        'windows',
+        'linux',
+        'web',
+        'tizen',
+        'webos',
+        'xbox',
+        'switch',
+        'roku',
+    ] as Platform[]
+).filter((platform) => activeClients.some((entry) => entry.data.platforms.includes(platform)));
+
+const showcaseCategories = Object.keys(PLUGIN_CATEGORIES)
+    .filter((category) => activePlugins.some((entry) => entry.data.categories.includes(category)))
+    .map((category) => labelForPluginCategory(category));
+
+const showcaseThemes = activeThemes
+    .toSorted(byStars('themes'))
+    .slice(0, 3)
+    .map((entry) => resolvePreviewImage(entry.data.previewImages[0]).image);
+
+const sections = [
+    {
+        id: 'clients',
+        label: 'Clients',
+        count: activeClients.length,
+        text: 'Apps for phones, TVs, desktops, and everything in between.',
+    },
+    {
+        id: 'plugins',
+        label: 'Plugins',
+        count: activePlugins.length,
+        text: 'Server-side add-ons to extend what your Jellyfin instance can do.',
+    },
+    {
+        id: 'themes',
+        label: 'Themes',
+        count: activeThemes.length,
+        text: 'Restyle your Jellyfin web client with a community theme.',
+    },
+];
 
 const title = 'Jellyfin Clients, Plugins & Themes Directory — jellyfindex';
 const description = `Browse ${activeClients.length} Jellyfin clients, ${activePlugins.length} plugins, and ${activeThemes.length} themes for ${highlightedPlatformLabels.join(', ')}, and more. A community-maintained directory.`;
@@ -77,89 +156,84 @@ const jsonLd = {
         <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
     </Fragment>
 
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <section class="pt-16 pb-14 text-center sm:pt-24 sm:pb-20">
-            <h1 class="font-heading text-4xl font-semibold tracking-tight sm:text-6xl">
+    <section class="pt-10 sm:pt-16">
+        <div
+            class="mx-auto grid max-w-6xl items-end gap-6 px-4 sm:px-6 lg:grid-cols-[2fr_1fr] lg:gap-12 lg:px-8"
+        >
+            <h1
+                class="text-balance font-heading text-5xl leading-none font-semibold tracking-tighter sm:text-7xl"
+            >
                 Find Jellyfin clients, plugins, and themes
             </h1>
-            <p class="mx-auto mt-4 max-w-2xl text-balance text-lg text-muted-foreground">
+            <p class="max-w-xl text-pretty text-lg text-muted-foreground">
                 jellyfindex is a community-maintained directory that helps you pick the right
                 Jellyfin setup, covering every platform Jellyfin runs on.
             </p>
-            <p class="mt-6 text-sm text-muted-foreground">
-                {clients.length} client{clients.length === 1 ? '' : 's'} · {plugins.length} plugin{
-                    plugins.length === 1 ? '' : 's'
-                } · {themes.length} theme{themes.length === 1 ? '' : 's'}
-            </p>
-        </section>
+        </div>
+        <Waves riders={riders} animated class="mt-4 sm:mt-8" />
+    </section>
 
-        <section class="mb-16 grid gap-4 sm:grid-cols-3">
-            <a href="/clients" class="group">
-                <Card className="h-full transition-colors group-hover:border-foreground/20">
-                    <CardHeader>
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <section class="mt-6 mb-20 grid gap-4 md:grid-cols-3">
+            {
+                sections.map(({ id, label, count, text }) => (
+                    <a
+                        href={`/${id}`}
+                        class="group flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-foreground/10 transition-shadow hover:shadow-lg hover:ring-foreground/30"
+                    >
                         <div
-                            class="mb-2 flex size-10 items-center justify-center rounded-lg bg-muted"
+                            class="relative h-44 overflow-hidden border-b bg-muted/40"
+                            aria-hidden="true"
                         >
-                            <Smartphone className="size-5" />
+                            {id === 'clients' && (
+                                <div class="grid h-full grid-cols-4 place-items-center px-5 py-6 text-muted-foreground transition-colors group-hover:text-foreground">
+                                    {showcasePlatforms.map((platform) => (
+                                        <PlatformIcon platform={platform} class="size-8" />
+                                    ))}
+                                </div>
+                            )}
+                            {id === 'plugins' && (
+                                <div class="flex h-full flex-wrap content-center justify-center gap-2 px-5">
+                                    {showcaseCategories.map((category) => (
+                                        <span class="rounded-full border bg-card px-3 py-1 text-sm text-muted-foreground transition-colors group-hover:text-foreground">
+                                            {category}
+                                        </span>
+                                    ))}
+                                </div>
+                            )}
+                            {id === 'themes' &&
+                                showcaseThemes.map((image, index) => (
+                                    <Image
+                                        src={image}
+                                        alt=""
+                                        width={480}
+                                        height={270}
+                                        class="absolute aspect-video w-3/4 max-w-none rounded-lg object-cover shadow-xl ring-1 ring-foreground/10 transition-transform duration-300 group-hover:-translate-y-1"
+                                        style={`left:${8 + index * 14}%;top:${14 + index * 18}%`}
+                                    />
+                                ))}
                         </div>
-                        <CardTitle className="flex items-center gap-1.5 text-lg">
-                            Clients
-                            <ArrowRight
-                                className="size-4 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
-                            />
-                        </CardTitle>
-                        <CardDescription>
-                            Apps for phones, TVs, desktops, and everything in between.
-                        </CardDescription>
-                    </CardHeader>
-                </Card>
-            </a>
-            <a href="/plugins" class="group">
-                <Card className="h-full transition-colors group-hover:border-foreground/20">
-                    <CardHeader>
-                        <div
-                            class="mb-2 flex size-10 items-center justify-center rounded-lg bg-muted"
-                        >
-                            <Blocks className="size-5" />
+                        <div class="flex flex-1 flex-col p-5">
+                            <h2 class="flex items-baseline justify-between font-heading text-2xl font-semibold tracking-tight">
+                                <span class="flex items-center gap-2">
+                                    {label}
+                                    <ArrowRight className="size-5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+                                </span>
+                                <span class="text-muted-foreground tabular-nums">{count}</span>
+                            </h2>
+                            <p class="mt-2 text-sm text-muted-foreground">{text}</p>
                         </div>
-                        <CardTitle className="flex items-center gap-1.5 text-lg">
-                            Plugins
-                            <ArrowRight
-                                className="size-4 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
-                            />
-                        </CardTitle>
-                        <CardDescription>
-                            Server-side add-ons to extend what your Jellyfin instance can do.
-                        </CardDescription>
-                    </CardHeader>
-                </Card>
-            </a>
-            <a href="/themes" class="group">
-                <Card className="h-full transition-colors group-hover:border-foreground/20">
-                    <CardHeader>
-                        <div
-                            class="mb-2 flex size-10 items-center justify-center rounded-lg bg-muted"
-                        >
-                            <Paintbrush className="size-5" />
-                        </div>
-                        <CardTitle className="flex items-center gap-1.5 text-lg">
-                            Themes
-                            <ArrowRight
-                                className="size-4 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
-                            />
-                        </CardTitle>
-                        <CardDescription>
-                            Restyle your Jellyfin web client with a community theme.
-                        </CardDescription>
-                    </CardHeader>
-                </Card>
-            </a>
+                    </a>
+                ))
+            }
         </section>
 
         {
             latest.length > 0 && (
-                <section class="mb-16">
-                    <h2 class="mb-5 font-heading text-lg font-semibold">Recently added</h2>
+                <section class="mb-20">
+                    <h2 class="mb-6 font-heading text-3xl font-semibold tracking-tight">
+                        Recently added
+                    </h2>
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {latest.map(({ type, entry }) => {
                             if (type === 'client')
@@ -173,26 +247,46 @@ const jsonLd = {
             )
         }
 
-        <section class="mb-8 grid gap-4 sm:grid-cols-2">
-            <div class="rounded-xl border bg-card/50 px-6 py-10 text-center">
-                <h2 class="font-heading text-xl font-semibold">Missing something?</h2>
-                <p class="mx-auto mt-2 max-w-md text-balance text-sm text-muted-foreground">
-                    jellyfindex is community-maintained. If your favorite client or plugin isn't
-                    listed yet, open a pull request and add it.
-                </p>
-                <a
-                    href={REPO_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    class={buttonVariants({ variant: 'outline', className: 'mt-5' })}
-                >
-                    <GitHubIcon class="size-4" />
-                    Contribute on GitHub
-                </a>
+        <section class="mb-8 grid gap-4 md:grid-cols-3">
+            <div
+                class="relative overflow-hidden rounded-2xl bg-primary p-6 text-primary-foreground sm:p-10 md:col-span-2"
+            >
+                <Waves
+                    periods={1}
+                    gap={72}
+                    thickness={32}
+                    class="pointer-events-none absolute! inset-x-0 -bottom-10 mask-l-from-30% mask-l-to-90%"
+                />
+                <div class="relative">
+                    <h2 class="font-heading text-3xl font-semibold tracking-tight">
+                        Missing something?
+                    </h2>
+                    <p class="mt-3 max-w-md text-pretty opacity-80">
+                        jellyfindex is community-maintained. If your favorite client or plugin isn't
+                        listed yet, open a pull request and add it.
+                    </p>
+                    <a
+                        href={REPO_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        class={buttonVariants({
+                            variant: 'secondary',
+                            size: 'lg',
+                            className: 'mt-6',
+                        })}
+                    >
+                        <GitHubIcon class="size-4" />
+                        Contribute on GitHub
+                    </a>
+                </div>
             </div>
-            <div class="rounded-xl border bg-card/50 px-6 py-10 text-center">
-                <h2 class="font-heading text-xl font-semibold">Join the community</h2>
-                <p class="mx-auto mt-2 max-w-md text-balance text-sm text-muted-foreground">
+            <div
+                class="flex flex-col items-start rounded-2xl bg-card p-6 ring-1 ring-foreground/10 sm:p-10 md:p-6 lg:p-8"
+            >
+                <h2 class="font-heading text-2xl font-semibold tracking-tight">
+                    Join the community
+                </h2>
+                <p class="mt-3 mb-6 text-pretty text-sm text-muted-foreground">
                     Chat with other Jellyfin users, get help, and discuss Jellyfin projects in the
                     JellyfinCommunity Discord server.
                 </p>
@@ -200,7 +294,7 @@ const jsonLd = {
                     href={DISCORD_URL}
                     target="_blank"
                     rel="noreferrer"
-                    class={buttonVariants({ variant: 'outline', className: 'mt-5' })}
+                    class={buttonVariants({ variant: 'outline', size: 'lg', className: 'mt-auto' })}
                 >
                     <DiscordIcon class="size-4" />
                     Join the Discord

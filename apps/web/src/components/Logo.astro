@@ -1,0 +1,25 @@
+---
+interface Props {
+    class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const WAVE =
+    'M475.233,489.798C475.233,489.798 426.945,615.921 486.246,713.344C540.729,802.853 490.482,887.01 475.233,959.866';
+const OFFSETS = [
+    [-505.445, 1423.466],
+    [-515.864, 1211.222],
+    [-500.314, 988.29],
+];
+---
+
+<svg viewBox="0 0 1080 1081" fill="none" class={className} aria-hidden="true">
+    <g transform="matrix(1.168,0,0,1.168,-53.39,-75.5)" stroke="currentColor" stroke-width="61">
+        {
+            OFFSETS.map(([x, y]) => (
+                <path d={WAVE} transform={`matrix(0,-1.401885,1.401885,0,${x},${y})`} />
+            ))
+        }
+    </g>
+</svg>
