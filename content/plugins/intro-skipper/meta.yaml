@@ -1,0 +1,22 @@
+name: Intro Skipper
+logo: ./logo.webp
+developerName: Intro Skipper Team
+developerGithub: intro-skipper
+dateAdded: 2026-12-17
+dateCreated: 2023-10-02
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: GPL-3.0
+    url: https://github.com/intro-skipper/intro-skipper/blob/12.0/LICENSE
+shortDescription: Automatically detects intros and credits in your library so you can skip them with a button or have them skipped for you.
+categories:
+    - automation
+    - library
+links:
+    - type: github
+      url: https://github.com/intro-skipper/intro-skipper
+    - type: documentation
+      url: https://github.com/intro-skipper/intro-skipper/wiki
+    - type: discord
+      url: https://discord.intro-skipper.org
