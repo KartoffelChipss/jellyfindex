@@ -1,0 +1,32 @@
+name: SmartLists
+logo: ./logo.webp
+developerName: jyourstone
+developerGithub: jyourstone
+dateAdded: 2026-12-17
+dateCreated: 2025-06-27
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: AGPL-3.0
+    url: https://github.com/jyourstone/jellyfin-smartlists-plugin/blob/main/LICENSE
+shortDescription: Create rule-based playlists and collections that keep themselves up to date, for movies, shows, music, and everything else in your library.
+previewImages:
+    - image: ./preview-images/create.webp
+      title: Create a list
+    - image: ./preview-images/manage.webp
+      title: Manage lists
+    - image: ./preview-images/status.webp
+      title: Refresh status
+categories:
+    - library
+    - automation
+worksWith:
+    - plugin-pages
+minimumJellyfinVersion: '10.11.0'
+links:
+    - type: github
+      url: https://github.com/jyourstone/jellyfin-smartlists-plugin
+    - type: documentation
+      url: https://jellyfin-smartlists-plugin.dinsten.se
+aiUsage: ai-assisted
+aiDescription: According to the project's README, much of the recent work has been AI-assisted, while the repository, releases, and documentation are reviewed and maintained by the project owner.
