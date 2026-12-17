@@ -54,11 +54,16 @@ const previews = project.previewImages.map((preview) => {
 
 const previewImages = await Promise.all(
     previews.map(async ({ image, title }) => {
-        const optimized = await getImage({ src: image, height: 512 });
+        const { width, height } = image;
+        const atHeight = (target: number) =>
+            getImage({ src: image, height: Math.min(target, height) });
+        const [small, large] = await Promise.all([atHeight(512), atHeight(1024)]);
         return {
-            src: optimized.src,
-            width: optimized.attributes.width,
-            height: optimized.attributes.height,
+            src: small.src,
+            srcSet: `${small.src} 1x, ${large.src} 2x`,
+            fullSrc: image.src,
+            width,
+            height,
             title,
         };
     })
