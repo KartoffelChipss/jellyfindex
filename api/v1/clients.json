@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T20:51:16.964Z",
-  "count": 25,
+  "generatedAt": "2026-12-17T20:53:02.543Z",
+  "count": 26,
   "clients": [
     {
       "id": "afinity",
@@ -1286,6 +1286,51 @@
           "title": "Photos"
         }
       ],
+      "repoStats": null
+    },
+    {
+      "id": "lumiere",
+      "url": "https://jellyfindex.com/clients/lumiere",
+      "name": "Lumière",
+      "developerName": "Artem Svitelskyi",
+      "developerGithub": "artemsvit",
+      "dateAdded": "2026-12-14T00:00:00.000Z",
+      "submittedBy": "artemsvit",
+      "openSource": false,
+      "shortDescription": "An independent media player for Apple TV, iPhone, iPad and Mac that connects to an existing Jellyfin server. Free to download, with optional Lumière Plus.",
+      "description": "Lumière connects to a Jellyfin server you already run so you can browse and watch your library on Apple TV, iPhone, iPad or Mac. You do not need to install Lumière Server to connect to Jellyfin.\n\nThe app is free to download. Lumière Plus is available as a subscription or a one-time Lifetime purchase. Lumière is independently developed and is not affiliated with Jellyfin.",
+      "platforms": [
+        "ios",
+        "tvos",
+        "macos"
+      ],
+      "mainPlatform": "tvos",
+      "official": false,
+      "beta": false,
+      "abandoned": false,
+      "ignoreAbandonedCheck": false,
+      "pricing": "subscription",
+      "music": "none",
+      "links": [
+        {
+          "type": "website",
+          "url": "https://lumiere.artsvit.com/"
+        },
+        {
+          "type": "app-store",
+          "url": "https://apps.apple.com/app/id6830332402"
+        }
+      ],
+      "installationLink": {
+        "type": "app-store",
+        "url": "https://apps.apple.com/app/id6830332402"
+      },
+      "installationInstructions": {},
+      "features": {},
+      "relatedPlugins": [],
+      "aiUsage": "unknown",
+      "logo": "https://jellyfindex.com/_astro/logo.C0Ur_0Ry_Z1C4Wjk.svg",
+      "previewImages": [],
       "repoStats": null
     },
     {
