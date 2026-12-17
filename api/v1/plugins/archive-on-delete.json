@@ -36,5 +36,10 @@
   "aiDescription": "Developed primarily with AI under human direction and review - code, tests and docs are AI-drafted; the maintainer reviews and approves everything.",
   "logo": "https://jellyfindex.com/_astro/logo.BdL7ajwb_Z1a1Ruu.webp",
   "previewImages": [],
-  "repoStats": null
+  "repoStats": {
+    "repo": "thatsage/jellyfin-archive-on-delete",
+    "stars": 5,
+    "lastActivity": "2026-12-16T08:29:47Z",
+    "isArchived": false
+  }
 }

@@ -76,5 +76,10 @@
       "title": "Pause screen"
     }
   ],
-  "repoStats": null
+  "repoStats": {
+    "repo": "n00bcodr/Jellyfin-Enhanced",
+    "stars": 2147,
+    "lastActivity": "2026-12-14T23:33:06Z",
+    "isArchived": false
+  }
 }

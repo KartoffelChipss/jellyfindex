@@ -1,0 +1,48 @@
+{
+  "id": "javascript-injector",
+  "url": "https://jellyfindex.com/plugins/javascript-injector",
+  "name": "JavaScript Injector",
+  "developerName": "n00bcodr",
+  "developerGithub": "n00bcodr",
+  "dateAdded": "2026-12-17T00:00:00.000Z",
+  "dateCreated": "2025-07-30T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://github.com/n00bcodr/Jellyfin-JavaScript-Injector/blob/main/LICENSE"
+  },
+  "shortDescription": "Add custom JavaScript snippets to the Jellyfin web client and manage them from the dashboard, without editing Jellyfin's web files.",
+  "description": "JavaScript Injector lets server admins add their own scripts to the Jellyfin web client. You can manage any number of snippets from one settings page, turn each one on or off without deleting it, and limit scripts to logged-in users. Changes take effect after a browser refresh, and Jellyfin's web files aren't modified.\n\nScripts can be pasted in directly, or loaded from a URL or as an ES module. Other plugins can also use it to register their own scripts. Projects such as [KefinTweaks](/plugins/kefintweaks) rely on it to run.\n\nCustom scripts have full access to the web client of everyone who uses your server, so only add code that you trust. The plugin builds on the original [Custom JavaScript plugin](https://github.com/johnpc/jellyfin-plugin-custom-javascript) by johnpc.",
+  "categories": [
+    "general"
+  ],
+  "requires": [],
+  "worksWith": [],
+  "relatedClients": [],
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "minimumJellyfinVersion": "10.9.9",
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/n00bcodr/Jellyfin-JavaScript-Injector"
+    },
+    {
+      "type": "donation",
+      "url": "https://ko-fi.com/n00bcodr"
+    }
+  ],
+  "installationInstructions": "1. Add `https://raw.githubusercontent.com/n00bcodr/jellyfin-plugins/main/manifest.json` as a plugin repository in **Dashboard → Plugins → Repositories**. Jellyfin installs the build that matches your server version.\n2. Find **JavaScript Injector** in the catalogue and install it.\n3. Restart Jellyfin.\n4. Open **Dashboard → Plugins → JavaScript Injector**, click **Add Script**, and enter a name and your code.\n5. Make sure the script is enabled, save, and refresh your browser.\n\nCurrent releases are built for Jellyfin 10.11 and 12. Older servers are offered earlier versions, which may lack some features.",
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.C8ihITMH_qnzaE.webp",
+  "previewImages": [],
+  "repoStats": {
+    "repo": "n00bcodr/Jellyfin-JavaScript-Injector",
+    "stars": 196,
+    "lastActivity": "2026-12-06T15:44:22Z",
+    "isArchived": false
+  }
+}

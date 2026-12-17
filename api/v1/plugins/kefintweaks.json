@@ -1,0 +1,76 @@
+{
+  "id": "kefintweaks",
+  "url": "https://jellyfindex.com/plugins/kefintweaks",
+  "name": "KefinTweaks",
+  "developerName": "ranaldsgift",
+  "developerGithub": "ranaldsgift",
+  "dateAdded": "2026-12-17T00:00:00.000Z",
+  "dateCreated": "2025-09-09T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "MIT",
+    "url": "https://github.com/ranaldsgift/KefinTweaks/blob/main/LICENSE"
+  },
+  "shortDescription": "A collection of tweaks for the Jellyfin web client, including a watchlist, a customizable home screen, better search, and viewing statistics. Runs through the JavaScript Injector plugin.",
+  "description": "KefinTweaks adds many features requested by the Jellyfin community to the web client. Its watchlist covers movies, shows, seasons, and episodes, and comes with pages for series progress, movie history, and viewing statistics. The home screen can be customized with new sections, such as recent releases, seasonal picks, and recommendations based on what you've watched.\n\nSmaller tweaks include an improved search, infinite scrolling in libraries, breadcrumb navigation, subtitle search in the player, and removing items from Continue Watching. Each feature can be turned on or off from a configuration page in the dashboard.\n\nUnlike most plugins, KefinTweaks is a script that runs in the browser. It is loaded through the [JavaScript Injector](/plugins/javascript-injector) plugin, which is required. Its features therefore only appear in clients that use Jellyfin's web interface, but [Pelagica](/clients/pelagica), [AFinity](/clients/afinity), and [Streamyfin](/clients/streamyfin) support the same watchlist.\n\nWith [Jellyfin Enhanced](/plugins/jellyfin-enhanced) installed, Seerr results also show up in the KefinTweaks search.",
+  "categories": [
+    "general"
+  ],
+  "requires": [
+    "javascript-injector"
+  ],
+  "worksWith": [
+    "file-transformation",
+    "jellyfin-enhanced",
+    "home-screen-sections"
+  ],
+  "relatedClients": [
+    "pelagica",
+    "afinity",
+    "streamyfin"
+  ],
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "minimumJellyfinVersion": "10.10.7",
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/ranaldsgift/KefinTweaks"
+    },
+    {
+      "type": "discord",
+      "url": "https://discord.gg/ussYu37xKG"
+    }
+  ],
+  "installationInstructions": "KefinTweaks isn't installed from the plugin catalogue. It is added as a script to the JavaScript Injector plugin.\n\n1. Install the [JavaScript Injector](/plugins/javascript-injector) plugin. KefinTweaks also recommends [File Transformation](/plugins/file-transformation) to avoid file permission issues, but current versions of JavaScript Injector work without it.\n2. Add a new script in the JavaScript Injector settings, paste the following code, and save:\n    ```javascript\n    const script = document.createElement('script');\n    script.src = `https://cdn.jsdelivr.net/gh/ranaldsgift/KefinTweaks@latest/kefinTweaks-plugin.js`;\n    script.async = true;\n    document.head.appendChild(script);\n    ```\n3. Refresh the page, then open the plugins page in the dashboard and select **KefinTweaks**.\n4. Choose a version and click **Install**.\n\nThe script is loaded from the jsDelivr CDN and `@latest` always follows the newest release. See the [README](https://github.com/ranaldsgift/KefinTweaks#installation) if you would rather host it yourself.",
+  "aiUsage": "vibe-coded",
+  "aiDescription": "The developer describes the project as vibe coded. They say they act as a project manager who writes detailed prompts, and that they don't blindly include all of the generated code.",
+  "logo": "https://jellyfindex.com/_astro/logo.CHe1Zvav_1KKM69.webp",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/watchlist.C3slcU9d_1RtVc0.webp",
+      "title": "Watchlist"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/progress.Bv_SEI8X_ZqkOXJ.webp",
+      "title": "Series progress"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/statistics.CeejW7Ut_Zlc7kC.webp",
+      "title": "Statistics"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/configuration.Cywqc-_O_OARrT.webp",
+      "title": "Configuration"
+    }
+  ],
+  "repoStats": {
+    "repo": "ranaldsgift/KefinTweaks",
+    "stars": 823,
+    "lastActivity": "2026-10-25T21:30:01Z",
+    "isArchived": false
+  }
+}
