@@ -19,8 +19,7 @@ links:
     - type: github
       url: https://github.com/jellyfin/jellyfin-xbox
       sourcelink: true
-    - type: other
-      label: Microsoft Store
+    - type: microsoft-store
       url: https://apps.microsoft.com/detail/9P2DRTG62QF8
 features:
     quick-connect: true

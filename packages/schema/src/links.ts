@@ -48,6 +48,11 @@ export const LINK_TYPES = {
         defaultSourceLink: false,
         domains: [/^play\.google\.com$/],
     },
+    'microsoft-store': {
+        label: 'Microsoft Store',
+        defaultSourceLink: false,
+        domains: [/^apps\.microsoft\.com$/],
+    },
     'f-droid': {
         label: 'F-Droid',
         defaultSourceLink: false,

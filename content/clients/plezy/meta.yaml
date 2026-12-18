@@ -29,9 +29,8 @@ links:
     - type: other
       url: https://www.amazon.com/gp/product/B0GK65CVS1
       label: Amazon Appstore
-    - type: other
+    - type: microsoft-store
       url: https://apps.microsoft.com/detail/9n5r1s1t68h7
-      label: Microsoft Store
 previewImages:
     - image: ./preview-images/home.webp
       title: Discover (phone)

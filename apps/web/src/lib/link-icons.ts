@@ -13,6 +13,7 @@ import ArchLinux from 'astro-simple-icons/icons/archlinux';
 import Obtainium from 'astro-simple-icons/icons/obtainium';
 import Discord from 'astro-simple-icons/icons/discord';
 import Matrix from 'astro-simple-icons/icons/matrix';
+import Microsoft from '@/components/icons/Microsoft.astro';
 
 /** Picks an icon for a client link, preferring a brand mark for known hosts/stores. */
 export function iconForLink(type: LinkType, isInstall: boolean) {
@@ -40,6 +41,8 @@ export function iconForLink(type: LinkType, isInstall: boolean) {
             return AppStore;
         case 'google-play':
             return GooglePlay;
+        case 'microsoft-store':
+            return Microsoft;
         case 'f-droid':
             return Fdroid;
         case 'flathub':

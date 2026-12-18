@@ -1,0 +1,8 @@
+---
+export interface Props extends astroHTML.JSX.SVGAttributes {}
+const { ...props } = Astro.props;
+---
+
+<svg {...props} fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21">
+    <path d="M0 0h10v10H0zM11 0h10v10H11zM0 11h10v10H0zM11 11h10v10H11z"></path>
+</svg>
