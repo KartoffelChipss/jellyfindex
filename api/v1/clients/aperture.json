@@ -84,5 +84,10 @@
       "title": "Themes"
     }
   ],
-  "repoStats": null
+  "repoStats": {
+    "repo": "akhilmulpurii/aperture",
+    "stars": 39,
+    "lastActivity": "2026-11-17T16:14:17Z",
+    "isArchived": false
+  }
 }

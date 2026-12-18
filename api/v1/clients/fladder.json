@@ -119,5 +119,10 @@
       "platform": "androidtv"
     }
   ],
-  "repoStats": null
+  "repoStats": {
+    "repo": "DonutWare/Fladder",
+    "stars": 2789,
+    "lastActivity": "2026-12-04T22:21:19Z",
+    "isArchived": false
+  }
 }

@@ -1,0 +1,133 @@
+{
+  "id": "iplay",
+  "url": "https://jellyfindex.com/clients/iplay",
+  "name": "iPlay",
+  "developerName": "saltpi",
+  "developerGithub": "saltpi",
+  "dateAdded": "2026-12-18T00:00:00.000Z",
+  "dateCreated": "2024-03-16T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://github.com/saltpi/iPlay/blob/main/LICENSE"
+  },
+  "shortDescription": "A cross-platform player for Jellyfin and Emby on Android, iPhone, Apple TV, Mac, Windows, Xbox and HarmonyOS, with switchable mpv and VLC playback engines and support for multiple servers.",
+  "description": "iPlay is a video player that connects to Jellyfin and Emby servers and runs on almost every platform: Android, iPhone and iPad, Apple TV, Mac, Windows, Xbox and HarmonyOS devices. It uses native code on each platform.\n\nThe app is free to download. Some extras are sold as optional in-app purchases.\n\n## Features\n\n- **Multiple playback engines:** Switch between mpv and VLC (and ExoPlayer on Android), with options for hardware decoding and the rendering backend.\n- **Multiple servers:** Add several Jellyfin or Emby servers and switch between them, or between different addresses for the same server.\n- **Audio player** for music in your library.\n- **Custom fonts** can be loaded into the app.\n\n## Good to know\n\nThe developer is based in China, so the screenshots show Chinese text. The App Store listing and the [website](https://iplay.saltpi.cn/en/) are also available in English. Support and discussion happen in the [Telegram group](https://t.me/iPlayClient).",
+  "platforms": [
+    "android",
+    "ios",
+    "tvos",
+    "macos",
+    "windows",
+    "xbox",
+    "harmonyos"
+  ],
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "pricing": "freemium",
+  "music": "supported",
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/saltpi/iPlay"
+    },
+    {
+      "type": "website",
+      "url": "https://iplay.saltpi.cn/en/"
+    },
+    {
+      "type": "app-store",
+      "url": "https://apps.apple.com/app/iplay/id6480576133"
+    },
+    {
+      "type": "google-play",
+      "url": "https://play.google.com/store/apps/details?id=top.ourfor.app.iplay"
+    },
+    {
+      "type": "microsoft-store",
+      "url": "https://apps.microsoft.com/detail/9NBZ2BXD4WFZ",
+      "label": "Microsoft Store (Windows)"
+    },
+    {
+      "type": "microsoft-store",
+      "url": "https://apps.microsoft.com/detail/9PD0SG0LZTNL",
+      "label": "Microsoft Store (Xbox)"
+    },
+    {
+      "type": "other",
+      "url": "https://appgallery.huawei.com/app/detail?id=top.ourfor.app.iPlay",
+      "label": "Huawei AppGallery"
+    },
+    {
+      "type": "other",
+      "url": "https://testflight.apple.com/join/73NHMoP6",
+      "label": "TestFlight beta"
+    },
+    {
+      "type": "other",
+      "url": "https://t.me/iPlayClient",
+      "label": "Telegram"
+    }
+  ],
+  "installationLink": {
+    "type": "website",
+    "url": "https://iplay.saltpi.cn/en/download",
+    "label": "Download"
+  },
+  "installationInstructions": {
+    "android": "Install iPlay from [Google Play](https://play.google.com/store/apps/details?id=top.ourfor.app.iplay), or download the APK for your device (usually `arm64-v8a`) from the [latest GitHub release](https://github.com/saltpi/iPlay/releases/latest).",
+    "harmonyos": "Install iPlay from [Huawei AppGallery](https://appgallery.huawei.com/app/detail?id=top.ourfor.app.iPlay).",
+    "ios": "Install iPlay from the [App Store](https://apps.apple.com/app/iplay/id6480576133). Beta builds are available on [TestFlight](https://testflight.apple.com/join/73NHMoP6).",
+    "macos": "Install iPlay from the [Mac App Store](https://apps.apple.com/app/iplay/id6480576133), or download the `.dmg` from the [download page](https://iplay.saltpi.cn/en/download). The `.dmg` version can play videos from more streaming sites through yt-dlp, but iCloud sync may not work.",
+    "tvos": "Install iPlay from the [App Store](https://apps.apple.com/app/iplay/id6480576133) on your Apple TV.",
+    "windows": "Install iPlay from the [Microsoft Store](https://apps.microsoft.com/detail/9NBZ2BXD4WFZ), or download the latest build from the [download page](https://iplay.saltpi.cn/en/download).",
+    "xbox": "Install iPlay from the [Microsoft Store](https://apps.microsoft.com/detail/9PD0SG0LZTNL) on your Xbox."
+  },
+  "features": {
+    "multi-server": true
+  },
+  "relatedPlugins": [],
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.DMY_Azap_ZMNbyz.webp",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/windows-home.DQY5qL1T_2mtC5f.webp",
+      "title": "Home (Windows)",
+      "platform": "windows"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/windows-detail.E7CG97qq_1zgnB2.webp",
+      "title": "Details (Windows)",
+      "platform": "windows"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/windows-album.Dd_j9fnw_Z1nGaOD.webp",
+      "title": "Library (Windows)",
+      "platform": "windows"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/windows-season.BxDaoOrv_1640hf.webp",
+      "title": "Episodes (Windows)",
+      "platform": "windows"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/ios-home.B8ic8wfK_ScKTV.webp",
+      "title": "Home (iPhone)",
+      "platform": "ios"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/ios-player-settings.DU3Ebwps_Z28uDuC.webp",
+      "title": "Player settings (iPhone)",
+      "platform": "ios"
+    }
+  ],
+  "repoStats": {
+    "repo": "saltpi/iPlay",
+    "stars": 1243,
+    "lastActivity": "2026-05-17T08:01:11Z",
+    "isArchived": false
+  }
+}

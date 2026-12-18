@@ -112,5 +112,10 @@
       "platform": "android"
     }
   ],
-  "repoStats": null
+  "repoStats": {
+    "repo": "jellyflix-app/jellyflix",
+    "stars": 469,
+    "lastActivity": "2026-12-12T16:10:33Z",
+    "isArchived": false
+  }
 }

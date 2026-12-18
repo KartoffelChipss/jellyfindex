@@ -84,5 +84,10 @@
       "platform": "ios"
     }
   ],
-  "repoStats": null
+  "repoStats": {
+    "repo": "AyaanZaveri/navigator",
+    "stars": 295,
+    "lastActivity": "2026-12-17T20:47:35Z",
+    "isArchived": false
+  }
 }

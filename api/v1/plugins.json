@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T15:14:51.807Z",
+  "generatedAt": "2026-12-18T15:22:14.033Z",
   "count": 14,
   "plugins": [
     {
@@ -204,7 +204,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "intro-skipper/intro-skipper",
-        "stars": 3020,
+        "stars": 3021,
         "lastActivity": "2026-12-17T10:45:32Z",
         "isArchived": false
       }
@@ -337,7 +337,7 @@
       ],
       "repoStats": {
         "repo": "n00bcodr/Jellyfin-Enhanced",
-        "stars": 2147,
+        "stars": 2149,
         "lastActivity": "2026-12-14T23:33:06Z",
         "isArchived": false
       }
@@ -474,7 +474,7 @@
       ],
       "repoStats": {
         "repo": "ranaldsgift/KefinTweaks",
-        "stars": 823,
+        "stars": 822,
         "lastActivity": "2026-10-25T21:30:01Z",
         "isArchived": false
       }

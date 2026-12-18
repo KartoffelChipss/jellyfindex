@@ -106,5 +106,10 @@
       "title": "Search"
     }
   ],
-  "repoStats": null
+  "repoStats": {
+    "repo": "Jellify-Music/App",
+    "stars": 1893,
+    "lastActivity": "2026-12-04T16:27:51Z",
+    "isArchived": false
+  }
 }

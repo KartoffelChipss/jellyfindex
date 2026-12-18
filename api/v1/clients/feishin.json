@@ -88,5 +88,10 @@
       "title": "Full-screen player"
     }
   ],
-  "repoStats": null
+  "repoStats": {
+    "repo": "jeffvli/feishin",
+    "stars": 10693,
+    "lastActivity": "2026-12-10T02:38:53Z",
+    "isArchived": false
+  }
 }

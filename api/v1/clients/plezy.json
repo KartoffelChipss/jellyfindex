@@ -141,5 +141,10 @@
       "title": "Player (TV)"
     }
   ],
-  "repoStats": null
+  "repoStats": {
+    "repo": "edde746/plezy",
+    "stars": 4435,
+    "lastActivity": "2026-11-23T19:57:33Z",
+    "isArchived": false
+  }
 }
