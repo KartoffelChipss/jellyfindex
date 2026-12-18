@@ -1,0 +1,59 @@
+name: Jellyflix
+logo: ./logo.webp
+developerName: Jonathan-David Kienzle
+developerGithub: jellyflix-app
+dateAdded: 2026-12-18
+dateCreated: 2023-12-10
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: GPL-3.0
+    url: https://github.com/jellyflix-app/jellyflix/blob/main/LICENSE
+shortDescription: A simple, open-source Jellyfin client for movies and shows on iOS, Android, Windows, macOS and Linux, with transcoded offline downloads, HDR tone mapping and a watchlist.
+platforms: [ios, android, windows, macos, linux]
+pricing: free
+music: none
+installationLink:
+    type: github
+    url: https://github.com/jellyflix-app/jellyflix/releases/latest
+links:
+    - type: github
+      url: https://github.com/jellyflix-app/jellyflix
+    - type: app-store
+      url: https://apps.apple.com/app/jellyflix/id6476043683
+    - type: google-play
+      url: https://play.google.com/store/apps/details?id=com.ambark.jellyflix
+    - type: website
+      url: https://jellyflix.kiejon.com
+      label: Web demo
+    - type: translations
+      url: https://translate.codeberg.org/engage/jellyflix/
+    - type: other
+      url: https://matrix.to/#/#jellyflix-space:matrix.org
+      label: Matrix
+previewImages:
+    - image: ./preview-images/desktop-home.webp
+      title: Home (desktop)
+    - image: ./preview-images/desktop-details.webp
+      title: Details (desktop)
+    - image: ./preview-images/desktop-search.webp
+      title: Search (desktop)
+    - image: ./preview-images/desktop-library.webp
+      title: Library (desktop)
+    - image: ./preview-images/mobile-home.webp
+      title: Home (phone)
+      platform: android
+    - image: ./preview-images/mobile-details.webp
+      title: Details (phone)
+      platform: android
+    - image: ./preview-images/mobile-search.webp
+      title: Search (phone)
+      platform: android
+    - image: ./preview-images/mobile-library.webp
+      title: Library (phone)
+      platform: android
+features:
+    offline-download: true
+    multi-server: true
+    user-profiles: true
+    quick-connect: true

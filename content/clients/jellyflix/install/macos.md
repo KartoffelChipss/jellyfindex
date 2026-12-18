@@ -1,0 +1,1 @@
+Download the [`.dmg`](https://github.com/jellyflix-app/jellyflix/releases/latest/download/jellyflix.dmg) from the latest release. On Apple silicon Macs you can also install the iOS version from the [App Store](https://apps.apple.com/app/jellyflix/id6476043683).

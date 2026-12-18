@@ -1,0 +1,1 @@
+Install Jellyflix from [Google Play](https://play.google.com/store/apps/details?id=com.ambark.jellyflix), or download the [APK](https://github.com/jellyflix-app/jellyflix/releases/latest/download/jellyflix.apk) directly.
