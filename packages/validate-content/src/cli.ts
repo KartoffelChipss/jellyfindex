@@ -12,6 +12,10 @@ import {
     IMMUTABLE_PLUGIN_FIELDS,
     themeSchema,
     IMMUTABLE_THEME_FIELDS,
+    collectionSchema,
+    IMMUTABLE_COLLECTION_FIELDS,
+    COLLECTION_STALE_AFTER_DAYS,
+    FEATURE_FLAG_MAP,
     resolvePreviewImage,
     MAX_IMAGE_DIMENSION,
     MAX_RASTER_IMAGE_BYTES,
@@ -103,6 +107,91 @@ interface CrossReferenceField {
     target: string;
 }
 
+interface ValidationContext {
+    entry: string;
+    metaRelPath: string;
+    errors: ValidationError[];
+    warnings: ValidationError[];
+}
+
+/** Reads picks/<client>.md review files into `pickReviews`, keyed by client id. */
+function readPickReviews(entryDir: string): Record<string, unknown> {
+    const picksDir = join(entryDir, 'picks');
+    const pickReviews: Record<string, string> = {};
+    if (existsSync(picksDir)) {
+        for (const fileName of readdirSync(picksDir).filter((name) => name.endsWith('.md'))) {
+            pickReviews[fileName.slice(0, -'.md'.length)] = readFileSync(
+                join(picksDir, fileName),
+                'utf-8'
+            ).trim();
+        }
+    }
+    return { pickReviews };
+}
+
+/** Reads a client's meta.yaml, or null if it doesn't exist. */
+function readClientMeta(id: string): Record<string, unknown> | null {
+    const metaPath = join(CONTENT_ROOT, 'clients', id, 'meta.yaml');
+    if (!existsSync(metaPath)) return null;
+    return (parseYaml(readFileSync(metaPath, 'utf-8')) ?? {}) as Record<string, unknown>;
+}
+
+function validateCollectionEntry(
+    parsed: Record<string, unknown>,
+    { metaRelPath, errors, warnings }: ValidationContext
+) {
+    const picks = parsed.picks as { client: string }[];
+    const platforms = parsed.platforms as string[];
+    const compareFeatures = parsed.compareFeatures as string[];
+
+    const pickedClients: Record<string, unknown>[] = [];
+    picks.forEach((pick, index) => {
+        const client = readClientMeta(pick.client);
+        if (!client) {
+            errors.push({
+                file: metaRelPath,
+                message: `picks.${index}.client: unknown client "${pick.client}"`,
+            });
+            return;
+        }
+        pickedClients.push(client);
+
+        const clientPlatforms = (client.platforms as string[] | undefined) ?? [];
+        if (platforms.length > 0 && !platforms.some((p) => clientPlatforms.includes(p))) {
+            errors.push({
+                file: metaRelPath,
+                message: `picks.${index}.client: "${pick.client}" is not available on any of [${platforms.join(', ')}]`,
+            });
+        }
+        if (client.abandoned === true) {
+            warnings.push({
+                file: metaRelPath,
+                message: `picks.${index}.client: "${pick.client}" is marked as abandoned — consider replacing it`,
+            });
+        }
+    });
+
+    for (const flag of compareFeatures) {
+        const def = FEATURE_FLAG_MAP.get(flag);
+        if (def?.platforms?.length && platforms.length > 0) {
+            if (!def.platforms.some((p) => platforms.includes(p))) {
+                errors.push({
+                    file: metaRelPath,
+                    message: `compareFeatures: "${flag}" only applies to [${def.platforms.join(', ')}], which this collection doesn't cover`,
+                });
+            }
+        }
+    }
+
+    const ageDays = (Date.now() - (parsed.lastReviewed as Date).getTime()) / 86_400_000;
+    if (ageDays > COLLECTION_STALE_AFTER_DAYS) {
+        warnings.push({
+            file: metaRelPath,
+            message: `lastReviewed is ${Math.floor(ageDays)} days old (over ${COLLECTION_STALE_AFTER_DAYS}) — re-check the picks and bump the date`,
+        });
+    }
+}
+
 const COLLECTIONS: {
     name: string;
     schema: z.ZodType;
@@ -112,6 +201,11 @@ const COLLECTIONS: {
         meta: Record<string, unknown>
     ) => Record<string, string> | string;
     crossReferenceFields?: CrossReferenceField[];
+    /** Extra synthesized fields to merge in before schema validation. */
+    buildExtraData?: (entryDir: string) => Record<string, unknown>;
+    /** Image paths to check, relative to the entry folder. Defaults to logo, banner and previewImages. */
+    collectImagePaths?: (parsed: Record<string, unknown>) => unknown[];
+    validateEntry?: (parsed: Record<string, unknown>, context: ValidationContext) => void;
 }[] = [
     {
         name: 'clients',
@@ -136,6 +230,18 @@ const COLLECTIONS: {
         schema: themeSchema,
         immutableFields: IMMUTABLE_THEME_FIELDS,
         buildInstallationInstructions: readSingleInstallationInstructions,
+    },
+    {
+        name: 'collections',
+        schema: collectionSchema,
+        immutableFields: IMMUTABLE_COLLECTION_FIELDS,
+        buildInstallationInstructions: () => '',
+        buildExtraData: readPickReviews,
+        collectImagePaths: (parsed) =>
+            (parsed.picks as { screenshots: (string | { image: string })[] }[]).flatMap((pick) =>
+                pick.screenshots.map((entry) => resolvePreviewImage(entry).image)
+            ),
+        validateEntry: validateCollectionEntry,
     },
 ];
 
@@ -179,7 +285,8 @@ async function validateCollection(
     knownIdsByCollection: Map<string, Set<string>>,
     changedFiles: Set<string> | null,
     baseRef: string | null,
-    errors: ValidationError[]
+    errors: ValidationError[],
+    warnings: ValidationError[]
 ): Promise<number> {
     const dir = join(CONTENT_ROOT, collection.name);
     if (!existsSync(dir)) return 0;
@@ -220,6 +327,7 @@ async function validateCollection(
 
         const result = collection.schema.safeParse({
             ...meta,
+            ...collection.buildExtraData?.(entryDir),
             description,
             installationInstructions,
         });
@@ -234,12 +342,18 @@ async function validateCollection(
         }
 
         const parsed = result.data as Record<string, unknown>;
+        collection.validateEntry?.(parsed, { entry, metaRelPath, errors, warnings });
+
         const previewImagePaths = (
             (parsed.previewImages as (string | { image: string; title?: string })[]) ?? []
         ).map((entry) => resolvePreviewImage(entry).image);
-        const imagePaths = [parsed.logo, parsed.banner, ...previewImagePaths].filter(
-            (p): p is string => typeof p === 'string' && p.length > 0
-        );
+        const imagePaths = (
+            collection.collectImagePaths?.(parsed) ?? [
+                parsed.logo,
+                parsed.banner,
+                ...previewImagePaths,
+            ]
+        ).filter((p): p is string => typeof p === 'string' && p.length > 0);
         for (const imgPath of imagePaths) {
             const fullPath = join(entryDir, imgPath);
             if (!existsSync(fullPath)) {
@@ -295,6 +409,7 @@ async function main() {
     const baseRef = getBaseRef();
     const changedFiles = baseRef ? getChangedFiles(baseRef) : null;
     const errors: ValidationError[] = [];
+    const warnings: ValidationError[] = [];
     let total = 0;
 
     const knownIdsByCollection = new Map<string, Set<string>>();
@@ -312,8 +427,19 @@ async function main() {
             knownIdsByCollection,
             changedFiles,
             baseRef,
-            errors
+            errors,
+            warnings
         );
+    }
+
+    if (warnings.length > 0) {
+        console.warn(`\n⚠ ${warnings.length} warning(s):\n`);
+        for (const warning of warnings) {
+            console.warn(`  ${warning.file}\n    ${warning.message}\n`);
+            if (process.env.GITHUB_ACTIONS) {
+                console.log(`::warning file=${warning.file}::${warning.message}`);
+            }
+        }
     }
 
     if (errors.length > 0) {

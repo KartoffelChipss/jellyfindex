@@ -65,6 +65,22 @@ export async function serializePlugin(entry: CollectionEntry<'plugins'>) {
     };
 }
 
+export async function serializeCollection(entry: CollectionEntry<'collections'>) {
+    return {
+        id: entry.id,
+        url: `${SITE_URL}/collections/${entry.id}`,
+        ...entry.data,
+        picks: await Promise.all(
+            entry.data.picks.map(async (pick) => ({
+                ...pick,
+                screenshots: await serializePreviewImages(pick.screenshots),
+                url: `${SITE_URL}/clients/${pick.client}`,
+                api: `${SITE_URL}/api/v1/clients/${pick.client}.json`,
+            }))
+        ),
+    };
+}
+
 export async function serializeTheme(entry: CollectionEntry<'themes'>) {
     const { installationInstructionsHtml: _html, previewImages, ...rest } = entry.data;
     return {

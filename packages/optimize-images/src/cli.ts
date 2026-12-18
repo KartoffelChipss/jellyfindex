@@ -20,7 +20,7 @@ import {
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, '../../..');
 const CONTENT_ROOT = join(REPO_ROOT, 'content');
-const COLLECTIONS = ['clients', 'plugins', 'themes'] as const;
+const COLLECTIONS = ['clients', 'plugins', 'themes', 'collections'] as const;
 
 /** Quality levels tried, in order, until the output fits under MAX_RASTER_IMAGE_BYTES. */
 const QUALITY_STEPS = [82, 75, 65, 55, 45];
@@ -40,6 +40,14 @@ function collectImageRefs(meta: Record<string, unknown>): ImageRef[] {
     for (const entry of previewImages) {
         const { image } = resolvePreviewImage(entry);
         if (typeof image === 'string' && image) refs.push({ relPath: image });
+    }
+    const picks =
+        (meta.picks as { screenshots?: (string | { image: string })[] }[] | undefined) ?? [];
+    for (const pick of picks) {
+        for (const entry of pick.screenshots ?? []) {
+            const { image } = resolvePreviewImage(entry);
+            if (typeof image === 'string' && image) refs.push({ relPath: image });
+        }
     }
     return refs;
 }

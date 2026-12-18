@@ -1,0 +1,386 @@
+---
+import type { GetStaticPaths } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { AlertTriangle, ArrowLeft, Check, Minus, Pencil, X } from 'lucide-react';
+import { FEATURE_FLAG_MAP, labelForPlatform, resolvePreviewImage } from '@jellyfindex/schema';
+import AbandonedBadge from '@/components/badges/AbandonedBadge.astro';
+import BetaBadge from '@/components/badges/BetaBadge.astro';
+import OpenSourceBadge from '@/components/badges/OpenSourceBadge.astro';
+import PricingBadge from '@/components/badges/PricingBadge.astro';
+import PlatformIcon from '@/components/PlatformIcon.astro';
+import ProjectLogo from '@/components/ProjectLogo.astro';
+import ReportButton from '@/components/ReportButton.astro';
+import { ScreenshotGallery, type Screenshot } from '@/components/ScreenshotGallery';
+import { Badge } from '@/components/ui/badge';
+import Layout from '@/layouts/Layout.astro';
+import {
+    PRICING_SHORT_LABELS,
+    featureSupport,
+    isStale,
+    resolvePicks,
+    type FeatureSupport,
+} from '@/lib/collections';
+
+export const getStaticPaths = (async () => {
+    const entries = await getCollection('collections');
+    return entries.map((entry) => ({
+        params: { id: entry.id },
+        props: { entry },
+    }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+    entry: CollectionEntry<'collections'>;
+}
+
+const { entry } = Astro.props;
+const collection = entry.data;
+const { Content } = await render(entry);
+
+const picks = await resolvePicks(entry);
+
+const screenshotsByClient = new Map<string, Screenshot[]>(
+    await Promise.all(
+        picks.map(
+            async (pick) =>
+                [
+                    pick.entry.id,
+                    await Promise.all(
+                        pick.screenshots.map(async (entry) => {
+                            const { image, title } = resolvePreviewImage(entry);
+                            const atWidth = (target: number) =>
+                                getImage({ src: image, width: Math.min(target, image.width) });
+                            const [small, large] = await Promise.all([atWidth(208), atWidth(416)]);
+                            return {
+                                src: small.src,
+                                srcSet: `${small.src} 1x, ${large.src} 2x`,
+                                fullSrc: image.src,
+                                width: image.width,
+                                height: image.height,
+                                title,
+                                alt: title
+                                    ? `${pick.entry.data.name}: ${title}`
+                                    : `${pick.entry.data.name} screenshot`,
+                            };
+                        })
+                    ),
+                ] as const
+        )
+    )
+);
+const compareFeatures = collection.compareFeatures
+    .map((flag) => FEATURE_FLAG_MAP.get(flag))
+    .filter((def) => def !== undefined);
+
+const formatDate = (date: Date) =>
+    date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const stale = isStale(collection.lastReviewed);
+
+const SUPPORT_LABELS: Record<FeatureSupport, string> = {
+    yes: 'Supported',
+    no: 'Not supported',
+    unknown: 'Not listed',
+    'n/a': 'Not applicable',
+};
+
+const editUrl = `https://github.com/KartoffelChipss/jellyfindex/tree/main/content/collections/${entry.id}`;
+
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: collection.title,
+    description: collection.shortDescription,
+    dateModified: collection.lastReviewed.toISOString().slice(0, 10),
+    numberOfItems: picks.length,
+    itemListOrder: 'https://schema.org/ItemListOrderDescending',
+    itemListElement: picks.map((pick, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: pick.entry.data.name,
+        url: new URL(`/clients/${pick.entry.id}`, Astro.site).toString(),
+    })),
+};
+---
+
+<Layout
+    title={`${collection.title} — jellyfindex`}
+    description={collection.shortDescription}
+    ogImage={`/og/collections/${entry.id}.png`}
+>
+    <Fragment slot="head">
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+    </Fragment>
+
+    <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+        <a
+            href="/collections"
+            class="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        >
+            <ArrowLeft className="size-4" />
+            All collections
+        </a>
+
+        <header class="mt-8 mb-10">
+            <h1
+                class="text-balance font-heading text-4xl font-semibold tracking-tighter sm:text-5xl"
+            >
+                {collection.title}
+            </h1>
+            <p class="mt-4 text-pretty text-muted-foreground sm:text-lg">
+                {collection.shortDescription}
+            </p>
+            <div
+                class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground"
+            >
+                <span>
+                    Last reviewed <time datetime={collection.lastReviewed.toISOString()}
+                        >{formatDate(collection.lastReviewed)}</time
+                    >
+                </span>
+                {
+                    collection.platforms.length > 0 && (
+                        <div class="flex flex-wrap gap-1.5">
+                            {collection.platforms.map((platform) => (
+                                <a href={`/platforms/${platform}`}>
+                                    <Badge
+                                        variant="outline"
+                                        className="transition-colors hover:bg-muted"
+                                    >
+                                        <PlatformIcon platform={platform} />
+                                        {labelForPlatform(platform)}
+                                    </Badge>
+                                </a>
+                            ))}
+                        </div>
+                    )
+                }
+            </div>
+            {
+                stale && (
+                    <p class="mt-5 flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm">
+                        <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                        This collection hasn't been reviewed in a while, so some picks may be out of
+                        date.
+                    </p>
+                )
+            }
+        </header>
+
+        {
+            collection.description && (
+                <div class="prose mb-12 max-w-none dark:prose-invert">
+                    <Content />
+                </div>
+            )
+        }
+
+        <section class="mb-14">
+            <h2 class="mb-4 font-heading text-2xl font-semibold tracking-tight">At a glance</h2>
+            <ol class="divide-y rounded-2xl bg-card ring-1 ring-foreground/10">
+                {
+                    picks.map((pick, index) => (
+                        <li>
+                            <a
+                                href={`#${pick.entry.id}`}
+                                class="flex items-start gap-4 p-4 transition-colors hover:bg-muted/40"
+                            >
+                                <span class="w-5 shrink-0 pt-2 text-right font-heading font-semibold text-muted-foreground tabular-nums">
+                                    {index + 1}
+                                </span>
+                                <ProjectLogo
+                                    collection="clients"
+                                    id={pick.entry.id}
+                                    logo={pick.entry.data.logo}
+                                    size={40}
+                                    class="size-10 rounded-lg ring-1 ring-foreground/10"
+                                />
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                        <span class="font-heading font-semibold">
+                                            {pick.entry.data.name}
+                                        </span>
+                                        {pick.label && <Badge>{pick.label}</Badge>}
+                                    </div>
+                                    <p class="mt-1 text-sm text-pretty text-muted-foreground">
+                                        {pick.note ?? pick.entry.data.shortDescription}
+                                    </p>
+                                </div>
+                            </a>
+                        </li>
+                    ))
+                }
+            </ol>
+        </section>
+
+        <section class="flex flex-col gap-14">
+            {
+                picks.map((pick, index) => {
+                    const client = pick.entry.data;
+                    const review = collection.pickReviews[pick.entry.id];
+                    const screenshots = screenshotsByClient.get(pick.entry.id) ?? [];
+                    return (
+                        <article id={pick.entry.id} class="scroll-mt-28">
+                            <header class="flex items-center gap-4">
+                                <a href={`/clients/${pick.entry.id}`} class="shrink-0">
+                                    <ProjectLogo
+                                        collection="clients"
+                                        id={pick.entry.id}
+                                        logo={client.logo}
+                                        size={64}
+                                        class="size-16 rounded-2xl shadow-sm ring-1 ring-foreground/10"
+                                    />
+                                </a>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-medium text-muted-foreground">
+                                        #{index + 1}
+                                        {pick.label && <> · {pick.label}</>}
+                                    </p>
+                                    <h2 class="font-heading text-2xl font-semibold tracking-tight">
+                                        <a
+                                            href={`/clients/${pick.entry.id}`}
+                                            class="hover:underline"
+                                        >
+                                            {client.name}
+                                        </a>
+                                    </h2>
+                                    <div class="mt-2 flex flex-wrap gap-1.5">
+                                        <AbandonedBadge abandoned={client.abandoned} />
+                                        <BetaBadge beta={client.beta} />
+                                        <OpenSourceBadge openSource={client.openSource} />
+                                        <PricingBadge pricing={client.pricing} />
+                                    </div>
+                                </div>
+                            </header>
+                            {screenshots.length > 0 && (
+                                <div class="mt-6">
+                                    <ScreenshotGallery client:visible screenshots={screenshots} />
+                                </div>
+                            )}
+                            <div class="prose mt-5 max-w-none dark:prose-invert">
+                                {review ? (
+                                    <Fragment set:html={review} />
+                                ) : (
+                                    <p>{pick.note ?? client.shortDescription}</p>
+                                )}
+                            </div>
+                        </article>
+                    );
+                })
+            }
+        </section>
+
+        {
+            compareFeatures.length > 0 && (
+                <section class="mt-14">
+                    <h2 class="mb-4 font-heading text-2xl font-semibold tracking-tight">
+                        Side by side
+                    </h2>
+                    <div class="overflow-x-auto rounded-xl border">
+                        <table class="w-full text-sm">
+                            <thead class="bg-muted text-left text-xs text-muted-foreground">
+                                <tr>
+                                    <th
+                                        scope="col"
+                                        class="sticky left-0 bg-muted px-4 py-3 font-medium"
+                                    >
+                                        Client
+                                    </th>
+                                    <th scope="col" class="px-3 py-3 font-medium whitespace-nowrap">
+                                        Price
+                                    </th>
+                                    <th scope="col" class="px-3 py-3 font-medium whitespace-nowrap">
+                                        Open source
+                                    </th>
+                                    {compareFeatures.map((def) => (
+                                        <th scope="col" class="px-3 py-3 text-center font-medium">
+                                            {def.displayName}
+                                        </th>
+                                    ))}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {picks.map((pick) => {
+                                    const client = pick.entry.data;
+                                    return (
+                                        <tr class="border-t">
+                                            <th
+                                                scope="row"
+                                                class="sticky left-0 bg-background px-4 py-3 text-left font-medium whitespace-nowrap"
+                                            >
+                                                <a
+                                                    href={`/clients/${pick.entry.id}`}
+                                                    class="hover:underline"
+                                                >
+                                                    {client.name}
+                                                </a>
+                                            </th>
+                                            <td class="px-3 py-3 whitespace-nowrap text-muted-foreground">
+                                                {PRICING_SHORT_LABELS[client.pricing]}
+                                            </td>
+                                            <td class="px-3 py-3 text-muted-foreground">
+                                                {client.openSource ? 'Yes' : 'No'}
+                                            </td>
+                                            {compareFeatures.map((def) => {
+                                                const support = featureSupport(client, def.flag);
+                                                return (
+                                                    <td class="px-3 py-3 text-center">
+                                                        <span
+                                                            class="inline-flex"
+                                                            title={SUPPORT_LABELS[support]}
+                                                        >
+                                                            {support === 'yes' && (
+                                                                <Check className="size-4" />
+                                                            )}
+                                                            {support === 'no' && (
+                                                                <X className="size-4 text-muted-foreground" />
+                                                            )}
+                                                            {(support === 'unknown' ||
+                                                                support === 'n/a') && (
+                                                                <Minus className="size-4 text-muted-foreground/50" />
+                                                            )}
+                                                            <span class="sr-only">
+                                                                {SUPPORT_LABELS[support]}
+                                                            </span>
+                                                        </span>
+                                                    </td>
+                                                );
+                                            })}
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="mt-3 text-xs text-muted-foreground">
+                        Feature data comes from each client's listing. A dash means the listing
+                        doesn't mention the feature yet, not that it's missing.
+                    </p>
+                </section>
+            )
+        }
+
+        <footer
+            class="mt-14 flex flex-wrap items-center justify-between gap-3 border-t pt-6 text-xs text-muted-foreground"
+        >
+            <span>Added {formatDate(collection.dateAdded)} by {collection.submittedBy}</span>
+            <div class="flex items-center gap-4">
+                <a
+                    href={editUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    class="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+                >
+                    <Pencil className="size-3" />
+                    Suggest an edit
+                </a>
+                <ReportButton
+                    entryType="Collection"
+                    name={collection.title}
+                    path={`/collections/${entry.id}`}
+                />
+            </div>
+        </footer>
+    </div>
+</Layout>

@@ -1,7 +1,7 @@
 const REPO = 'KartoffelChipss/jellyfindex';
 const SITE_URL = 'https://jellyfindex.com';
 
-export type ReportEntryType = 'Client' | 'Plugin' | 'Theme';
+export type ReportEntryType = 'Client' | 'Plugin' | 'Theme' | 'Collection';
 
 export function reportEntryUrl(entryType: ReportEntryType, name: string, path: string): string {
     const params = new URLSearchParams({

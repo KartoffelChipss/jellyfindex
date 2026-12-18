@@ -12,11 +12,13 @@ import {
 import { ListFilters } from '@/components/ListFilters';
 import { ListSort } from '@/components/ListSort';
 import ClientCard from '@/components/ClientCard.astro';
+import CollectionCard from '@/components/CollectionCard.astro';
 import { Input } from '@/components/ui/input';
 import PlatformIcon from '@/components/PlatformIcon.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import Layout from '@/layouts/Layout.astro';
 import { getSortKeys, sortEntries } from '@/lib/sort-entries';
+import { collectionsForPlatform } from '@/lib/collections';
 
 export const getStaticPaths = (async () => {
     const clients = await getCollection('clients');
@@ -38,6 +40,7 @@ export const getStaticPaths = (async () => {
 
 const { platform, entries, availablePlatforms } = Astro.props;
 const label = labelForPlatform(platform);
+const relatedCollections = await collectionsForPlatform(platform);
 
 const sortedEntries = sortEntries(entries);
 // Abandoned clients are rendered too, but hidden until the filter is changed.
@@ -87,6 +90,21 @@ const jsonLd = {
                 activeEntries.length === 1 ? '' : 's'
             } available on {label}.
         </PageHeader>
+
+        {
+            relatedCollections.length > 0 && (
+                <section class="mb-12">
+                    <h2 class="mb-3 font-heading text-lg font-semibold">
+                        Not sure where to start? See our picks
+                    </h2>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {relatedCollections.map((collection) => (
+                            <CollectionCard collection={collection} />
+                        ))}
+                    </div>
+                </section>
+            )
+        }
 
         <div class="mb-8 flex flex-wrap items-center gap-4">
             <div class="relative min-w-50 max-w-sm flex-1">

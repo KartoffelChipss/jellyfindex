@@ -17,6 +17,8 @@ export const GET: APIRoute = async () => {
                     plugin: `${SITE_URL}/api/v1/plugins/:id.json`,
                     themes: `${SITE_URL}/api/v1/themes.json`,
                     theme: `${SITE_URL}/api/v1/themes/:id.json`,
+                    collections: `${SITE_URL}/api/v1/collections.json`,
+                    collection: `${SITE_URL}/api/v1/collections/:id.json`,
                 },
                 docs: `${SITE_URL}/api`,
             },

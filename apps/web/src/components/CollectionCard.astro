@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ArrowRight } from 'lucide-react';
+import ProjectLogo from '@/components/ProjectLogo.astro';
+import { resolvePicks } from '@/lib/collections';
+
+interface Props {
+    collection: CollectionEntry<'collections'>;
+}
+
+const { collection } = Astro.props;
+const picks = await resolvePicks(collection);
+const maxLogos = 5;
+const shownPicks = picks.slice(0, maxLogos);
+const reviewed = collection.data.lastReviewed.toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+});
+---
+
+<a
+    href={`/collections/${collection.id}`}
+    class="group flex h-full flex-col gap-4 rounded-2xl bg-card p-5 ring-1 ring-foreground/10 transition-shadow hover:shadow-lg hover:ring-foreground/30"
+>
+    <div class="flex -space-x-2" aria-hidden="true">
+        {
+            // Lowest-ranked on the left, so the top pick ends up on the right and on top
+            shownPicks
+                .toReversed()
+                .map((pick) => (
+                    <ProjectLogo
+                        collection="clients"
+                        id={pick.entry.id}
+                        logo={pick.entry.data.logo}
+                        size={40}
+                        class="size-10 rounded-lg border border-foreground/10 ring-2 ring-card"
+                    />
+                ))
+        }
+    </div>
+    <div class="flex-1">
+        <h3 class="font-heading text-lg font-semibold tracking-tight">{collection.data.title}</h3>
+        <p class="mt-1.5 text-sm text-muted-foreground">{collection.data.shortDescription}</p>
+    </div>
+    <div class="flex items-center justify-between text-xs text-muted-foreground">
+        <span>{picks.length} picks · Reviewed {reviewed}</span>
+        <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+    </div>
+</a>

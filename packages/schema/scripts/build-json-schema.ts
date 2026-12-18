@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { clientMetaSchema } from '../src/clients.js';
 import { pluginMetaSchema } from '../src/plugins.js';
 import { themeMetaSchema } from '../src/themes.js';
+import { collectionMetaSchema } from '../src/collections.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const outDir = join(__dirname, '../schemas');
@@ -28,6 +29,12 @@ const SCHEMAS: { fileName: string; id: string; title: string; schema: z.ZodType 
         title: 'Jellyfindex theme meta.yaml',
         schema: themeMetaSchema,
     },
+    {
+        fileName: 'collection.schema.json',
+        id: 'https://jellyfindex.com/schemas/collection.schema.json',
+        title: 'Jellyfindex collection meta.yaml',
+        schema: collectionMetaSchema,
+    },
 ];
 
 mkdirSync(outDir, { recursive: true });
@@ -38,6 +45,9 @@ for (const { fileName, id, title, schema } of SCHEMAS) {
         [key: string]: unknown;
     };
     jsonSchema.properties.dateAdded = { type: 'string', format: 'date' };
+    if (jsonSchema.properties.lastReviewed) {
+        jsonSchema.properties.lastReviewed = { type: 'string', format: 'date' };
+    }
     jsonSchema.$id = id;
     jsonSchema.title = title;
 

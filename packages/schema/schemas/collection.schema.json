@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "shortDescription": {
+      "type": "string",
+      "maxLength": 250
+    },
+    "platforms": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "android",
+          "ios",
+          "windows",
+          "macos",
+          "linux",
+          "webos",
+          "tizen",
+          "androidtv",
+          "tvos",
+          "titanos",
+          "rokuos",
+          "harmonyos",
+          "fireos",
+          "vegaos",
+          "xbox",
+          "playstation",
+          "nintendo-switch",
+          "nintendo-wiiu",
+          "nintendo-3ds",
+          "wearos",
+          "watchos",
+          "meta-quest",
+          "steamvr",
+          "web",
+          "cli",
+          "other"
+        ]
+      }
+    },
+    "dateAdded": {
+      "type": "string",
+      "format": "date"
+    },
+    "lastReviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "submittedBy": {
+      "type": "string"
+    },
+    "picks": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "client": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "screenshots": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "image": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "image"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "client"
+        ]
+      }
+    },
+    "compareFeatures": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "offline-download",
+          "chromecast",
+          "hw-decode",
+          "syncplay",
+          "android-auto",
+          "carplay",
+          "direct-play",
+          "10bit-hevc",
+          "dolby-vision",
+          "trickplay",
+          "external-subtitles",
+          "pgs-ass-subtitles",
+          "gapless-playback",
+          "lyrics",
+          "airplay",
+          "dlna",
+          "quick-connect",
+          "multi-server",
+          "parental-controls",
+          "live-tv-dvr",
+          "seerr-integration",
+          "trakt-scrobbling",
+          "user-profiles",
+          "kevintweaks-watchlist",
+          "streamystats-recommendations"
+        ]
+      }
+    }
+  },
+  "required": [
+    "title",
+    "shortDescription",
+    "dateAdded",
+    "lastReviewed",
+    "submittedBy",
+    "picks"
+  ],
+  "$id": "https://jellyfindex.com/schemas/collection.schema.json",
+  "title": "Jellyfindex collection meta.yaml"
+}

@@ -1,0 +1,38 @@
+title: Best Jellyfin music clients for iOS
+shortDescription: We tested the Jellyfin music apps for iPhone side by side. Here's how Manet, Finamp and Jellify compare on design, downloads, playlists and discovery.
+platforms:
+    - ios
+dateAdded: 2026-12-18
+lastReviewed: 2026-12-18
+submittedBy: KartoffelChipss
+compareFeatures:
+    - offline-download
+    - gapless-playback
+    - lyrics
+    - carplay
+    - chromecast
+picks:
+    - client: manet
+      label: Best iOS experience
+      note: By far the most native-looking app, with solid playlists and a proper downloads page. Discovery is weaker, and the extras need a subscription.
+      screenshots:
+          - image: ./images/manet-home.webp
+            title: Home, with shuffle shortcuts, recently added albums and recent playlists
+          - image: ./images/manet-playing.webp
+            title: Now playing, with AirPlay, queue and lyrics buttons
+    - client: finamp
+      label: Best for power users
+      note: The most customizable client, great for discovery, with a true offline mode. The interface is busy and can be confusing.
+      screenshots:
+          - image: ./images/finamp-home.webp
+            title: Home, packed with quick actions like Shuffle Tracks and Surprise Me
+          - image: ./images/finamp-playing.webp
+            title: Now playing, with time-synced lyrics and playback details
+    - client: jellify
+      label: Solid alternative
+      note: Free, open source and works well, but it doesn't look native or as modern, and there's no dedicated view for downloaded music.
+      screenshots:
+          - image: ./images/jellify-home.webp
+            title: Home. The first playlist holds a movie and an episode, which Jellify lists but can't play
+          - image: ./images/jellify-playing.webp
+            title: Now playing

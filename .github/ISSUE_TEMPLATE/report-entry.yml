@@ -12,6 +12,7 @@ body:
               - Client
               - Plugin
               - Theme
+              - Collection
               - Tool
               - Other
       validations:

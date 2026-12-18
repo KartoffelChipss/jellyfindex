@@ -8,3 +8,4 @@ export * from './clients.js';
 export * from './plugin-categories.js';
 export * from './plugins.js';
 export * from './themes.js';
+export * from './collections.js';

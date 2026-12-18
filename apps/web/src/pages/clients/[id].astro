@@ -10,6 +10,7 @@ import PlatformIcon from '@/components/PlatformIcon.astro';
 import ProjectLinks from '@/components/ProjectLinks.astro';
 import { Badge } from '@/components/ui/badge';
 import ProjectLayout from '@/layouts/ProjectLayout.astro';
+import { collectionsFeaturingClient } from '@/lib/collections';
 
 export const getStaticPaths = (async () => {
     const entries = await getCollection('clients');
@@ -58,6 +59,8 @@ const instructionPlatforms = client.platforms
 const relatedPlugins = (
     await Promise.all(client.relatedPlugins.map((id) => getEntry('plugins', id)))
 ).filter((entry) => entry !== undefined);
+
+const featuredIn = await collectionsFeaturingClient(entry.id);
 ---
 
 <ProjectLayout entry={entry} hasInstructions={instructionPlatforms.length > 0}>
@@ -81,6 +84,21 @@ const relatedPlugins = (
             relatedPlugins.length > 0 && (
                 <Fact label="Related plugins">
                     <ProjectLinks entries={relatedPlugins} />
+                </Fact>
+            )
+        }
+        {
+            featuredIn.length > 0 && (
+                <Fact label="Featured in">
+                    <ul class="flex flex-col gap-1">
+                        {featuredIn.map((collection) => (
+                            <li>
+                                <a href={`/collections/${collection.id}`} class="hover:underline">
+                                    {collection.data.title}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
                 </Fact>
             )
         }

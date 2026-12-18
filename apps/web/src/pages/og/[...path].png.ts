@@ -6,10 +6,11 @@ import { renderOgImage, type OgImageOptions } from '@/lib/og-image';
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
 export const getStaticPaths = (async () => {
-    const [clients, plugins, themes] = await Promise.all([
+    const [clients, plugins, themes, collections] = await Promise.all([
         getCollection('clients'),
         getCollection('plugins'),
         getCollection('themes'),
+        getCollection('collections'),
     ]);
     const active = <T extends { data: { abandoned?: boolean } }>(entries: T[]) =>
         entries.filter((entry) => !entry.data.abandoned);
@@ -60,6 +61,27 @@ export const getStaticPaths = (async () => {
             },
         },
     ];
+
+    pages.push({
+        path: 'collections',
+        options: {
+            kind: 'page',
+            eyebrow: 'Collections',
+            title: 'Curated Jellyfin client picks',
+            subtitle: 'Hand-picked comparisons for a specific device or use case.',
+        },
+    });
+    for (const collection of collections) {
+        pages.push({
+            path: `collections/${collection.id}`,
+            options: {
+                kind: 'page',
+                eyebrow: 'Collection',
+                title: collection.data.title,
+                subtitle: collection.data.shortDescription,
+            },
+        });
+    }
 
     for (const platform of ALL_PLATFORMS as Platform[]) {
         const count = active(clients).filter((entry) =>

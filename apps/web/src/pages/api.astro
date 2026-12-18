@@ -34,6 +34,16 @@ const endpoints = [
         path: '/api/v1/themes/:id.json',
         description: 'A single theme.',
     },
+    {
+        method: 'GET',
+        path: '/api/v1/collections.json',
+        description: 'All curated collections (ordered client picks).',
+    },
+    {
+        method: 'GET',
+        path: '/api/v1/collections/:id.json',
+        description: 'A single collection.',
+    },
 ];
 ---
 

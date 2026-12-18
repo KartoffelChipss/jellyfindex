@@ -1,5 +1,5 @@
 ---
-import { Blocks, Menu, Paintbrush, Smartphone, X } from 'lucide-react';
+import { Blocks, ListChecks, Menu, Paintbrush, Smartphone, X } from 'lucide-react';
 import Logo from '@/components/Logo.astro';
 import GitHub from 'astro-simple-icons/icons/github';
 
@@ -9,6 +9,7 @@ const links = [
     { href: '/clients', label: 'Clients', Icon: Smartphone },
     { href: '/plugins', label: 'Plugins', Icon: Blocks },
     { href: '/themes', label: 'Themes', Icon: Paintbrush },
+    { href: '/collections', label: 'Collections', Icon: ListChecks },
 ];
 
 const isCurrent = (href: string) =>
