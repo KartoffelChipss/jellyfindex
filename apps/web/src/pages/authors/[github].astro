@@ -4,7 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import { ArrowLeft } from 'lucide-react';
 import ClientCard from '@/components/ClientCard.astro';
-import CollectionCard from '@/components/CollectionCard.astro';
+import ReviewCard from '@/components/ReviewCard.astro';
 import PluginCard from '@/components/PluginCard.astro';
 import ThemeCard from '@/components/ThemeCard.astro';
 import GitHubIcon from 'astro-simple-icons/icons/github';
@@ -12,13 +12,13 @@ import { cn } from 'cn';
 import { buttonVariants } from '@/components/ui/button';
 import Layout from '@/layouts/Layout.astro';
 import { sortEntries } from '@/lib/sort-entries';
-import { getSortedCollections } from '@/lib/collections';
+import { getSortedReviews } from '@/lib/reviews';
 
 export const getStaticPaths = (async () => {
     const clients = sortEntries(await getCollection('clients'));
     const plugins = sortEntries(await getCollection('plugins'));
     const themes = sortEntries(await getCollection('themes'));
-    const collections = await getSortedCollections();
+    const reviews = await getSortedReviews();
 
     const githubs = new Map<string, string>();
     for (const entry of [...clients, ...plugins, ...themes]) {
@@ -27,8 +27,8 @@ export const getStaticPaths = (async () => {
         const key = gh.toLowerCase();
         if (!githubs.has(key)) githubs.set(key, gh);
     }
-    for (const collection of collections) {
-        for (const author of collection.data.authors) {
+    for (const review of reviews) {
+        for (const author of review.data.authors) {
             const key = author.toLowerCase();
             if (!githubs.has(key)) githubs.set(key, author);
         }
@@ -41,7 +41,7 @@ export const getStaticPaths = (async () => {
             clients: clients.filter((entry) => entry.data.developerGithub?.toLowerCase() === key),
             plugins: plugins.filter((entry) => entry.data.developerGithub?.toLowerCase() === key),
             themes: themes.filter((entry) => entry.data.developerGithub?.toLowerCase() === key),
-            collections: collections.filter((entry) =>
+            reviews: reviews.filter((entry) =>
                 entry.data.authors.some((author) => author.toLowerCase() === key)
             ),
         },
@@ -53,10 +53,10 @@ interface Props {
     clients: CollectionEntry<'clients'>[];
     plugins: CollectionEntry<'plugins'>[];
     themes: CollectionEntry<'themes'>[];
-    collections: CollectionEntry<'collections'>[];
+    reviews: CollectionEntry<'reviews'>[];
 }
 
-const { github, clients, plugins, themes, collections } = Astro.props;
+const { github, clients, plugins, themes, reviews } = Astro.props;
 
 const developerName =
     clients[0]?.data.developerName ??
@@ -67,7 +67,7 @@ const total = clients.length + plugins.length + themes.length;
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
 const summary = [
     total > 0 ? plural(total, 'project') : undefined,
-    collections.length > 0 ? plural(collections.length, 'collection') : undefined,
+    reviews.length > 0 ? plural(reviews.length, 'review') : undefined,
 ]
     .filter(Boolean)
     .join(' and ');
@@ -77,7 +77,7 @@ const summary = [
     title={`${developerName} — jellyfindex`}
     description={total > 0
         ? `Jellyfin clients, plugins, and themes by ${developerName} on jellyfindex.`
-        : `Curated Jellyfin client collections by ${developerName} on jellyfindex.`}
+        : `Jellyfin client reviews by ${developerName} on jellyfindex.`}
 >
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <a
@@ -161,14 +161,14 @@ const summary = [
         }
 
         {
-            collections.length > 0 && (
+            reviews.length > 0 && (
                 <section class="mb-12">
                     <h2 class="mb-4 font-heading text-lg font-semibold">
-                        Collections ({collections.length})
+                        Reviews ({reviews.length})
                     </h2>
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        {collections.map((collection) => (
-                            <CollectionCard collection={collection} />
+                        {reviews.map((review) => (
+                            <ReviewCard review={review} />
                         ))}
                     </div>
                 </section>

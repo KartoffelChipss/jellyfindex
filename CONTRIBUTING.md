@@ -21,7 +21,7 @@ This guide walks through adding a new entry from scratch. If you're updating an 
     - [Themes](#themes-contentthemesslug)
 - [6. Validate](#6-validate)
 - [7. Open a pull request](#7-open-a-pull-request)
-- [Curated collections](#curated-collections)
+- [Reviews](#reviews)
 
 ## 1. Pick the right collection
 
@@ -224,36 +224,41 @@ A few things worth knowing:
 - `dateAdded` and `submittedBy` (and `dateCreated`, if set) become locked after your PR merges. A later PR that changes them will fail validation.
 - If your project is a companion pair (e.g. a client + its server plugin), link them both ways with `relatedPlugins`/`relatedClients` so each entry's page cross-links to the other.
 
-## Curated collections
+## Reviews
 
-Curated collections (`content/collections/<slug>/`) are hand-picked, ordered recommendations for a specific device or use case, such as "Best Jellyfin music clients for iOS". Unlike the other entry types, they don't describe a project. They point at clients that are already listed and add an opinion on top. Each one appears at `/collections/<slug>`, on the pages of the platforms it lists, and in the "Featured in" box of every client it picks.
+Reviews (`content/reviews/<slug>/`) are hands-on write-ups of clients that are already listed. Unlike the other entry types, they don't describe a project. They add an opinion on top. There are two kinds, and the number of picks decides which one you get:
 
-A collection folder looks like this:
+- **Single-app review** (one pick), such as "Finamp review": an in-depth look at one client.
+- **Comparison** (two or more picks), such as "Best Jellyfin music clients for iOS": ranked picks with an "At a glance" summary and a side-by-side feature table.
+
+Each review appears at `/reviews/<slug>`, on the pages of the platforms it lists, and in the "Reviewed in" box of every client it covers.
+
+A review folder looks like this:
 
 ```
-content/collections/ios-music-clients/
-  meta.yaml        # title, picks, comparison columns
+content/reviews/ios-music-clients/
+  meta.yaml        # title, authors, picks, features to show
   index.md         # intro: what it's for, how you tested, what you left out and why
   picks/
-    manet.md       # long-form review of one pick, named after its client slug
+    manet.md       # the review of one pick, named after its client slug
     finamp.md
   images/
     manet-home.webp  # your own screenshots from testing
 ```
 
-Collections are meant to be read, so write them like a review. Use `index.md` to explain how you tested, and give every pick its own `picks/<client>.md` covering what works, what doesn't and who it's for. Only write about what you actually tried, and say so when a feature (like CarPlay) wasn't tested. Picks without a review file fall back to their `note`. Screenshots should be your own, taken while testing, not the developer's marketing images (those already show on the client's page). Run `pnpm run optimize-images` to convert them to WebP within the size limits.
+Reviews are meant to be read, so take your time with the writing. Use `index.md` to explain how you tested, and give every pick its own `picks/<client>.md` covering what works, what doesn't and who it's for. Only write about what you actually tried, and say so when a feature (like CarPlay) wasn't tested. Picks without a review file fall back to their `note`. Screenshots should be your own, taken while testing, not the developer's marketing images (those already show on the client's page). Run `pnpm run optimize-images` to convert them to WebP within the size limits.
 
 The `meta.yaml`:
 
 ```yaml
 title: Best Jellyfin music clients for iOS
 shortDescription: One or two sentences, shown on cards and in search results.
-platforms: [ios] # optional: links the collection from these platform pages
+platforms: [ios] # optional: links the review from these platform pages
 dateAdded: 2026-12-18
 lastReviewed: 2026-12-18
 submittedBy: your-github-username
 authors: [your-github-username] # who wrote and tested it, shown as a byline
-compareFeatures: # feature flags shown as columns in the comparison table
+compareFeatures: # feature flags to show, as table columns or as a feature list
     - offline-download
     - gapless-playback
 picks: # ordered: the first pick is the top recommendation
@@ -265,12 +270,12 @@ picks: # ordered: the first pick is the top recommendation
             title: A caption saying what the screenshot shows
 ```
 
-| Field             | Notes                                                                                                                                 |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`           | Max 80 characters                                                                                                                     |
-| `platforms`       | If set, every pick must be available on at least one of them, and platform-specific features (like `carplay`) must match one of them  |
-| `lastReviewed`    | Bump this whenever you re-check the picks. Collections not reviewed for 180 days get a warning in validation and a notice on the page |
-| `compareFeatures` | Feature flag ids, see `packages/schema/src/features.ts`. The table reads support straight from each client's `features`               |
-| `picks`           | At least two, each client once. Every `picks/<client>.md` file must match one of them                                                 |
+| Field             | Notes                                                                                                                                                                                         |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`           | Max 80 characters                                                                                                                                                                             |
+| `platforms`       | If set, every pick must be available on at least one of them, and platform-specific features (like `carplay`) must match one of them                                                          |
+| `lastReviewed`    | Bump this whenever you re-check the review. Reviews not updated for 180 days get a warning in validation and a notice on the page                                                             |
+| `compareFeatures` | Feature flag ids, see `packages/schema/src/features.ts`. Support is read straight from each client's `features`. For a single-app review, leave it out to show every feature the client lists |
+| `picks`           | One for a single-app review, two or more for a comparison. Each client once. Every `picks/<client>.md` file must match one of them                                                            |
 
-Keep it honest: write notes from the client's actual features, and fill in missing `features` on the client entries themselves, so the comparison table shows a check rather than a dash. If a picked client gets marked as abandoned, validation warns about it so the collection can be updated.
+Keep it honest: write notes from the client's actual features, and fill in missing `features` on the client entries themselves, so the tables show a check rather than a dash. If a reviewed client gets marked as abandoned, validation warns about it so the review can be updated.

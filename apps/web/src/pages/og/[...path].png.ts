@@ -6,11 +6,11 @@ import { renderOgImage, type OgImageOptions } from '@/lib/og-image';
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
 export const getStaticPaths = (async () => {
-    const [clients, plugins, themes, collections] = await Promise.all([
+    const [clients, plugins, themes, reviews] = await Promise.all([
         getCollection('clients'),
         getCollection('plugins'),
         getCollection('themes'),
-        getCollection('collections'),
+        getCollection('reviews'),
     ]);
     const active = <T extends { data: { abandoned?: boolean } }>(entries: T[]) =>
         entries.filter((entry) => !entry.data.abandoned);
@@ -63,22 +63,22 @@ export const getStaticPaths = (async () => {
     ];
 
     pages.push({
-        path: 'collections',
+        path: 'reviews',
         options: {
             kind: 'page',
-            eyebrow: 'Collections',
-            title: 'Curated Jellyfin client picks',
-            subtitle: 'Hand-picked comparisons for a specific device or use case.',
+            eyebrow: 'Reviews',
+            title: 'Jellyfin client reviews',
+            subtitle: 'Hands-on reviews and side-by-side comparisons of Jellyfin clients.',
         },
     });
-    for (const collection of collections) {
+    for (const review of reviews) {
         pages.push({
-            path: `collections/${collection.id}`,
+            path: `reviews/${review.id}`,
             options: {
                 kind: 'page',
-                eyebrow: 'Collection',
-                title: collection.data.title,
-                subtitle: collection.data.shortDescription,
+                eyebrow: 'Review',
+                title: review.data.title,
+                subtitle: review.data.shortDescription,
             },
         });
     }

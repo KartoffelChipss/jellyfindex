@@ -8,9 +8,9 @@ function toRootRelativePath(root: URL, absolutePath: string): string {
     return relative(fileURLToPath(root), absolutePath).split(sep).join('/');
 }
 
-export function collectionsLoader(): Loader {
+export function reviewsLoader(): Loader {
     return {
-        name: 'jellyfindex-collections-loader',
+        name: 'jellyfindex-reviews-loader',
         load: async ({
             config,
             store,
@@ -21,20 +21,20 @@ export function collectionsLoader(): Loader {
             watcher,
         }) => {
             const repoRoot = new URL('../../', config.root);
-            const collectionsDir = fileURLToPath(new URL('content/collections/', repoRoot));
-            if (!existsSync(collectionsDir)) {
-                logger.warn(`No collections directory found at ${collectionsDir}`);
+            const reviewsDir = fileURLToPath(new URL('content/reviews/', repoRoot));
+            if (!existsSync(reviewsDir)) {
+                logger.warn(`No reviews directory found at ${reviewsDir}`);
                 return;
             }
 
             store.clear();
 
-            const slugs = readdirSync(collectionsDir).filter((name) =>
-                statSync(join(collectionsDir, name)).isDirectory()
+            const slugs = readdirSync(reviewsDir).filter((name) =>
+                statSync(join(reviewsDir, name)).isDirectory()
             );
 
             for (const slug of slugs) {
-                const entryDir = join(collectionsDir, slug);
+                const entryDir = join(reviewsDir, slug);
                 const metaPath = join(entryDir, 'meta.yaml');
                 const descriptionPath = join(entryDir, 'index.md');
 

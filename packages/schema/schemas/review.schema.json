@@ -64,7 +64,7 @@
       }
     },
     "picks": {
-      "minItems": 2,
+      "minItems": 1,
       "type": "array",
       "items": {
         "type": "object",
@@ -155,6 +155,6 @@
     "authors",
     "picks"
   ],
-  "$id": "https://jellyfindex.com/schemas/collection.schema.json",
-  "title": "Jellyfindex collection meta.yaml"
+  "$id": "https://jellyfindex.com/schemas/review.schema.json",
+  "title": "Jellyfindex review meta.yaml"
 }

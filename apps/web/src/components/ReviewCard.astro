@@ -3,24 +3,24 @@ import type { CollectionEntry } from 'astro:content';
 import { ArrowRight } from 'lucide-react';
 import AuthorByline from '@/components/AuthorByline.astro';
 import ProjectLogo from '@/components/ProjectLogo.astro';
-import { resolvePicks } from '@/lib/collections';
+import { resolvePicks } from '@/lib/reviews';
 
 interface Props {
-    collection: CollectionEntry<'collections'>;
+    review: CollectionEntry<'reviews'>;
 }
 
-const { collection } = Astro.props;
-const picks = await resolvePicks(collection);
+const { review } = Astro.props;
+const picks = await resolvePicks(review);
 const maxLogos = 5;
 const shownPicks = picks.slice(0, maxLogos);
-const reviewed = collection.data.lastReviewed.toLocaleDateString('en-US', {
+const reviewed = review.data.lastReviewed.toLocaleDateString('en-US', {
     month: 'short',
     year: 'numeric',
 });
 ---
 
 <a
-    href={`/collections/${collection.id}`}
+    href={`/reviews/${review.id}`}
     class="group flex h-full flex-col gap-4 rounded-2xl bg-card p-5 ring-1 ring-foreground/10 transition-shadow hover:shadow-lg hover:ring-foreground/30"
 >
     <div class="flex -space-x-2" aria-hidden="true">
@@ -40,16 +40,17 @@ const reviewed = collection.data.lastReviewed.toLocaleDateString('en-US', {
         }
     </div>
     <div class="flex-1">
-        <h3 class="font-heading text-lg font-semibold tracking-tight">{collection.data.title}</h3>
-        <p class="mt-1.5 text-sm text-muted-foreground">{collection.data.shortDescription}</p>
+        <h3 class="font-heading text-lg font-semibold tracking-tight">{review.data.title}</h3>
+        <p class="mt-1.5 text-sm text-muted-foreground">{review.data.shortDescription}</p>
     </div>
-    <AuthorByline
-        authors={collection.data.authors}
-        size="sm"
-        class="text-xs text-muted-foreground"
-    />
+    <AuthorByline authors={review.data.authors} size="sm" class="text-xs text-muted-foreground" />
     <div class="flex items-center justify-between text-xs text-muted-foreground">
-        <span>{picks.length} picks · Reviewed {reviewed}</span>
+        <span>
+            {picks.length === 1 ? 'In-depth review' : `${picks.length} apps compared`} · Updated{
+                ' '
+            }
+            {reviewed}
+        </span>
         <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
     </div>
 </a>

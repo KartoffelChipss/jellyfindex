@@ -1,12 +1,12 @@
 import { defineCollection } from 'astro:content';
 import {
     buildClientSchema,
-    buildCollectionSchema,
+    buildReviewSchema,
     buildPluginSchema,
     buildThemeSchema,
 } from '@jellyfindex/schema';
 import { clientsLoader } from './content/loaders/clients.js';
-import { collectionsLoader } from './content/loaders/collections.js';
+import { reviewsLoader } from './content/loaders/reviews.js';
 import { pluginsLoader } from './content/loaders/plugins.js';
 import { themesLoader } from './content/loaders/themes.js';
 
@@ -25,9 +25,9 @@ const themes = defineCollection({
     schema: ({ image }) => buildThemeSchema(image()),
 });
 
-const collections_ = defineCollection({
-    loader: collectionsLoader(),
-    schema: ({ image }) => buildCollectionSchema(image()),
+const reviews_ = defineCollection({
+    loader: reviewsLoader(),
+    schema: ({ image }) => buildReviewSchema(image()),
 });
 
-export const collections = { clients, plugins, themes, collections: collections_ };
+export const collections = { clients, plugins, themes, reviews: reviews_ };

@@ -1,0 +1,62 @@
+---
+import ReviewCard from '@/components/ReviewCard.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Layout from '@/layouts/Layout.astro';
+import { getSortedReviews } from '@/lib/reviews';
+
+const reviews = await getSortedReviews();
+
+const title = 'Jellyfin client reviews and comparisons — jellyfindex';
+const description =
+    'Hands-on reviews of Jellyfin clients, from in-depth looks at a single app to side-by-side comparisons of the best clients for a device or use case.';
+
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Jellyfin client reviews',
+    description,
+    numberOfItems: reviews.length,
+    itemListElement: reviews.map((review, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: review.data.title,
+        url: new URL(`/reviews/${review.id}`, Astro.site).toString(),
+    })),
+};
+---
+
+<Layout title={title} description={description} ogImage="/og/reviews.png">
+    <Fragment slot="head">
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+    </Fragment>
+
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <PageHeader title="Reviews">
+            Hands-on reviews of Jellyfin clients, from in-depth looks at a single app to
+            side-by-side comparisons, so you don't have to try every client yourself.
+        </PageHeader>
+
+        {
+            reviews.length > 0 ? (
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {reviews.map((review) => (
+                        <ReviewCard review={review} />
+                    ))}
+                </div>
+            ) : (
+                <p class="py-16 text-center text-muted-foreground">No reviews yet.</p>
+            )
+        }
+
+        <p class="mt-12 text-sm text-muted-foreground">
+            Reviews are opinions, written by the community and checked through pull requests. Think
+            one is missing or out of date?{' '}
+            <a
+                href="https://github.com/KartoffelChipss/jellyfindex/blob/main/CONTRIBUTING.md#reviews"
+                target="_blank"
+                rel="noreferrer"
+                class="underline underline-offset-2 hover:text-foreground">Suggest a change</a
+            >.
+        </p>
+    </div>
+</Layout>

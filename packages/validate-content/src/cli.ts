@@ -12,9 +12,9 @@ import {
     IMMUTABLE_PLUGIN_FIELDS,
     themeSchema,
     IMMUTABLE_THEME_FIELDS,
-    collectionSchema,
-    IMMUTABLE_COLLECTION_FIELDS,
-    COLLECTION_STALE_AFTER_DAYS,
+    reviewSchema,
+    IMMUTABLE_REVIEW_FIELDS,
+    REVIEW_STALE_AFTER_DAYS,
     FEATURE_FLAG_MAP,
     resolvePreviewImage,
     MAX_IMAGE_DIMENSION,
@@ -136,7 +136,7 @@ function readClientMeta(id: string): Record<string, unknown> | null {
     return (parseYaml(readFileSync(metaPath, 'utf-8')) ?? {}) as Record<string, unknown>;
 }
 
-function validateCollectionEntry(
+function validateReviewEntry(
     parsed: Record<string, unknown>,
     { metaRelPath, errors, warnings }: ValidationContext
 ) {
@@ -177,17 +177,17 @@ function validateCollectionEntry(
             if (!def.platforms.some((p) => platforms.includes(p))) {
                 errors.push({
                     file: metaRelPath,
-                    message: `compareFeatures: "${flag}" only applies to [${def.platforms.join(', ')}], which this collection doesn't cover`,
+                    message: `compareFeatures: "${flag}" only applies to [${def.platforms.join(', ')}], which this review doesn't cover`,
                 });
             }
         }
     }
 
     const ageDays = (Date.now() - (parsed.lastReviewed as Date).getTime()) / 86_400_000;
-    if (ageDays > COLLECTION_STALE_AFTER_DAYS) {
+    if (ageDays > REVIEW_STALE_AFTER_DAYS) {
         warnings.push({
             file: metaRelPath,
-            message: `lastReviewed is ${Math.floor(ageDays)} days old (over ${COLLECTION_STALE_AFTER_DAYS}) — re-check the picks and bump the date`,
+            message: `lastReviewed is ${Math.floor(ageDays)} days old (over ${REVIEW_STALE_AFTER_DAYS}) — re-check the picks and bump the date`,
         });
     }
 }
@@ -232,16 +232,16 @@ const COLLECTIONS: {
         buildInstallationInstructions: readSingleInstallationInstructions,
     },
     {
-        name: 'collections',
-        schema: collectionSchema,
-        immutableFields: IMMUTABLE_COLLECTION_FIELDS,
+        name: 'reviews',
+        schema: reviewSchema,
+        immutableFields: IMMUTABLE_REVIEW_FIELDS,
         buildInstallationInstructions: () => '',
         buildExtraData: readPickReviews,
         collectImagePaths: (parsed) =>
             (parsed.picks as { screenshots: (string | { image: string })[] }[]).flatMap((pick) =>
                 pick.screenshots.map((entry) => resolvePreviewImage(entry).image)
             ),
-        validateEntry: validateCollectionEntry,
+        validateEntry: validateReviewEntry,
     },
 ];
 

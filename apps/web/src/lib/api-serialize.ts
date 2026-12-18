@@ -65,10 +65,10 @@ export async function serializePlugin(entry: CollectionEntry<'plugins'>) {
     };
 }
 
-export async function serializeCollection(entry: CollectionEntry<'collections'>) {
+export async function serializeReview(entry: CollectionEntry<'reviews'>) {
     return {
         id: entry.id,
-        url: `${SITE_URL}/collections/${entry.id}`,
+        url: `${SITE_URL}/reviews/${entry.id}`,
         ...entry.data,
         picks: await Promise.all(
             entry.data.picks.map(async (pick) => ({

@@ -12,13 +12,13 @@ import {
 import { ListFilters } from '@/components/ListFilters';
 import { ListSort } from '@/components/ListSort';
 import ClientCard from '@/components/ClientCard.astro';
-import CollectionCard from '@/components/CollectionCard.astro';
+import ReviewCard from '@/components/ReviewCard.astro';
 import { Input } from '@/components/ui/input';
 import PlatformIcon from '@/components/PlatformIcon.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import Layout from '@/layouts/Layout.astro';
 import { getSortKeys, sortEntries } from '@/lib/sort-entries';
-import { collectionsForPlatform } from '@/lib/collections';
+import { reviewsForPlatform } from '@/lib/reviews';
 
 export const getStaticPaths = (async () => {
     const clients = await getCollection('clients');
@@ -40,7 +40,7 @@ export const getStaticPaths = (async () => {
 
 const { platform, entries, availablePlatforms } = Astro.props;
 const label = labelForPlatform(platform);
-const relatedCollections = await collectionsForPlatform(platform);
+const relatedReviews = await reviewsForPlatform(platform);
 
 const sortedEntries = sortEntries(entries);
 // Abandoned clients are rendered too, but hidden until the filter is changed.
@@ -92,14 +92,14 @@ const jsonLd = {
         </PageHeader>
 
         {
-            relatedCollections.length > 0 && (
+            relatedReviews.length > 0 && (
                 <section class="mb-12">
                     <h2 class="mb-3 font-heading text-lg font-semibold">
-                        Not sure where to start? See our picks
+                        Not sure where to start? Read our reviews
                     </h2>
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        {relatedCollections.map((collection) => (
-                            <CollectionCard collection={collection} />
+                        {relatedReviews.map((review) => (
+                            <ReviewCard review={review} />
                         ))}
                     </div>
                 </section>
