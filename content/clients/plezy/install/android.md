@@ -1,0 +1,1 @@
+Buy Plezy on [Google Play](https://play.google.com/store/apps/details?id=com.edde746.plezy), or download the free APK archive for your device from the [latest release](https://github.com/edde746/plezy/releases/latest).

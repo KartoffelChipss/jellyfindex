@@ -1,0 +1,76 @@
+name: Plezy
+logo: ./logo.svg
+developerName: Edvard Wikhall
+developerGithub: edde746
+dateAdded: 2026-12-18
+dateCreated: 2025-10-21
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: GPL-3.0
+    url: https://github.com/edde746/plezy/blob/main/LICENSE
+shortDescription: A modern, open-source Plex, Jellyfin and Emby client built with Flutter for phones, TVs and desktops, with mpv playback, offline downloads, music, Live TV and Seerr requests.
+platforms: [android, androidtv, fireos, ios, tvos, windows, macos, linux]
+mainPlatform: android
+pricing: one-time-purchase
+music: supported
+installationLink:
+    type: github
+    url: https://github.com/edde746/plezy/releases/latest
+links:
+    - type: github
+      url: https://github.com/edde746/plezy
+    - type: website
+      url: https://plezy.app
+    - type: app-store
+      url: https://apps.apple.com/app/id6754315964
+    - type: google-play
+      url: https://play.google.com/store/apps/details?id=com.edde746.plezy
+    - type: other
+      url: https://www.amazon.com/gp/product/B0GK65CVS1
+      label: Amazon Appstore
+    - type: other
+      url: https://apps.microsoft.com/detail/9n5r1s1t68h7
+      label: Microsoft Store
+previewImages:
+    - image: ./preview-images/home.webp
+      title: Discover (phone)
+    - image: ./preview-images/library.webp
+      title: Library (phone)
+    - image: ./preview-images/details.webp
+      title: Details (phone)
+    - image: ./preview-images/search.webp
+      title: Search (phone)
+    - image: ./preview-images/desktop-home.webp
+      title: Discover (desktop)
+      platform: macos
+    - image: ./preview-images/desktop-library.webp
+      title: Library (desktop)
+      platform: macos
+    - image: ./preview-images/desktop-details.webp
+      title: Details (desktop)
+      platform: macos
+    - image: ./preview-images/desktop-player.webp
+      title: Player (desktop)
+      platform: macos
+    - image: ./preview-images/tv-home.webp
+      title: Discover (TV)
+    - image: ./preview-images/tv-library.webp
+      title: Library (TV)
+    - image: ./preview-images/tv-details.webp
+      title: Details (TV)
+    - image: ./preview-images/tv-player.webp
+      title: Player (TV)
+features:
+    offline-download: true
+    direct-play: true
+    dolby-vision: true
+    trickplay: true
+    gapless-playback: true
+    lyrics: true
+    live-tv-dvr: true
+    seerr-integration: true
+    trakt-scrobbling: true
+    multi-server: true
+    user-profiles: true
+    quick-connect: true
