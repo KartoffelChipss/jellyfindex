@@ -1,0 +1,49 @@
+name: Symfonium
+logo: ./logo.svg
+developerName: Tolriq
+dateAdded: 2026-12-18
+submittedBy: KartoffelChipss
+openSource: false
+shortDescription: A polished Android music player for Jellyfin and other servers, with offline caching, gapless playback, a Hi-Res DSP and equalizer, casting, and Android Auto, TV and Wear OS support.
+platforms: [android, androidtv, wearos]
+mainPlatform: android
+pricing: one-time-purchase
+music: main
+installationLink:
+    type: google-play
+    url: https://play.google.com/store/apps/details?id=app.symfonik.music.player
+links:
+    - type: website
+      url: https://symfonium.app/
+    - type: google-play
+      url: https://play.google.com/store/apps/details?id=app.symfonik.music.player
+    - type: documentation
+      url: https://docs.symfonium.app/
+    - type: other
+      url: https://support.symfonium.app/
+      label: Community forum
+previewImages:
+    - image: ./preview-images/home.webp
+      title: Home
+    - image: ./preview-images/library.webp
+      title: Library
+    - image: ./preview-images/now-playing.webp
+      title: Now playing
+    - image: ./preview-images/lyrics.webp
+      title: Synced lyrics
+    - image: ./preview-images/equalizer.webp
+      title: Parametric equalizer
+    - image: ./preview-images/android-tv.webp
+      title: Android TV
+      platform: androidtv
+    - image: ./preview-images/wear-os.webp
+      title: Wear OS
+      platform: wearos
+features:
+    offline-download: true
+    gapless-playback: true
+    lyrics: true
+    chromecast: true
+    dlna: true
+    android-auto: true
+    multi-server: true
