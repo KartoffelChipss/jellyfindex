@@ -1,0 +1,46 @@
+name: Navigator
+logo: ./logo.webp
+developerName: Ayaan Zaveri
+developerGithub: AyaanZaveri
+dateAdded: 2026-12-18
+dateCreated: 2025-07-16
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: GPL-3.0
+    url: https://github.com/AyaanZaveri/navigator/blob/main/LICENSE
+shortDescription: An open-source media player for Jellyfin (formerly Finetic) on the web, Mac, Windows and iPhone, with mpv playback, Dolby Vision, intro skipping and a built-in assistant.
+platforms: [web, macos, windows, ios]
+pricing: free
+music: none
+installationLink:
+    type: website
+    url: https://navigator-strm.vercel.app
+    label: Open web app
+links:
+    - type: github
+      url: https://github.com/AyaanZaveri/navigator
+    - type: website
+      url: https://navigator-strm.vercel.app
+      label: Hosted web app
+    - type: other
+      url: https://github.com/AyaanZaveri/navigator/releases/latest
+      label: Desktop downloads
+previewImages:
+    - image: ./preview-images/web-details.webp
+      title: Details (web)
+      platform: web
+    - image: ./preview-images/ios-downloads.webp
+      title: Downloads (iPhone)
+      platform: ios
+    - image: ./preview-images/ios-skip-intro.webp
+      title: Skip intro (iPhone)
+      platform: ios
+    - image: ./preview-images/ios-ask.webp
+      title: Ask Navigator (iPhone)
+      platform: ios
+features:
+    direct-play: true
+    dolby-vision: true
+    trickplay: true
+    offline-download: true

@@ -1,0 +1,1 @@
+Download the macOS `.zip` from the [latest release](https://github.com/AyaanZaveri/navigator/releases/latest), unzip it and drag Navigator to Applications. Requires an Apple silicon Mac with macOS 13.5 or later.

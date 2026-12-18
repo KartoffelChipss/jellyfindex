@@ -1,0 +1,47 @@
+name: Apertúre
+logo: ./logo.webp
+developerName: Akhil Mulpuri
+developerGithub: akhilmulpurii
+dateAdded: 2026-12-18
+dateCreated: 2025-10-07
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: MIT
+    url: https://github.com/akhilmulpurii/aperture/blob/main/LICENSE
+shortDescription: A modern, open-source Jellyfin web client built with Next.js, with video backdrops, trickplay, intro skipping, a mini player, multiple themes and Seerr requests.
+platforms: [web]
+pricing: free
+music: none
+installationLink:
+    type: website
+    url: https://aperture-client.vercel.app/
+    label: Open web app
+links:
+    - type: github
+      url: https://github.com/akhilmulpurii/aperture
+    - type: website
+      url: https://aperture-client.vercel.app/
+      label: Hosted web app
+    - type: other
+      url: https://hub.docker.com/r/akhilmulpuri/aperture-web
+      label: Docker Hub
+    - type: discord
+      url: https://discord.gg/8UrJehgqnj
+previewImages:
+    - image: ./preview-images/dark.webp
+      title: Hero media bar
+    - image: ./preview-images/details.webp
+      title: Details
+    - image: ./preview-images/collections.webp
+      title: Collections
+    - image: ./preview-images/player.webp
+      title: Player
+    - image: ./preview-images/theming.webp
+      title: Themes
+relatedPlugins: [intro-skipper]
+features:
+    direct-play: true
+    trickplay: true
+    quick-connect: true
+    seerr-integration: true
