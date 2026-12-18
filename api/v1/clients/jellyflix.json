@@ -1,0 +1,117 @@
+{
+  "id": "jellyflix",
+  "url": "https://jellyfindex.com/clients/jellyflix",
+  "name": "Jellyflix",
+  "developerName": "Jonathan-David Kienzle",
+  "developerGithub": "jellyflix-app",
+  "dateAdded": "2026-12-18T00:00:00.000Z",
+  "dateCreated": "2023-12-10T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://github.com/jellyflix-app/jellyflix/blob/main/LICENSE"
+  },
+  "shortDescription": "A simple, open-source Jellyfin client for movies and shows on iOS, Android, Windows, macOS and Linux, with transcoded offline downloads, HDR tone mapping and a watchlist.",
+  "description": "Jellyflix is a free, open-source Jellyfin client for movies and shows, built with Flutter. It aims to be simple to use and reliable, and runs on iPhone and iPad, Android, Windows, macOS and Linux.\n\nBesides streaming, Jellyflix can download media for offline viewing, including transcoded downloads that take up less space. A watchlist keeps track of what you want to watch next.\n\n## Features\n\n- **Wide format support** for video playback.\n- **Offline downloads:** Download media, optionally transcoded to a smaller size.\n- **HDR tone mapping** for HDR content.\n- **Watchlist:** Save items to watch later.\n- **Profiles:** Separate profiles for different users and servers.\n- **Quick Connect** sign-in.\n- **Privacy:** Jellyflix collects no data and sends nothing to third parties.\n\n## Compatibility\n\nRequires a Jellyfin server. Jellyflix focuses on video; music is not supported. A web version exists as a demo only, without playback.",
+  "platforms": [
+    "ios",
+    "android",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "pricing": "free",
+  "music": "none",
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/jellyflix-app/jellyflix"
+    },
+    {
+      "type": "app-store",
+      "url": "https://apps.apple.com/app/jellyflix/id6476043683"
+    },
+    {
+      "type": "google-play",
+      "url": "https://play.google.com/store/apps/details?id=com.ambark.jellyflix"
+    },
+    {
+      "type": "website",
+      "url": "https://jellyflix.kiejon.com",
+      "label": "Web demo"
+    },
+    {
+      "type": "translations",
+      "url": "https://translate.codeberg.org/engage/jellyflix/"
+    },
+    {
+      "type": "other",
+      "url": "https://matrix.to/#/#jellyflix-space:matrix.org",
+      "label": "Matrix"
+    }
+  ],
+  "installationLink": {
+    "type": "github",
+    "url": "https://github.com/jellyflix-app/jellyflix/releases/latest"
+  },
+  "installationInstructions": {
+    "android": "Install Jellyflix from [Google Play](https://play.google.com/store/apps/details?id=com.ambark.jellyflix), or download the [APK](https://github.com/jellyflix-app/jellyflix/releases/latest/download/jellyflix.apk) directly.",
+    "ios": "Install Jellyflix from the [App Store](https://apps.apple.com/app/jellyflix/id6476043683). Beta builds are available through [TestFlight](https://testflight.apple.com/join/Nc1Jw9tc).",
+    "linux": "Download the Linux build from the [latest release](https://github.com/jellyflix-app/jellyflix/releases/latest) (built for Ubuntu 24.04) and extract it. Then install the runtime dependencies:\n\n```bash\nsudo apt install libjsoncpp-dev libsecret-1-0 libmpv-dev mpv\n```\n\nJellyflix stores your credentials in the system keyring, so you need a keyring service such as GNOME Keyring or KWallet. If it can't find `libmpv`, see the [README](https://github.com/jellyflix-app/jellyflix#linux) for a workaround.",
+    "macos": "Download the [`.dmg`](https://github.com/jellyflix-app/jellyflix/releases/latest/download/jellyflix.dmg) from the latest release. On Apple silicon Macs you can also install the iOS version from the [App Store](https://apps.apple.com/app/jellyflix/id6476043683).",
+    "windows": "Download [`jellyflix-windows.zip`](https://github.com/jellyflix-app/jellyflix/releases/latest/download/jellyflix-windows.zip), extract it and run Jellyflix."
+  },
+  "features": {
+    "offline-download": true,
+    "multi-server": true,
+    "user-profiles": true,
+    "quick-connect": true
+  },
+  "relatedPlugins": [],
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.BXq_eLU5_Z1mPCra.webp",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/desktop-home.ClwhfFAI_kKxt9.webp",
+      "title": "Home (desktop)"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/desktop-details.Dr3mncb1_ZnUIiD.webp",
+      "title": "Details (desktop)"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/desktop-search.DDc_NhLR_13WYzN.webp",
+      "title": "Search (desktop)"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/desktop-library.Dj7QgNJz_Z1ukGXO.webp",
+      "title": "Library (desktop)"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/mobile-home.DXmvfszT_Z2khw0i.webp",
+      "title": "Home (phone)",
+      "platform": "android"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/mobile-details.CcmmvKvo_Z27NzCb.webp",
+      "title": "Details (phone)",
+      "platform": "android"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/mobile-search.C5Iljqwg_Z2vWiG7.webp",
+      "title": "Search (phone)",
+      "platform": "android"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/mobile-library.Ch1lal93_1EGFt3.webp",
+      "title": "Library (phone)",
+      "platform": "android"
+    }
+  ],
+  "repoStats": null
+}

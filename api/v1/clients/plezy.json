@@ -1,0 +1,146 @@
+{
+  "id": "plezy",
+  "url": "https://jellyfindex.com/clients/plezy",
+  "name": "Plezy",
+  "developerName": "Edvard Wikhall",
+  "developerGithub": "edde746",
+  "dateAdded": "2026-12-18T00:00:00.000Z",
+  "dateCreated": "2025-10-21T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://github.com/edde746/plezy/blob/main/LICENSE"
+  },
+  "shortDescription": "A modern, open-source Plex, Jellyfin and Emby client built with Flutter for phones, TVs and desktops, with mpv playback, offline downloads, music, Live TV and Seerr requests.",
+  "description": "Plezy is a modern, open-source media client for Plex, Jellyfin and Emby, built with Flutter. It runs on Android, Android TV and Fire TV, iPhone, iPad and Apple TV, and on Windows, macOS and Linux, with full D-pad, keyboard and gamepad support. You can connect several servers at once, even from different backends, and browse and search them side by side.\n\nPlayback uses mpv (and ExoPlayer on Android) for wide codec support, including HEVC, AV1, HDR and Dolby Vision. Plezy also covers music, Live TV, offline downloads and watch parties, and connects to Seerr, Trakt and other tracking services.\n\n## Features\n\n- **Multiple servers:** Use Plex, Jellyfin and Emby servers together, with search across all of them.\n- **Playback:** Direct play or transcode presets, HDR and Dolby Vision, full ASS/SSA subtitles, skip intro and credits, chapter thumbnails, Picture-in-Picture and refresh-rate matching.\n- **Music:** Gapless playback, a full play queue, synced lyrics, Instant Mix and background playback.\n- **Live TV and DVR:** Channel browsing, an EPG guide and recordings.\n- **Downloads:** Download movies, shows and music, with sync rules and offline watch-state sync.\n- **Requests and discovery:** Seerr requests plus watchlists and recommendations from Trakt, MyAnimeList, AniList and Simkl.\n- **Watch Together:** Synchronized watch parties through Open Watch Party, with each person playing from their own server.\n- **Profiles:** Per-profile downloads, watch state and settings.\n- **Jellyfin extras:** Local server discovery, multiple URLs per server and Quick Connect sign-in.\n\nSome features differ by platform or backend; see the [README](https://github.com/edde746/plezy#features) for details.\n\n## Pricing\n\nPlezy is open source and free to download from GitHub releases. The App Store, Google Play, Amazon Appstore and Microsoft Store versions are a one-time purchase.",
+  "platforms": [
+    "android",
+    "androidtv",
+    "fireos",
+    "ios",
+    "tvos",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "mainPlatform": "android",
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "pricing": "one-time-purchase",
+  "music": "supported",
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/edde746/plezy"
+    },
+    {
+      "type": "website",
+      "url": "https://plezy.app"
+    },
+    {
+      "type": "app-store",
+      "url": "https://apps.apple.com/app/id6754315964"
+    },
+    {
+      "type": "google-play",
+      "url": "https://play.google.com/store/apps/details?id=com.edde746.plezy"
+    },
+    {
+      "type": "other",
+      "url": "https://www.amazon.com/gp/product/B0GK65CVS1",
+      "label": "Amazon Appstore"
+    },
+    {
+      "type": "other",
+      "url": "https://apps.microsoft.com/detail/9n5r1s1t68h7",
+      "label": "Microsoft Store"
+    }
+  ],
+  "installationLink": {
+    "type": "github",
+    "url": "https://github.com/edde746/plezy/releases/latest"
+  },
+  "installationInstructions": {
+    "android": "Buy Plezy on [Google Play](https://play.google.com/store/apps/details?id=com.edde746.plezy), or download the free APK archive for your device from the [latest release](https://github.com/edde746/plezy/releases/latest).",
+    "fireos": "Buy Plezy on the [Amazon Appstore](https://www.amazon.com/gp/product/B0GK65CVS1).",
+    "ios": "Buy Plezy on the [App Store](https://apps.apple.com/app/id6754315964), or sideload the free `.ipa` from the [latest release](https://github.com/edde746/plezy/releases/latest).",
+    "linux": "Download a `.deb`, `.rpm`, `.pkg.tar.zst`, `.flatpak`, AppImage or portable archive (x64 or arm64) from the [latest release](https://github.com/edde746/plezy/releases/latest).\n\nArch Linux users can install the [official package](https://archlinux.org/packages/extra/x86_64/plezy/) with `sudo pacman -S plezy`. Community packages exist for Fedora and Nix. Video playback in the Flatpak needs a Wayland session.",
+    "macos": "Install with Homebrew:\n\n```bash\nbrew install --cask plezy\n```\n\nOr download the `.dmg` from the [latest release](https://github.com/edde746/plezy/releases/latest).",
+    "windows": "Buy Plezy on the [Microsoft Store](https://apps.microsoft.com/detail/9n5r1s1t68h7), or install it for free with WinGet:\n\n```bash\nwinget install edde746.Plezy\n```\n\nThe installer and portable builds are also on the [latest release](https://github.com/edde746/plezy/releases/latest)."
+  },
+  "features": {
+    "offline-download": true,
+    "direct-play": true,
+    "dolby-vision": true,
+    "trickplay": true,
+    "gapless-playback": true,
+    "lyrics": true,
+    "live-tv-dvr": true,
+    "seerr-integration": true,
+    "trakt-scrobbling": true,
+    "multi-server": true,
+    "user-profiles": true,
+    "quick-connect": true
+  },
+  "relatedPlugins": [],
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.DmjAOuOL_1yo6L.svg",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/home.fFTsHFiy_Z20rtTw.webp",
+      "title": "Discover (phone)"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/library.Eu7orzHE_Z3cPXO.webp",
+      "title": "Library (phone)"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/details.CvjUINAR_2vhTq6.webp",
+      "title": "Details (phone)"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/search.CKgG1wE2_1qGziC.webp",
+      "title": "Search (phone)"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/desktop-home.Eo_vHzYy_2iRJLl.webp",
+      "title": "Discover (desktop)",
+      "platform": "macos"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/desktop-library.BXp5aWws_Z1BMbOx.webp",
+      "title": "Library (desktop)",
+      "platform": "macos"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/desktop-details.DthOevdq_23ObJu.webp",
+      "title": "Details (desktop)",
+      "platform": "macos"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/desktop-player.xSDxIGth_cxCqB.webp",
+      "title": "Player (desktop)",
+      "platform": "macos"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/tv-home.CTtLZBS1_2my8LV.webp",
+      "title": "Discover (TV)"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/tv-library.CMUCY3cM_1G2VD2.webp",
+      "title": "Library (TV)"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/tv-details.BI2XI_mk_1WQ8OM.webp",
+      "title": "Details (TV)"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/tv-player.DuTIKHNP_ZyoEQU.webp",
+      "title": "Player (TV)"
+    }
+  ],
+  "repoStats": null
+}
