@@ -12,6 +12,7 @@ import Flathub from 'astro-simple-icons/icons/flathub';
 import ArchLinux from 'astro-simple-icons/icons/archlinux';
 import Obtainium from 'astro-simple-icons/icons/obtainium';
 import Discord from 'astro-simple-icons/icons/discord';
+import Matrix from 'astro-simple-icons/icons/matrix';
 
 /** Picks an icon for a client link, preferring a brand mark for known hosts/stores. */
 export function iconForLink(type: LinkType, isInstall: boolean) {
@@ -49,6 +50,8 @@ export function iconForLink(type: LinkType, isInstall: boolean) {
             return Obtainium;
         case 'discord':
             return Discord;
+        case 'matrix':
+            return Matrix;
         default:
             return ExternalLink;
     }

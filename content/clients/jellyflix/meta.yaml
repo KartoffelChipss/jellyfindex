@@ -28,9 +28,8 @@ links:
       label: Web demo
     - type: translations
       url: https://translate.codeberg.org/engage/jellyflix/
-    - type: other
+    - type: matrix
       url: https://matrix.to/#/#jellyflix-space:matrix.org
-      label: Matrix
 previewImages:
     - image: ./preview-images/desktop-home.webp
       title: Home (desktop)

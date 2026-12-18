@@ -73,6 +73,11 @@ export const LINK_TYPES = {
         defaultSourceLink: false,
         domains: [/^discord\.com$/, /^discord\.gg$/],
     },
+    matrix: {
+        label: 'Matrix',
+        defaultSourceLink: false,
+        domains: [/^matrix\.to$/],
+    },
     other: { label: 'Other', defaultSourceLink: false },
 } as const satisfies Record<string, LinkTypeDef>;
 
