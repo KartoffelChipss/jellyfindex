@@ -1,0 +1,46 @@
+name: Tsukimi
+logo: ./logo.svg
+developerName: tsukinaha
+developerGithub: tsukinaha
+dateAdded: 2026-12-18
+dateCreated: 2024-03-04
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: GPL-3.0
+    url: https://github.com/tsukinaha/tsukimi/blob/main/LICENSE
+shortDescription: A simple, native GTK4 Jellyfin client for Linux, with mpv video playback, a GStreamer music player, danmaku comments and support for multiple servers.
+platforms: [linux]
+pricing: free
+music: supported
+installationLink:
+    type: flathub
+    url: https://flathub.org/apps/details/moe.tsuna.tsukimi
+links:
+    - type: github
+      url: https://github.com/tsukinaha/tsukimi
+    - type: flathub
+      url: https://flathub.org/apps/details/moe.tsuna.tsukimi
+    - type: aur
+      url: https://aur.archlinux.org/packages/tsukimi-bin
+    - type: documentation
+      url: https://github.com/tsukinaha/tsukimi/wiki
+    - type: translations
+      url: https://hosted.weblate.org/engage/tsukimi
+    - type: matrix
+      url: https://matrix.to/#/#tsukimi:matrix.org
+    - type: other
+      url: https://t.me/tsukimi_frying_crab
+      label: Telegram
+previewImages:
+    - image: ./preview-images/details.webp
+      title: Show details
+    - image: ./preview-images/library.webp
+      title: Library
+    - image: ./preview-images/player.webp
+      title: Player with danmaku
+    - image: ./preview-images/album.webp
+      title: Album
+features:
+    multi-server: true
+    pgs-ass-subtitles: true
