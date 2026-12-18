@@ -1,0 +1,88 @@
+{
+  "id": "navigator",
+  "url": "https://jellyfindex.com/clients/navigator",
+  "name": "Navigator",
+  "developerName": "Ayaan Zaveri",
+  "developerGithub": "AyaanZaveri",
+  "dateAdded": "2026-12-18T00:00:00.000Z",
+  "dateCreated": "2025-07-16T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://github.com/AyaanZaveri/navigator/blob/main/LICENSE"
+  },
+  "shortDescription": "An open-source media player for Jellyfin (formerly Finetic) on the web, Mac, Windows and iPhone, with mpv playback, Dolby Vision, intro skipping and a built-in assistant.",
+  "description": "Navigator is an open-source media player that brings your libraries together in one place. It connects to your Jellyfin server and can also use Stremio and Nuvio add-ons. The project was previously called Finetic.\n\nIt runs in the browser, as a desktop app for Mac and Windows, and as a native app for iPhone and iPad (in beta). Progress stays in sync between web and desktop.\n\n## Features\n\n- **Playback:** mpv on desktop, a WebGPU player on the web, and a native engine with direct play on iPhone and iPad.\n- **Stream filters:** Filter by resolution, Dolby Vision, HDR10+, Dolby Atmos, DTS:X, codec and source.\n- **Timeline previews:** Drag the timeline to preview a scene before jumping.\n- **Skip intros, recaps and credits** when timings are available from Jellyfin or online sources.\n- **Subtitles:** Adjust the delay while watching and customize size, color and outline.\n- **Downloads:** Save episodes or whole seasons in the iPhone and iPad app.\n- **Ask Navigator:** An optional assistant (⌘K / Ctrl+K) that finds episodes from a description, explains scenes or jumps to a line of dialogue. Choose your AI provider, use Ollama locally, or turn it off.\n- **Keyboard shortcuts** for playback on web and desktop.\n\n## Compatibility\n\nRequires a Jellyfin server, or Stremio/Nuvio add-ons. The hosted web app needs a publicly reachable server; for a server on your home network, use the desktop app or run Navigator yourself. An Android app is in development and Apple TV support is experimental.",
+  "platforms": [
+    "web",
+    "macos",
+    "windows",
+    "ios"
+  ],
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "pricing": "free",
+  "music": "none",
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/AyaanZaveri/navigator"
+    },
+    {
+      "type": "website",
+      "url": "https://navigator-strm.vercel.app",
+      "label": "Hosted web app"
+    },
+    {
+      "type": "other",
+      "url": "https://github.com/AyaanZaveri/navigator/releases/latest",
+      "label": "Desktop downloads"
+    }
+  ],
+  "installationLink": {
+    "type": "website",
+    "url": "https://navigator-strm.vercel.app",
+    "label": "Open web app"
+  },
+  "installationInstructions": {
+    "ios": "The iPhone and iPad app is in beta and not on the App Store yet. Requires iOS or iPadOS 18 or later.\n\n- Add the source to [AltStore](https://altstore.io/source/raw.githubusercontent.com/AyaanZaveri/navigator/main/apple/altstore/source.json?app=app.navigator.apple.prototype) or SideStore to get updates.\n- Or download the [`.ipa`](https://github.com/AyaanZaveri/navigator/releases?q=ios) and install it with LiveContainer or Sideloadly (no automatic updates).",
+    "macos": "Download the macOS `.zip` from the [latest release](https://github.com/AyaanZaveri/navigator/releases/latest), unzip it and drag Navigator to Applications. Requires an Apple silicon Mac with macOS 13.5 or later.",
+    "web": "Open the [hosted web app](https://navigator-strm.vercel.app). It can only reach Jellyfin servers with a public address.\n\nTo self-host it, see [Run locally](https://github.com/AyaanZaveri/navigator#run-locally) in the README. You need to set `NAVIGATOR_SESSION_SECRET` for your deployment.",
+    "windows": "Download the setup installer or the portable `.zip` from the [latest release](https://github.com/AyaanZaveri/navigator/releases/latest). Requires Windows 11 x64."
+  },
+  "features": {
+    "direct-play": true,
+    "dolby-vision": true,
+    "trickplay": true,
+    "offline-download": true
+  },
+  "relatedPlugins": [],
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.Cys4Nc2f_MdVbh.webp",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/web-details.BJH5-Q6y_X4T8q.webp",
+      "title": "Details (web)",
+      "platform": "web"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/ios-downloads.B1n-7Ke1_Z12tVVA.webp",
+      "title": "Downloads (iPhone)",
+      "platform": "ios"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/ios-skip-intro.CWTbZmtL_Z1AKEQ5.webp",
+      "title": "Skip intro (iPhone)",
+      "platform": "ios"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/ios-ask.CMGVmug1_ZRSIt3.webp",
+      "title": "Ask Navigator (iPhone)",
+      "platform": "ios"
+    }
+  ],
+  "repoStats": null
+}
