@@ -252,6 +252,7 @@ platforms: [ios] # optional: links the collection from these platform pages
 dateAdded: 2026-12-18
 lastReviewed: 2026-12-18
 submittedBy: your-github-username
+authors: [your-github-username] # who wrote and tested it, shown as a byline
 compareFeatures: # feature flags shown as columns in the comparison table
     - offline-download
     - gapless-playback

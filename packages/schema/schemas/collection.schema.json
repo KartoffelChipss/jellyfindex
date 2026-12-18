@@ -56,6 +56,13 @@
     "submittedBy": {
       "type": "string"
     },
+    "authors": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "picks": {
       "minItems": 2,
       "type": "array",
@@ -145,6 +152,7 @@
     "dateAdded",
     "lastReviewed",
     "submittedBy",
+    "authors",
     "picks"
   ],
   "$id": "https://jellyfindex.com/schemas/collection.schema.json",

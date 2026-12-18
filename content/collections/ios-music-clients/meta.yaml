@@ -5,6 +5,8 @@ platforms:
 dateAdded: 2026-12-18
 lastReviewed: 2026-12-18
 submittedBy: KartoffelChipss
+authors:
+    - KartoffelChipss
 compareFeatures:
     - offline-download
     - gapless-playback

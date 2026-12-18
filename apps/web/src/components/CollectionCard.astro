@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { ArrowRight } from 'lucide-react';
+import AuthorByline from '@/components/AuthorByline.astro';
 import ProjectLogo from '@/components/ProjectLogo.astro';
 import { resolvePicks } from '@/lib/collections';
 
@@ -42,6 +43,11 @@ const reviewed = collection.data.lastReviewed.toLocaleDateString('en-US', {
         <h3 class="font-heading text-lg font-semibold tracking-tight">{collection.data.title}</h3>
         <p class="mt-1.5 text-sm text-muted-foreground">{collection.data.shortDescription}</p>
     </div>
+    <AuthorByline
+        authors={collection.data.authors}
+        size="sm"
+        class="text-xs text-muted-foreground"
+    />
     <div class="flex items-center justify-between text-xs text-muted-foreground">
         <span>{picks.length} picks · Reviewed {reviewed}</span>
         <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />

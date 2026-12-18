@@ -1,0 +1,55 @@
+---
+interface Props {
+    /** GitHub usernames. */
+    authors: string[];
+    size?: 'sm' | 'md';
+    class?: string;
+}
+
+const { authors, size = 'md', class: className } = Astro.props;
+const avatarClass = size === 'sm' ? 'size-5' : 'size-7';
+const avatarPx = size === 'sm' ? 20 : 28;
+const avatarRing = size === 'sm' ? 'ring-card' : 'ring-background';
+const linkNames = size === 'md';
+
+// "a", "a and b", "a, b and c"
+const joinNames = (index: number) =>
+    index === 0 ? '' : index === authors.length - 1 ? ' and ' : ', ';
+---
+
+<div class:list={['flex items-center gap-2', className]}>
+    <div class="flex -space-x-1.5" aria-hidden="true">
+        {
+            authors.map((author) => (
+                <img
+                    src={`https://github.com/${author}.png?size=${avatarPx * 2}`}
+                    alt=""
+                    width={avatarPx}
+                    height={avatarPx}
+                    loading="lazy"
+                    class:list={['shrink-0 rounded-full bg-muted ring-2', avatarRing, avatarClass]}
+                />
+            ))
+        }
+    </div>
+    <span>
+        Written by{' '}
+        {
+            authors.map((author, index) => (
+                <>
+                    {joinNames(index)}
+                    {linkNames ? (
+                        <a
+                            href={`/authors/${author.toLowerCase()}`}
+                            class="font-medium text-foreground hover:underline"
+                        >
+                            {author}
+                        </a>
+                    ) : (
+                        <span class="font-medium">{author}</span>
+                    )}
+                </>
+            ))
+        }
+    </span>
+</div>

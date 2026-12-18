@@ -37,6 +37,8 @@ function buildCollectionFields<ImageSchema extends z.ZodType>(imageSchema: Image
         dateAdded: z.coerce.date(),
         lastReviewed: z.coerce.date(),
         submittedBy: z.string(),
+        /** GitHub usernames of the people who wrote and tested the collection. */
+        authors: z.array(z.string()).min(1),
 
         /** Ordered: the first pick is the top recommendation. */
         picks: z.array(buildCollectionPickSchema(imageSchema)).min(2),
@@ -80,6 +82,18 @@ export function buildCollectionSchema<ImageSchema extends z.ZodType>(imageSchema
                 });
             }
         }
+
+        const seenAuthors = new Set<string>();
+        data.authors.forEach((author, index) => {
+            if (seenAuthors.has(author.toLowerCase())) {
+                ctx.addIssue({
+                    code: 'custom',
+                    path: ['authors', index],
+                    message: `Author "${author}" is listed more than once`,
+                });
+            }
+            seenAuthors.add(author.toLowerCase());
+        });
 
         if (data.lastReviewed < data.dateAdded) {
             ctx.addIssue({
