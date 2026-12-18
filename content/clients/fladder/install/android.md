@@ -1,0 +1,1 @@
+Install Fladder from [Google Play](https://play.google.com/store/apps/details?id=nl.jknaapen.fladder), or download the `.apk` for your device from the [latest release](https://github.com/DonutWare/Fladder/releases/latest).

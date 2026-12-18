@@ -1,0 +1,62 @@
+name: Fladder
+logo: ./logo.svg
+developerName: DonutWare
+developerGithub: DonutWare
+dateAdded: 2026-12-18
+dateCreated: 2024-09-14
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: GPL-3.0
+    url: https://github.com/DonutWare/Fladder/blob/develop/LICENSE
+shortDescription: A free, open-source Jellyfin client built with Flutter for Android, Android TV, iOS, Windows, macOS, Linux and the web, with offline sync, media segment skipping and Seerr integration.
+platforms: [android, androidtv, ios, windows, macos, linux, web]
+pricing: free
+music: none
+installationLink:
+    type: github
+    url: https://github.com/DonutWare/Fladder/releases/latest
+links:
+    - type: github
+      url: https://github.com/DonutWare/Fladder
+    - type: website
+      url: https://donutware.github.io/Fladder/
+      label: Hosted web app
+    - type: google-play
+      url: https://play.google.com/store/apps/details?id=nl.jknaapen.fladder
+    - type: flathub
+      url: https://flathub.org/apps/nl.jknaapen.fladder
+    - type: aur
+      url: https://aur.archlinux.org/packages/fladder-git
+    - type: documentation
+      url: https://github.com/DonutWare/Fladder/blob/develop/INSTALL.md
+      label: Installation guide
+    - type: translations
+      url: https://hosted.weblate.org/engage/fladder/
+previewImages:
+    - image: ./preview-images/mobile-dashboard.webp
+      title: Home (phone)
+      platform: android
+    - image: ./preview-images/mobile-details.webp
+      title: Details (phone)
+      platform: android
+    - image: ./preview-images/tablet-dashboard.webp
+      title: Home (tablet)
+    - image: ./preview-images/tablet-library.webp
+      title: Library (tablet)
+    - image: ./preview-images/player.webp
+      title: Player
+    - image: ./preview-images/tv-dashboard.webp
+      title: Home (TV)
+      platform: androidtv
+    - image: ./preview-images/tv-details.webp
+      title: Details (TV)
+      platform: androidtv
+features:
+    offline-download: true
+    direct-play: true
+    trickplay: true
+    multi-server: true
+    user-profiles: true
+    seerr-integration: true
+    chromecast: false

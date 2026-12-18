@@ -1,0 +1,1 @@
+Fladder is not on the App Store. Download the `.ipa` from the [latest release](https://github.com/DonutWare/Fladder/releases/latest) and sideload it with a tool such as [Sideloadly](https://sideloadly.io/). See the [installation guide](https://github.com/DonutWare/Fladder/blob/develop/INSTALL.md#iosipados) for step-by-step instructions.
