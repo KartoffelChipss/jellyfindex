@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-12-18T22:11:23.079Z",
+  "count": 1,
+  "reviews": [
+    {
+      "id": "ios-music-clients",
+      "url": "https://jellyfindex.com/reviews/ios-music-clients",
+      "title": "Best Jellyfin music clients for iOS",
+      "shortDescription": "We tested the Jellyfin music apps for iPhone side by side. Here's how Manet, Finamp and Jellify compare on design, downloads, playlists and discovery.",
+      "description": "Jellyfin's general-purpose iOS apps can play music, but they're built around movies and shows. If your server is mostly a music library, a dedicated music client gives you a proper queue, offline downloads, and a player that works from the lock screen and in the car.\n\nThere are only a handful of music-first Jellyfin clients that you can actually install on an iPhone, and they make very different trade-offs. One feels like a premium, native app. One lets you change almost everything. One sits in between. Which one is right depends on what you care about more: polish, control, or keeping things free and open source.\n\n## How we tested\n\nWe installed each app on an iPhone, connected it to the same Jellyfin music library, and used it for everyday listening: browsing, building and playing playlists, discovering music in the library, and downloading albums for offline listening. We paid particular attention to how each app copes with things that commonly go wrong with Jellyfin libraries, like playlists that contain videos or are empty.\n\nAll three apps say they support CarPlay, but we didn't test it in a car, so we can't vouch for how well it works.\n\n## What we left out\n\n[**Coppelia**](/clients/coppelia) lists iOS as a platform, but it isn't on the App Store or TestFlight, and we couldn't build it ourselves with our own signing certificates. It also doesn't support CarPlay. For now, iOS support looks like a side effect of it being built with Flutter rather than something the project fully supports, so we can't recommend it on iPhone.\n\nVideo-first apps that also play music, like Infuse or Plezy, are left out on purpose. They work, but they aren't the best way to listen to a music library.",
+      "pickReviews": {
+        "finamp": "<p>Finamp is the pick for customizability. You can change pretty much everything, including the layout of the home screen, and it’s excellent for discovery, great at surfacing music from your own library that you’d forgotten about.</p>\n<p>Lyrics are time-synced and shown right in the player, along with details like the bitrate and whether a track is direct playing or transcoding.</p>\n<p>It doesn’t have Manet’s native look, but it still looks cleaner and more modern than Jellify. The flip side of all those options is that the interface can be overwhelming. There are a lot of buttons and actions thrown at you, and some of them are hard to find or understand at first.</p>\n<p>Downloads are where Finamp really shines. You can choose between downloading the original files or transcoded versions to save space, and there’s a dedicated offline mode that stops the app from trying to load anything from your server, so it stays fully usable without a connection. Playlists work, but videos inside a playlist still show up, and so do empty playlists.</p>\n<p><strong>Choose Finamp if</strong> you want maximum control, great discovery and the best offline support, and you’re willing to spend some time learning a busy and sometimes unintuitive interface. It’s free and open source.</p>\n",
+        "jellify": "<p>Jellify works well overall. It’s free and open source, and apart from one odd bug, it did what we asked of it. Its interface is modeled on the big streaming apps, but it doesn’t look close to a native iOS app, and it doesn’t look as modern as Manet or Finamp. It does cover the essentials, lyrics included.</p>\n<p>We ran into one odd bug where a playlist showed a movie and a TV episode, which of course couldn’t be played. It only happened once, so it seems to be an edge case rather than a constant problem.</p>\n<p>Downloading music works, but there’s no dedicated offline view. The app keeps trying to load content it can’t reach without a connection, and you have to dig through your library to find what you downloaded. If you listen offline a lot, Manet and Finamp both handle this better.</p>\n<p><strong>Choose Jellify if</strong> you want a free, open-source app that works well without much setup, and you care less about a native look or a polished offline experience.</p>\n",
+        "manet": "<p>Manet is by far the most native-looking and native-feeling of the Jellyfin music apps. It’s built with native iOS technologies, and it shows: it fits right in next to Apple’s own apps, and the whole thing feels like a premium experience.</p>\n<p>It covers all the basics you’d expect from a music client, including lyrics (which need Jellyfin 10.9 or later). Playlist support works well, and unlike Jellify and Finamp, it doesn’t show videos that can’t be played inside your playlists. Empty playlists still show up, though. Downloads work better than in Jellify: there’s a dedicated downloads page that lists exactly what you’ve saved, so you don’t have to hunt for it.</p>\n<p>Discovery is where Manet falls behind. It’s great at playing music you already know you want, but it’s not as good at surfacing things from your library as Finamp or Jellify. We also found that favorites don’t seem to sync with Jellyfin, which is odd if you mark favorites from other clients too.</p>\n<h3 id=\"the-catch\">The catch</h3>\n<p>Manet is free to use, but advanced features like the equalizer and toggling music libraries on and off are locked behind Manet+, a subscription that costs €9.99 a year. It’s also the only pick here that isn’t open source.</p>\n<p><strong>Choose Manet if</strong> you want an app that looks and feels like it belongs on your iPhone, and you don’t mind paying for the extras.</p>\n"
+      },
+      "platforms": [
+        "ios"
+      ],
+      "dateAdded": "2026-12-18T00:00:00.000Z",
+      "lastReviewed": "2026-12-18T00:00:00.000Z",
+      "submittedBy": "KartoffelChipss",
+      "authors": [
+        "KartoffelChipss"
+      ],
+      "picks": [
+        {
+          "client": "manet",
+          "label": "Best iOS experience",
+          "note": "By far the most native-looking app, with solid playlists and a proper downloads page. Discovery is weaker, and the extras need a subscription.",
+          "screenshots": [
+            {
+              "image": "https://jellyfindex.com/_astro/manet-home.CYtwDGAo_Z1q8qe3.webp",
+              "title": "Home, with shuffle shortcuts, recently added albums and recent playlists"
+            },
+            {
+              "image": "https://jellyfindex.com/_astro/manet-playing.DrZVH1xC_pSGwc.webp",
+              "title": "Now playing, with AirPlay, queue and lyrics buttons"
+            }
+          ],
+          "url": "https://jellyfindex.com/clients/manet",
+          "api": "https://jellyfindex.com/api/v1/clients/manet.json"
+        },
+        {
+          "client": "finamp",
+          "label": "Best for power users",
+          "note": "The most customizable client, great for discovery, with a true offline mode. The interface is busy and can be confusing.",
+          "screenshots": [
+            {
+              "image": "https://jellyfindex.com/_astro/finamp-home.GlgmFUR1_rLr2c.webp",
+              "title": "Home, packed with quick actions like Shuffle Tracks and Surprise Me"
+            },
+            {
+              "image": "https://jellyfindex.com/_astro/finamp-playing.BTg9qr4Z_16qN95.webp",
+              "title": "Now playing, with time-synced lyrics and playback details"
+            }
+          ],
+          "url": "https://jellyfindex.com/clients/finamp",
+          "api": "https://jellyfindex.com/api/v1/clients/finamp.json"
+        },
+        {
+          "client": "jellify",
+          "label": "Solid alternative",
+          "note": "Free, open source and works well, but it doesn't look native or as modern, and there's no dedicated view for downloaded music.",
+          "screenshots": [
+            {
+              "image": "https://jellyfindex.com/_astro/jellify-home.BLsR9Y43_2sL555.webp",
+              "title": "Home. The first playlist holds a movie and an episode, which Jellify lists but can't play"
+            },
+            {
+              "image": "https://jellyfindex.com/_astro/jellify-playing.BlhGs2IN_13OTuB.webp",
+              "title": "Now playing"
+            }
+          ],
+          "url": "https://jellyfindex.com/clients/jellify",
+          "api": "https://jellyfindex.com/api/v1/clients/jellify.json"
+        }
+      ],
+      "compareFeatures": [
+        "offline-download",
+        "gapless-playback",
+        "lyrics",
+        "carplay",
+        "chromecast"
+      ]
+    }
+  ]
+}

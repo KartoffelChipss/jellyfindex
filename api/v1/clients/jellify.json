@@ -68,6 +68,7 @@
   "features": {
     "offline-download": true,
     "gapless-playback": true,
+    "lyrics": true,
     "chromecast": true,
     "android-auto": true,
     "carplay": true,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T15:22:14.015Z",
+  "generatedAt": "2026-12-18T22:11:23.055Z",
   "count": 39,
   "clients": [
     {
@@ -1073,6 +1073,7 @@
       "features": {
         "offline-download": true,
         "gapless-playback": true,
+        "lyrics": true,
         "chromecast": true,
         "android-auto": true,
         "carplay": true,
