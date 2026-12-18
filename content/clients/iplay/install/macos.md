@@ -1,0 +1,1 @@
+Install iPlay from the [Mac App Store](https://apps.apple.com/app/iplay/id6480576133), or download the `.dmg` from the [download page](https://iplay.saltpi.cn/en/download). The `.dmg` version can play videos from more streaming sites through yt-dlp, but iCloud sync may not work.

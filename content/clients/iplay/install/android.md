@@ -1,0 +1,1 @@
+Install iPlay from [Google Play](https://play.google.com/store/apps/details?id=top.ourfor.app.iplay), or download the APK for your device (usually `arm64-v8a`) from the [latest GitHub release](https://github.com/saltpi/iPlay/releases/latest).

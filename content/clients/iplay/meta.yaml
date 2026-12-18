@@ -1,0 +1,64 @@
+name: iPlay
+logo: ./logo.webp
+developerName: saltpi
+developerGithub: saltpi
+dateAdded: 2026-12-18
+dateCreated: 2024-03-16
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: GPL-3.0
+    url: https://github.com/saltpi/iPlay/blob/main/LICENSE
+shortDescription: A cross-platform player for Jellyfin and Emby on Android, iPhone, Apple TV, Mac, Windows, Xbox and HarmonyOS, with switchable mpv and VLC playback engines and support for multiple servers.
+platforms: [android, ios, tvos, macos, windows, xbox, harmonyos]
+pricing: freemium
+music: supported
+installationLink:
+    type: website
+    url: https://iplay.saltpi.cn/en/download
+    label: Download
+links:
+    - type: github
+      url: https://github.com/saltpi/iPlay
+    - type: website
+      url: https://iplay.saltpi.cn/en/
+    - type: app-store
+      url: https://apps.apple.com/app/iplay/id6480576133
+    - type: google-play
+      url: https://play.google.com/store/apps/details?id=top.ourfor.app.iplay
+    - type: microsoft-store
+      url: https://apps.microsoft.com/detail/9NBZ2BXD4WFZ
+      label: Microsoft Store (Windows)
+    - type: microsoft-store
+      url: https://apps.microsoft.com/detail/9PD0SG0LZTNL
+      label: Microsoft Store (Xbox)
+    - type: other
+      url: https://appgallery.huawei.com/app/detail?id=top.ourfor.app.iPlay
+      label: Huawei AppGallery
+    - type: other
+      url: https://testflight.apple.com/join/73NHMoP6
+      label: TestFlight beta
+    - type: other
+      url: https://t.me/iPlayClient
+      label: Telegram
+previewImages:
+    - image: ./preview-images/windows-home.webp
+      title: Home (Windows)
+      platform: windows
+    - image: ./preview-images/windows-detail.webp
+      title: Details (Windows)
+      platform: windows
+    - image: ./preview-images/windows-album.webp
+      title: Library (Windows)
+      platform: windows
+    - image: ./preview-images/windows-season.webp
+      title: Episodes (Windows)
+      platform: windows
+    - image: ./preview-images/ios-home.webp
+      title: Home (iPhone)
+      platform: ios
+    - image: ./preview-images/ios-player-settings.webp
+      title: Player settings (iPhone)
+      platform: ios
+features:
+    multi-server: true
