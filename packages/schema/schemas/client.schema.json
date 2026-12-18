@@ -190,6 +190,7 @@
       "type": "string",
       "enum": [
         "free",
+        "freemium",
         "subscription",
         "one-time-purchase"
       ]

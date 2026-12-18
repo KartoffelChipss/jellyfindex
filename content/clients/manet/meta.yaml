@@ -1,0 +1,46 @@
+name: Manet
+logo: ./logo.webp
+developerName: Tilo Software
+dateAdded: 2026-12-18
+dateCreated: 2023-12-18
+submittedBy: KartoffelChipss
+openSource: false
+shortDescription: A native Jellyfin music player for iPhone, iPad and Mac with offline downloads, lyrics, CarPlay, Siri and Shortcuts support.
+platforms: [ios, macos]
+mainPlatform: ios
+pricing: freemium
+music: main
+installationLink:
+    type: app-store
+    url: https://apps.apple.com/us/app/manet-music/id6470928235
+links:
+    - type: website
+      url: https://tilosoftware.io/manet
+    - type: app-store
+      url: https://apps.apple.com/us/app/manet-music/id6470928235
+    - type: other
+      url: https://tilosoftware.io/manet/releases
+      label: Release notes
+    - type: other
+      url: https://mastodon.social/@manetmusic
+      label: Mastodon
+    - type: other
+      url: https://bsky.app/profile/manetapp.bsky.social
+      label: Bluesky
+previewImages:
+    - image: ./preview-images/home.webp
+      title: Home
+      platform: ios
+    - image: ./preview-images/album.webp
+      title: Album
+      platform: ios
+    - image: ./preview-images/player.webp
+      title: Player
+      platform: ios
+    - image: ./preview-images/macos.webp
+      title: Mac app
+      platform: macos
+features:
+    offline-download: true
+    lyrics: true
+    carplay: true

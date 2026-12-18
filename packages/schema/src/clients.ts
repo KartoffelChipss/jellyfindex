@@ -35,7 +35,7 @@ function buildClientFields<ImageSchema extends z.ZodType>(imageSchema: ImageSche
         beta: z.boolean().default(false),
         abandoned: z.boolean().default(false),
         ignoreAbandonedCheck: z.boolean().default(false),
-        pricing: z.enum(['free', 'subscription', 'one-time-purchase']).default('free'),
+        pricing: z.enum(['free', 'freemium', 'subscription', 'one-time-purchase']).default('free'),
         music: z.enum(['none', 'supported', 'main']).default('none'),
 
         links: z.array(linkSchema).default([]),

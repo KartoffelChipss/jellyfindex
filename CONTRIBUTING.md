@@ -141,17 +141,17 @@ previewImages:
 
 ### Clients (`content/clients/<slug>/`)
 
-| Field                      | Notes                                                                                                                                       |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `logo`                     | Required                                                                                                                                    |
-| `banner`                   | Optional wide banner image                                                                                                                  |
-| `platforms`                | Required, at least one. See the [full platform list](packages/schema/src/platforms.ts)                                                      |
-| `mainPlatform`             | Optional; must be one of `platforms`                                                                                                        |
-| `pricing`                  | `free` \| `subscription` \| `one-time-purchase` (default `free`)                                                                            |
-| `music`                    | `none` \| `supported` \| `main` (default `none`)                                                                                            |
-| `features`                 | Map of feature-flag id → boolean. See the [full feature list](packages/schema/src/features.ts). Some flags only apply to certain platforms. |
-| `relatedPlugins`           | Slugs of companion plugin entries in `content/plugins/`                                                                                     |
-| `installationInstructions` | Per-platform install steps. See below.                                                                                                      |
+| Field                      | Notes                                                                                                                                                             |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `logo`                     | Required                                                                                                                                                          |
+| `banner`                   | Optional wide banner image                                                                                                                                        |
+| `platforms`                | Required, at least one. See the [full platform list](packages/schema/src/platforms.ts)                                                                            |
+| `mainPlatform`             | Optional; must be one of `platforms`                                                                                                                              |
+| `pricing`                  | `free` \| `freemium` \| `subscription` \| `one-time-purchase` (default `free`). Use `freemium` for apps that are fully usable for free with optional paid extras. |
+| `music`                    | `none` \| `supported` \| `main` (default `none`)                                                                                                                  |
+| `features`                 | Map of feature-flag id → boolean. See the [full feature list](packages/schema/src/features.ts). Some flags only apply to certain platforms.                       |
+| `relatedPlugins`           | Slugs of companion plugin entries in `content/plugins/`                                                                                                           |
+| `installationInstructions` | Per-platform install steps. See below.                                                                                                                            |
 
 Installation instructions for clients are per-platform. Either write them inline:
 

@@ -17,7 +17,9 @@ const defaultVisibleCount = activeEntries.length;
 
 const officialClients = activeEntries.filter((entry) => entry.data.official);
 const openSourceCount = activeEntries.filter((entry) => entry.data.openSource).length;
-const paidCount = activeEntries.filter((entry) => entry.data.pricing !== 'free').length;
+const freeCount = activeEntries.filter((entry) => entry.data.pricing === 'free').length;
+const freemiumCount = activeEntries.filter((entry) => entry.data.pricing === 'freemium').length;
+const paidCount = defaultVisibleCount - freeCount - freemiumCount;
 
 const platformCounts = (ALL_PLATFORMS as Platform[])
     .map((platform) => ({
@@ -49,7 +51,7 @@ const faqs = [
     },
     {
         question: 'Are Jellyfin clients free?',
-        answer: `Most are. ${defaultVisibleCount - paidCount} of the ${defaultVisibleCount} clients listed here are free to use, while ${paidCount} offer a subscription or a one-time purchase. The pricing is shown on each client's page.`,
+        answer: `Most are. ${freeCount} of the ${defaultVisibleCount} clients listed here are completely free${freemiumCount > 0 ? `, ${freemiumCount} ${freemiumCount === 1 ? 'is' : 'are'} free with optional paid upgrades,` : ''} and ${paidCount} offer a subscription or a one-time purchase. The pricing is shown on each client's page.`,
     },
     {
         question: 'Are these clients open source?',

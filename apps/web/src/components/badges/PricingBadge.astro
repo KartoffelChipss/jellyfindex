@@ -3,12 +3,20 @@ import { DollarSign } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 interface Props {
-    pricing: 'free' | 'subscription' | 'one-time-purchase';
+    pricing: 'free' | 'freemium' | 'subscription' | 'one-time-purchase';
 }
 
 const { pricing } = Astro.props;
 ---
 
+{
+    pricing === 'freemium' && (
+        <Badge variant="secondary">
+            <DollarSign className="size-3" />
+            Freemium
+        </Badge>
+    )
+}
 {
     pricing === 'subscription' && (
         <Badge variant="secondary">
