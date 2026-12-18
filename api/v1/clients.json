@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T14:36:24.464Z",
-  "count": 31,
+  "generatedAt": "2026-12-18T14:41:18.697Z",
+  "count": 32,
   "clients": [
     {
       "id": "afinity",
@@ -97,6 +97,95 @@
         "lastActivity": "2026-12-16T18:58:52Z",
         "isArchived": false
       }
+    },
+    {
+      "id": "blink",
+      "url": "https://jellyfindex.com/clients/blink",
+      "name": "Blink",
+      "developerName": "prayag17",
+      "developerGithub": "prayag17",
+      "dateAdded": "2026-12-18T00:00:00.000Z",
+      "dateCreated": "2022-03-05T00:00:00.000Z",
+      "submittedBy": "KartoffelChipss",
+      "openSource": true,
+      "license": {
+        "name": "GPL-3.0",
+        "url": "https://github.com/prayag17/Blink/blob/main/LICENSE"
+      },
+      "shortDescription": "A modern, open-source desktop Jellyfin client for Windows, macOS and Linux, built with Tauri and React, with direct play, a music player with lyrics, and media segment skipping.",
+      "description": "Blink is a free, open-source desktop client for Jellyfin, built with Tauri and React. It runs on Windows, macOS and Linux and focuses on a clean, minimal interface for browsing and playing your library. The project was previously called JellyPlayer.\n\nBlink can direct play most files your system supports, and it shows detailed media info such as Dolby Vision, Dolby Atmos, DTS and HDR10+. It also includes a music player with a queue and lyrics.\n\n## Features\n\n- **Direct play:** Plays most files natively on Windows, macOS and Linux.\n- **Media info:** Recognizes Dolby Vision, Dolby Atmos, DTS, HDR10+ and more.\n- **Multiple servers:** Connect to more than one Jellyfin server.\n- **Library tools:** Sort and filter library items.\n- **Queue playback** for videos and music.\n- **Music player:** Album views, a queue and lyrics.\n- **Media segments:** Skip intros and other segments, including via the Intro Skipper plugin.\n\n## Compatibility\n\nRequires a Jellyfin server. Blink is in beta (version 1.0.0-beta), so expect rough edges.",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "official": false,
+      "beta": true,
+      "abandoned": false,
+      "ignoreAbandonedCheck": false,
+      "pricing": "free",
+      "music": "supported",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/prayag17/Blink"
+        },
+        {
+          "type": "other",
+          "url": "https://github.com/users/prayag17/projects/3",
+          "label": "Roadmap"
+        }
+      ],
+      "installationLink": {
+        "type": "github",
+        "url": "https://github.com/prayag17/Blink/releases/latest"
+      },
+      "installationInstructions": {
+        "linux": "Download the `.AppImage` or `.deb` from the [latest release](https://github.com/prayag17/Blink/releases/latest).",
+        "macos": "Download the universal `.dmg` from the [latest release](https://github.com/prayag17/Blink/releases/latest) and copy Blink into your Applications folder.",
+        "windows": "Download the `x64-setup.exe` (or `arm64-setup.exe` for ARM devices) from the [latest release](https://github.com/prayag17/Blink/releases/latest) and run it."
+      },
+      "features": {
+        "direct-play": true,
+        "multi-server": true,
+        "lyrics": true
+      },
+      "relatedPlugins": [
+        "intro-skipper"
+      ],
+      "aiUsage": "unknown",
+      "logo": "https://jellyfindex.com/_astro/logo.ZFzMHkVt_2gj2pi.webp",
+      "previewImages": [
+        {
+          "image": "https://jellyfindex.com/_astro/home.BXU53yAS_1HUfwn.webp",
+          "title": "Home"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/library.DbFkCOTp_Zy11gP.webp",
+          "title": "Library"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/item.H4ZNwm8z_P14hr.webp",
+          "title": "Item page"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/search.CNLyuexH_19ywpW.webp",
+          "title": "Search"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/video-player.B4rvHCno_2kqRFs.webp",
+          "title": "Video player"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/album.D6uR41Y3_Z1nG6Qc.webp",
+          "title": "Album"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/music-player.DnpZft_b_ZHzuz6.webp",
+          "title": "Music player with lyrics"
+        }
+      ],
+      "repoStats": null
     },
     {
       "id": "coppelia",
