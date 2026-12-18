@@ -1,0 +1,45 @@
+name: Blink
+logo: ./logo.webp
+developerName: prayag17
+developerGithub: prayag17
+dateAdded: 2026-12-18
+dateCreated: 2022-03-05
+submittedBy: KartoffelChipss
+openSource: true
+beta: true
+license:
+    name: GPL-3.0
+    url: https://github.com/prayag17/Blink/blob/main/LICENSE
+shortDescription: A modern, open-source desktop Jellyfin client for Windows, macOS and Linux, built with Tauri and React, with direct play, a music player with lyrics, and media segment skipping.
+platforms: [windows, macos, linux]
+pricing: free
+music: supported
+installationLink:
+    type: github
+    url: https://github.com/prayag17/Blink/releases/latest
+links:
+    - type: github
+      url: https://github.com/prayag17/Blink
+    - type: other
+      url: https://github.com/users/prayag17/projects/3
+      label: Roadmap
+previewImages:
+    - image: ./preview-images/home.webp
+      title: Home
+    - image: ./preview-images/library.webp
+      title: Library
+    - image: ./preview-images/item.webp
+      title: Item page
+    - image: ./preview-images/search.webp
+      title: Search
+    - image: ./preview-images/video-player.webp
+      title: Video player
+    - image: ./preview-images/album.webp
+      title: Album
+    - image: ./preview-images/music-player.webp
+      title: Music player with lyrics
+relatedPlugins: [intro-skipper]
+features:
+    direct-play: true
+    multi-server: true
+    lyrics: true
