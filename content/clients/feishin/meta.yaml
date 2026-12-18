@@ -1,0 +1,45 @@
+name: Feishin
+logo: ./logo.webp
+developerName: jeffvli
+developerGithub: jeffvli
+dateAdded: 2026-12-18
+dateCreated: 2022-07-25
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: GPL-3.0
+    url: https://github.com/jeffvli/feishin/blob/development/LICENSE
+shortDescription: A modern, open-source desktop and web music player for Jellyfin, Navidrome and OpenSubsonic servers, with an mpv playback backend and synced lyrics.
+platforms: [windows, macos, linux, web]
+pricing: free
+music: main
+installationLink:
+    type: github
+    url: https://github.com/jeffvli/feishin/releases/latest
+links:
+    - type: github
+      url: https://github.com/jeffvli/feishin
+    - type: website
+      url: https://feishin.vercel.app
+      label: Hosted web app
+    - type: flathub
+      url: https://flathub.org/en/apps/org.jeffvli.feishin
+    - type: aur
+      url: https://aur.archlinux.org/packages/feishin-bin
+    - type: translations
+      url: https://hosted.weblate.org/projects/feishin/
+    - type: discord
+      url: https://discord.gg/FVKpcMDy5f
+previewImages:
+    - image: ./preview-images/home.webp
+      title: Home
+    - image: ./preview-images/album_detail.webp
+      title: Album
+    - image: ./preview-images/album_artist_detail.webp
+      title: Artist
+    - image: ./preview-images/full_screen_player.webp
+      title: Full-screen player
+features:
+    gapless-playback: true
+    lyrics: true
+    multi-server: true
