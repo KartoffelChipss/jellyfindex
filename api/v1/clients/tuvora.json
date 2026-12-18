@@ -1,0 +1,109 @@
+{
+  "id": "tuvora",
+  "url": "https://jellyfindex.com/clients/tuvora",
+  "name": "Tuvora",
+  "developerName": "paradox-kush",
+  "developerGithub": "paradox-kush",
+  "dateAdded": "2026-12-18T00:00:00.000Z",
+  "dateCreated": "2026-07-01T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://github.com/paradox-kush/TuvoraMobile/blob/main/LICENSE"
+  },
+  "shortDescription": "A free, open-source player for Jellyfin and Emby servers and your own IPTV playlists, on Android, Android TV, Fire TV, Apple devices, Windows and Linux.",
+  "description": "Tuvora is a free, open-source media player that brings your Jellyfin and Emby servers together with your own IPTV playlists (M3U, Xtream Codes and Stalker portals) in one app. It runs on Android phones, Android TV, Fire TV, iPhone, iPad, Apple TV, Mac, Windows and Linux, with an interface built for the remote on TVs rather than a stretched phone layout.\n\nTuvora is a fork of NuvioMedia under GPL-3.0. It is only a player: it provides no content of its own and plays what your servers and playlists already offer.\n\n## Features\n\n- **Jellyfin and Emby:** Add servers under Settings → Media servers and sign in with a password or Quick Connect.\n- **IPTV next to your library:** Live channels, movies and series from your playlists, with a full EPG guide and a sports section.\n- **Wide format support:** Plays MKV, HEVC and multiple audio and subtitle tracks on every platform.\n- **Free sync:** Playlists, profiles and watch progress follow you to every device you sign in on.\n- **TV sign-in by QR code:** Scan a code on the TV and sign in on your phone instead of typing with the remote.\n- **Self-signed certificates:** Confirm a server's certificate once and Tuvora trusts it for that server.\n\n## Compatibility\n\nRequires a Jellyfin (or Emby) server. The Google Play version of the TV app doesn't include Jellyfin or Emby yet; use the full version from the website instead. The iOS and Apple TV apps are in TestFlight beta, and the Linux version is in beta.",
+  "platforms": [
+    "android",
+    "androidtv",
+    "fireos",
+    "ios",
+    "tvos",
+    "macos",
+    "windows",
+    "linux"
+  ],
+  "mainPlatform": "androidtv",
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "pricing": "free",
+  "music": "none",
+  "links": [
+    {
+      "type": "website",
+      "url": "https://tuvora.co"
+    },
+    {
+      "type": "github",
+      "url": "https://github.com/paradox-kush/tuvora",
+      "label": "Community hub"
+    },
+    {
+      "type": "github",
+      "url": "https://github.com/paradox-kush/TuvoraMobile",
+      "label": "Source (phone & iOS)"
+    },
+    {
+      "type": "github",
+      "url": "https://github.com/paradox-kush/TuvoraTV",
+      "label": "Source (TV)"
+    },
+    {
+      "type": "github",
+      "url": "https://github.com/paradox-kush/TuvoraDesktop",
+      "label": "Source (desktop)"
+    },
+    {
+      "type": "google-play",
+      "url": "https://play.google.com/store/apps/details?id=com.tuvora.mobile"
+    },
+    {
+      "type": "documentation",
+      "url": "https://tuvora.co/jellyfin-player",
+      "label": "Jellyfin setup"
+    },
+    {
+      "type": "discord",
+      "url": "https://discord.gg/wFu9T2nS8X"
+    }
+  ],
+  "installationLink": {
+    "type": "website",
+    "url": "https://tuvora.co",
+    "label": "Downloads"
+  },
+  "installationInstructions": {
+    "android": "Install Tuvora from [Google Play](https://play.google.com/store/apps/details?id=com.tuvora.mobile), or download the full version from [tuvora.co/apk](https://tuvora.co/apk). Both include Jellyfin support.",
+    "androidtv": "Install the full version with the Downloader app using code **5040595**, or download it from [tuvora.co/tv](https://tuvora.co/tv).\n\nThe [Google Play version](https://play.google.com/store/apps/details?id=com.tuvora.tv) of the TV app doesn't support Jellyfin or Emby yet.",
+    "fireos": "Open the Downloader app and enter code **5040595**, or go to [tuvora.co/tv](https://tuvora.co/tv).",
+    "ios": "Join the [TestFlight beta](https://testflight.apple.com/join/XDc6gVXc).",
+    "linux": "Download the [AppImage](https://tuvora.co/linux) or the [`.deb` package](https://tuvora.co/linux-deb). The Linux version is in beta.",
+    "macos": "Download Tuvora for [Apple silicon](https://tuvora.co/mac) or [Intel Macs](https://tuvora.co/mac-intel).",
+    "tvos": "Join the [TestFlight beta](https://testflight.apple.com/join/XDc6gVXc) on your iPhone. The app then appears in TestFlight on any Apple TV signed in with the same Apple ID.",
+    "windows": "Download the [Windows installer](https://tuvora.co/windows)."
+  },
+  "features": {
+    "multi-server": true,
+    "user-profiles": true,
+    "quick-connect": true
+  },
+  "relatedPlugins": [],
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.D2k59ajP_20WviH.webp",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/phone-home.C6uM-YZF_7wQQz.webp",
+      "title": "Home (phone)",
+      "platform": "android"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/tv-sports.DcbMbLel_ZOGUMs.webp",
+      "title": "Sports (TV)",
+      "platform": "androidtv"
+    }
+  ],
+  "repoStats": null
+}

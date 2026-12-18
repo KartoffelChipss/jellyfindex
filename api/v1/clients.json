@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T14:50:40.426Z",
-  "count": 34,
+  "generatedAt": "2026-12-18T15:08:33.690Z",
+  "count": 36,
   "clients": [
     {
       "id": "afinity",
@@ -1613,9 +1613,8 @@
           "sourcelink": true
         },
         {
-          "type": "other",
-          "url": "https://apps.microsoft.com/detail/9P2DRTG62QF8",
-          "label": "Microsoft Store"
+          "type": "microsoft-store",
+          "url": "https://apps.microsoft.com/detail/9P2DRTG62QF8"
         }
       ],
       "installationInstructions": {},
@@ -1686,9 +1685,8 @@
           "url": "https://translate.codeberg.org/engage/jellyflix/"
         },
         {
-          "type": "other",
-          "url": "https://matrix.to/#/#jellyflix-space:matrix.org",
-          "label": "Matrix"
+          "type": "matrix",
+          "url": "https://matrix.to/#/#jellyflix-space:matrix.org"
         }
       ],
       "installationLink": {
@@ -2277,9 +2275,8 @@
           "label": "Amazon Appstore"
         },
         {
-          "type": "other",
-          "url": "https://apps.microsoft.com/detail/9n5r1s1t68h7",
-          "label": "Microsoft Store"
+          "type": "microsoft-store",
+          "url": "https://apps.microsoft.com/detail/9n5r1s1t68h7"
         }
       ],
       "installationLink": {
@@ -2821,6 +2818,205 @@
           "image": "https://jellyfindex.com/_astro/wear-os.DIkBCCAk_ZuFcIM.webp",
           "title": "Wear OS",
           "platform": "wearos"
+        }
+      ],
+      "repoStats": null
+    },
+    {
+      "id": "tsukimi",
+      "url": "https://jellyfindex.com/clients/tsukimi",
+      "name": "Tsukimi",
+      "developerName": "tsukinaha",
+      "developerGithub": "tsukinaha",
+      "dateAdded": "2026-12-18T00:00:00.000Z",
+      "dateCreated": "2024-03-04T00:00:00.000Z",
+      "submittedBy": "KartoffelChipss",
+      "openSource": true,
+      "license": {
+        "name": "GPL-3.0",
+        "url": "https://github.com/tsukinaha/tsukimi/blob/main/LICENSE"
+      },
+      "shortDescription": "A simple, native GTK4 Jellyfin client for Linux, with mpv video playback, a GStreamer music player, danmaku comments and support for multiple servers.",
+      "description": "Tsukimi is a simple, free and open-source Jellyfin client for Linux. It is written in Rust with GTK4 and libadwaita, so it fits right in on the GNOME desktop, and it plays video with mpv and music with GStreamer.\n\nYou can add several Jellyfin servers and switch between them from the sidebar, browse libraries with sorting and filtering, and play music from album and playlist views with a persistent player bar.\n\n## Features\n\n- **mpv playback:** Video is played through mpv embedded in the app, and you can use your own mpv configuration.\n- **Music player:** A GStreamer-based player with album views and favorites.\n- **Danmaku:** Show scrolling comments over videos, with automatic or manual matching.\n- **Multiple servers:** Add and switch between several Jellyfin servers.\n- **Library tools:** Sort, filter and mark items, and edit metadata.\n- **Native design:** Built with GTK4 and libadwaita.\n\n## Compatibility\n\nLinux only. Requires a Jellyfin server.",
+      "platforms": [
+        "linux"
+      ],
+      "official": false,
+      "beta": false,
+      "abandoned": false,
+      "ignoreAbandonedCheck": false,
+      "pricing": "free",
+      "music": "supported",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/tsukinaha/tsukimi"
+        },
+        {
+          "type": "flathub",
+          "url": "https://flathub.org/apps/details/moe.tsuna.tsukimi"
+        },
+        {
+          "type": "aur",
+          "url": "https://aur.archlinux.org/packages/tsukimi-bin"
+        },
+        {
+          "type": "documentation",
+          "url": "https://github.com/tsukinaha/tsukimi/wiki"
+        },
+        {
+          "type": "translations",
+          "url": "https://hosted.weblate.org/engage/tsukimi"
+        },
+        {
+          "type": "matrix",
+          "url": "https://matrix.to/#/#tsukimi:matrix.org"
+        },
+        {
+          "type": "other",
+          "url": "https://t.me/tsukimi_frying_crab",
+          "label": "Telegram"
+        }
+      ],
+      "installationLink": {
+        "type": "flathub",
+        "url": "https://flathub.org/apps/details/moe.tsuna.tsukimi"
+      },
+      "installationInstructions": {
+        "linux": "Install Tsukimi from [Flathub](https://flathub.org/apps/details/moe.tsuna.tsukimi), or use a native package:\n\n- **Arch Linux:** `tsukimi-bin` or `tsukimi-git` from the AUR, or `tsukimi` from the archlinuxcn repository.\n- **Fedora:** `sudo dnf copr enable walker874/tsukimi && sudo dnf install tsukimi`\n- **Nix:** available in nixpkgs since 24.11.\n- **Gentoo:** `media-video/tsukimi` from the `gentoo-zh` overlay.\n- **AOSC OS:** `sudo oma install tsukimi`\n\nPrebuilt `.tar.gz` archives for amd64 and arm64 are also on the [latest release](https://github.com/tsukinaha/tsukimi/releases/latest)."
+      },
+      "features": {
+        "multi-server": true,
+        "pgs-ass-subtitles": true
+      },
+      "relatedPlugins": [],
+      "aiUsage": "unknown",
+      "logo": "https://jellyfindex.com/_astro/logo.3WihH44g_Z1bC9e5.svg",
+      "previewImages": [
+        {
+          "image": "https://jellyfindex.com/_astro/details.VdSD23RF_1v8883.webp",
+          "title": "Show details"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/library.Cga6INTU_1Dej5d.webp",
+          "title": "Library"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/player.bHM1rMYw_Z1TjWMa.webp",
+          "title": "Player with danmaku"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/album.BME7nBy6_Z2iUKwG.webp",
+          "title": "Album"
+        }
+      ],
+      "repoStats": null
+    },
+    {
+      "id": "tuvora",
+      "url": "https://jellyfindex.com/clients/tuvora",
+      "name": "Tuvora",
+      "developerName": "paradox-kush",
+      "developerGithub": "paradox-kush",
+      "dateAdded": "2026-12-18T00:00:00.000Z",
+      "dateCreated": "2026-07-01T00:00:00.000Z",
+      "submittedBy": "KartoffelChipss",
+      "openSource": true,
+      "license": {
+        "name": "GPL-3.0",
+        "url": "https://github.com/paradox-kush/TuvoraMobile/blob/main/LICENSE"
+      },
+      "shortDescription": "A free, open-source player for Jellyfin and Emby servers and your own IPTV playlists, on Android, Android TV, Fire TV, Apple devices, Windows and Linux.",
+      "description": "Tuvora is a free, open-source media player that brings your Jellyfin and Emby servers together with your own IPTV playlists (M3U, Xtream Codes and Stalker portals) in one app. It runs on Android phones, Android TV, Fire TV, iPhone, iPad, Apple TV, Mac, Windows and Linux, with an interface built for the remote on TVs rather than a stretched phone layout.\n\nTuvora is a fork of NuvioMedia under GPL-3.0. It is only a player: it provides no content of its own and plays what your servers and playlists already offer.\n\n## Features\n\n- **Jellyfin and Emby:** Add servers under Settings → Media servers and sign in with a password or Quick Connect.\n- **IPTV next to your library:** Live channels, movies and series from your playlists, with a full EPG guide and a sports section.\n- **Wide format support:** Plays MKV, HEVC and multiple audio and subtitle tracks on every platform.\n- **Free sync:** Playlists, profiles and watch progress follow you to every device you sign in on.\n- **TV sign-in by QR code:** Scan a code on the TV and sign in on your phone instead of typing with the remote.\n- **Self-signed certificates:** Confirm a server's certificate once and Tuvora trusts it for that server.\n\n## Compatibility\n\nRequires a Jellyfin (or Emby) server. The Google Play version of the TV app doesn't include Jellyfin or Emby yet; use the full version from the website instead. The iOS and Apple TV apps are in TestFlight beta, and the Linux version is in beta.",
+      "platforms": [
+        "android",
+        "androidtv",
+        "fireos",
+        "ios",
+        "tvos",
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mainPlatform": "androidtv",
+      "official": false,
+      "beta": false,
+      "abandoned": false,
+      "ignoreAbandonedCheck": false,
+      "pricing": "free",
+      "music": "none",
+      "links": [
+        {
+          "type": "website",
+          "url": "https://tuvora.co"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/paradox-kush/tuvora",
+          "label": "Community hub"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/paradox-kush/TuvoraMobile",
+          "label": "Source (phone & iOS)"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/paradox-kush/TuvoraTV",
+          "label": "Source (TV)"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/paradox-kush/TuvoraDesktop",
+          "label": "Source (desktop)"
+        },
+        {
+          "type": "google-play",
+          "url": "https://play.google.com/store/apps/details?id=com.tuvora.mobile"
+        },
+        {
+          "type": "documentation",
+          "url": "https://tuvora.co/jellyfin-player",
+          "label": "Jellyfin setup"
+        },
+        {
+          "type": "discord",
+          "url": "https://discord.gg/wFu9T2nS8X"
+        }
+      ],
+      "installationLink": {
+        "type": "website",
+        "url": "https://tuvora.co",
+        "label": "Downloads"
+      },
+      "installationInstructions": {
+        "android": "Install Tuvora from [Google Play](https://play.google.com/store/apps/details?id=com.tuvora.mobile), or download the full version from [tuvora.co/apk](https://tuvora.co/apk). Both include Jellyfin support.",
+        "androidtv": "Install the full version with the Downloader app using code **5040595**, or download it from [tuvora.co/tv](https://tuvora.co/tv).\n\nThe [Google Play version](https://play.google.com/store/apps/details?id=com.tuvora.tv) of the TV app doesn't support Jellyfin or Emby yet.",
+        "fireos": "Open the Downloader app and enter code **5040595**, or go to [tuvora.co/tv](https://tuvora.co/tv).",
+        "ios": "Join the [TestFlight beta](https://testflight.apple.com/join/XDc6gVXc).",
+        "linux": "Download the [AppImage](https://tuvora.co/linux) or the [`.deb` package](https://tuvora.co/linux-deb). The Linux version is in beta.",
+        "macos": "Download Tuvora for [Apple silicon](https://tuvora.co/mac) or [Intel Macs](https://tuvora.co/mac-intel).",
+        "tvos": "Join the [TestFlight beta](https://testflight.apple.com/join/XDc6gVXc) on your iPhone. The app then appears in TestFlight on any Apple TV signed in with the same Apple ID.",
+        "windows": "Download the [Windows installer](https://tuvora.co/windows)."
+      },
+      "features": {
+        "multi-server": true,
+        "user-profiles": true,
+        "quick-connect": true
+      },
+      "relatedPlugins": [],
+      "aiUsage": "unknown",
+      "logo": "https://jellyfindex.com/_astro/logo.D2k59ajP_20WviH.webp",
+      "previewImages": [
+        {
+          "image": "https://jellyfindex.com/_astro/phone-home.C6uM-YZF_7wQQz.webp",
+          "title": "Home (phone)",
+          "platform": "android"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/tv-sports.DcbMbLel_ZOGUMs.webp",
+          "title": "Sports (TV)",
+          "platform": "androidtv"
         }
       ],
       "repoStats": null

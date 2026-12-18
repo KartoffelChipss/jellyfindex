@@ -54,9 +54,8 @@
       "label": "Amazon Appstore"
     },
     {
-      "type": "other",
-      "url": "https://apps.microsoft.com/detail/9n5r1s1t68h7",
-      "label": "Microsoft Store"
+      "type": "microsoft-store",
+      "url": "https://apps.microsoft.com/detail/9n5r1s1t68h7"
     }
   ],
   "installationLink": {

@@ -50,9 +50,8 @@
       "url": "https://translate.codeberg.org/engage/jellyflix/"
     },
     {
-      "type": "other",
-      "url": "https://matrix.to/#/#jellyflix-space:matrix.org",
-      "label": "Matrix"
+      "type": "matrix",
+      "url": "https://matrix.to/#/#jellyflix-space:matrix.org"
     }
   ],
   "installationLink": {

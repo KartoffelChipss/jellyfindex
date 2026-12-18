@@ -31,9 +31,8 @@
       "sourcelink": true
     },
     {
-      "type": "other",
-      "url": "https://apps.microsoft.com/detail/9P2DRTG62QF8",
-      "label": "Microsoft Store"
+      "type": "microsoft-store",
+      "url": "https://apps.microsoft.com/detail/9P2DRTG62QF8"
     }
   ],
   "installationInstructions": {},

@@ -1,0 +1,90 @@
+{
+  "id": "tsukimi",
+  "url": "https://jellyfindex.com/clients/tsukimi",
+  "name": "Tsukimi",
+  "developerName": "tsukinaha",
+  "developerGithub": "tsukinaha",
+  "dateAdded": "2026-12-18T00:00:00.000Z",
+  "dateCreated": "2024-03-04T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://github.com/tsukinaha/tsukimi/blob/main/LICENSE"
+  },
+  "shortDescription": "A simple, native GTK4 Jellyfin client for Linux, with mpv video playback, a GStreamer music player, danmaku comments and support for multiple servers.",
+  "description": "Tsukimi is a simple, free and open-source Jellyfin client for Linux. It is written in Rust with GTK4 and libadwaita, so it fits right in on the GNOME desktop, and it plays video with mpv and music with GStreamer.\n\nYou can add several Jellyfin servers and switch between them from the sidebar, browse libraries with sorting and filtering, and play music from album and playlist views with a persistent player bar.\n\n## Features\n\n- **mpv playback:** Video is played through mpv embedded in the app, and you can use your own mpv configuration.\n- **Music player:** A GStreamer-based player with album views and favorites.\n- **Danmaku:** Show scrolling comments over videos, with automatic or manual matching.\n- **Multiple servers:** Add and switch between several Jellyfin servers.\n- **Library tools:** Sort, filter and mark items, and edit metadata.\n- **Native design:** Built with GTK4 and libadwaita.\n\n## Compatibility\n\nLinux only. Requires a Jellyfin server.",
+  "platforms": [
+    "linux"
+  ],
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "pricing": "free",
+  "music": "supported",
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/tsukinaha/tsukimi"
+    },
+    {
+      "type": "flathub",
+      "url": "https://flathub.org/apps/details/moe.tsuna.tsukimi"
+    },
+    {
+      "type": "aur",
+      "url": "https://aur.archlinux.org/packages/tsukimi-bin"
+    },
+    {
+      "type": "documentation",
+      "url": "https://github.com/tsukinaha/tsukimi/wiki"
+    },
+    {
+      "type": "translations",
+      "url": "https://hosted.weblate.org/engage/tsukimi"
+    },
+    {
+      "type": "matrix",
+      "url": "https://matrix.to/#/#tsukimi:matrix.org"
+    },
+    {
+      "type": "other",
+      "url": "https://t.me/tsukimi_frying_crab",
+      "label": "Telegram"
+    }
+  ],
+  "installationLink": {
+    "type": "flathub",
+    "url": "https://flathub.org/apps/details/moe.tsuna.tsukimi"
+  },
+  "installationInstructions": {
+    "linux": "Install Tsukimi from [Flathub](https://flathub.org/apps/details/moe.tsuna.tsukimi), or use a native package:\n\n- **Arch Linux:** `tsukimi-bin` or `tsukimi-git` from the AUR, or `tsukimi` from the archlinuxcn repository.\n- **Fedora:** `sudo dnf copr enable walker874/tsukimi && sudo dnf install tsukimi`\n- **Nix:** available in nixpkgs since 24.11.\n- **Gentoo:** `media-video/tsukimi` from the `gentoo-zh` overlay.\n- **AOSC OS:** `sudo oma install tsukimi`\n\nPrebuilt `.tar.gz` archives for amd64 and arm64 are also on the [latest release](https://github.com/tsukinaha/tsukimi/releases/latest)."
+  },
+  "features": {
+    "multi-server": true,
+    "pgs-ass-subtitles": true
+  },
+  "relatedPlugins": [],
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.3WihH44g_Z1bC9e5.svg",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/details.VdSD23RF_1v8883.webp",
+      "title": "Show details"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/library.Cga6INTU_1Dej5d.webp",
+      "title": "Library"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/player.bHM1rMYw_Z1TjWMa.webp",
+      "title": "Player with danmaku"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/album.BME7nBy6_Z2iUKwG.webp",
+      "title": "Album"
+    }
+  ],
+  "repoStats": null
+}

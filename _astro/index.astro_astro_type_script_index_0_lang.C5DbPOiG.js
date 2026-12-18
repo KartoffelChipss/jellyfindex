@@ -1,1 +1,0 @@
-import{t as e}from"./list-filter.B6xt1p-d.js";import{i as t}from"./list-sort.CvR6A525.js";var n=document.querySelector(`#plugin-grid`);e(n,`plugin`),t(n);
