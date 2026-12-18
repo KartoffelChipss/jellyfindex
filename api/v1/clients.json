@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T14:32:17.251Z",
-  "count": 30,
+  "generatedAt": "2026-12-18T14:36:24.464Z",
+  "count": 31,
   "clients": [
     {
       "id": "afinity",
@@ -475,6 +475,129 @@
         "lastActivity": "2026-12-10T03:29:05Z",
         "isArchived": false
       }
+    },
+    {
+      "id": "fladder",
+      "url": "https://jellyfindex.com/clients/fladder",
+      "name": "Fladder",
+      "developerName": "DonutWare",
+      "developerGithub": "DonutWare",
+      "dateAdded": "2026-12-18T00:00:00.000Z",
+      "dateCreated": "2024-09-14T00:00:00.000Z",
+      "submittedBy": "KartoffelChipss",
+      "openSource": true,
+      "license": {
+        "name": "GPL-3.0",
+        "url": "https://github.com/DonutWare/Fladder/blob/develop/LICENSE"
+      },
+      "shortDescription": "A free, open-source Jellyfin client built with Flutter for Android, Android TV, iOS, Windows, macOS, Linux and the web, with offline sync, media segment skipping and Seerr integration.",
+      "description": "Fladder is a free, open-source Jellyfin client built with Flutter. One codebase runs on Android and Android TV, iOS, Windows, macOS, Linux and the web, with an adaptive layout that fits phones, tablets, desktops and TVs.\n\nBesides streaming, Fladder lets you sync media to your device for offline viewing and keeps your watch progress in step with the server. It also includes library management tools, such as refreshing content and editing metadata.\n\n## Features\n\n- **Direct play, transcoding and offline playback.**\n- **Sync and downloads:** Save items on any platform and keep progress in sync.\n- **Media segment skipping:** Skip intros, credits and other segments.\n- **Trickplay:** Thumbnails while scrubbing the timeline.\n- **Multiple profiles:** Add several users or servers and switch between them.\n- **Seerr integration:** Request new movies and shows from within the app.\n- **Library management:** Refresh content, edit metadata and manage the server.\n- **Comic books:** Basic reading support for `.cbz` and `.cbr` files.\n- **Customization:** Light and dark modes, color styles and keyboard shortcuts.\n\n## Compatibility\n\nRequires a Jellyfin server. Android support is still marked as alpha, and Chromecast support is planned but not yet available. The hosted web build only connects to servers over `https`; self-hosted web builds also work over `http`.",
+      "platforms": [
+        "android",
+        "androidtv",
+        "ios",
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "official": false,
+      "beta": false,
+      "abandoned": false,
+      "ignoreAbandonedCheck": false,
+      "pricing": "free",
+      "music": "none",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/DonutWare/Fladder"
+        },
+        {
+          "type": "website",
+          "url": "https://donutware.github.io/Fladder/",
+          "label": "Hosted web app"
+        },
+        {
+          "type": "google-play",
+          "url": "https://play.google.com/store/apps/details?id=nl.jknaapen.fladder"
+        },
+        {
+          "type": "flathub",
+          "url": "https://flathub.org/apps/nl.jknaapen.fladder"
+        },
+        {
+          "type": "aur",
+          "url": "https://aur.archlinux.org/packages/fladder-git"
+        },
+        {
+          "type": "documentation",
+          "url": "https://github.com/DonutWare/Fladder/blob/develop/INSTALL.md",
+          "label": "Installation guide"
+        },
+        {
+          "type": "translations",
+          "url": "https://hosted.weblate.org/engage/fladder/"
+        }
+      ],
+      "installationLink": {
+        "type": "github",
+        "url": "https://github.com/DonutWare/Fladder/releases/latest"
+      },
+      "installationInstructions": {
+        "android": "Install Fladder from [Google Play](https://play.google.com/store/apps/details?id=nl.jknaapen.fladder), or download the `.apk` for your device from the [latest release](https://github.com/DonutWare/Fladder/releases/latest).",
+        "ios": "Fladder is not on the App Store. Download the `.ipa` from the [latest release](https://github.com/DonutWare/Fladder/releases/latest) and sideload it with a tool such as [Sideloadly](https://sideloadly.io/). See the [installation guide](https://github.com/DonutWare/Fladder/blob/develop/INSTALL.md#iosipados) for step-by-step instructions.",
+        "linux": "Install Fladder from [Flathub](https://flathub.org/apps/nl.jknaapen.fladder), or download the AppImage, `.flatpak` or `.zip` from the [latest release](https://github.com/DonutWare/Fladder/releases/latest). Arch users can install `fladder-git` from the [AUR](https://aur.archlinux.org/packages/fladder-git).\n\nIf the app exits with `libmpv` errors, install your distribution's mpv library package (for example `libmpv-dev` on Debian/Ubuntu).",
+        "macos": "1. Download the `.dmg` from the [latest release](https://github.com/DonutWare/Fladder/releases/latest) and copy Fladder into your Applications folder.\n2. The app is not notarized, so open it with Control-click → **Open**, or allow it under **System Settings → Privacy & Security → Open Anyway**.",
+        "web": "Try the [hosted web build](https://donutware.github.io/Fladder/) (it only connects to `https` servers), or self-host it with Docker:\n\n```bash\ndocker run -p 80:80 ghcr.io/donutware/fladder:latest\n```\n\nSet `BASE_URL` to your Jellyfin address to lock the web app to that server, and optionally `SEERR_BASE_URL` for Seerr. A rootless image is also available as `ghcr.io/donutware/fladder-rootless:latest`. See the [installation guide](https://github.com/DonutWare/Fladder/blob/develop/INSTALL.md#docker) for details.",
+        "windows": "Download the `Setup.exe` installer or the portable `.zip` from the [latest release](https://github.com/DonutWare/Fladder/releases/latest).\n\nWindows Defender may flag the app as a false positive. See [this issue](https://github.com/DonutWare/Fladder/issues/197#issuecomment-2568906874) for details."
+      },
+      "features": {
+        "offline-download": true,
+        "direct-play": true,
+        "trickplay": true,
+        "multi-server": true,
+        "user-profiles": true,
+        "seerr-integration": true,
+        "chromecast": false
+      },
+      "relatedPlugins": [],
+      "aiUsage": "unknown",
+      "logo": "https://jellyfindex.com/_astro/logo.C6Kixr9i_1OUi2D.svg",
+      "previewImages": [
+        {
+          "image": "https://jellyfindex.com/_astro/mobile-dashboard.ufb8Q_2O_2uYrNk.webp",
+          "title": "Home (phone)",
+          "platform": "android"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/mobile-details.DmvhsqzK_1md9yj.webp",
+          "title": "Details (phone)",
+          "platform": "android"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/tablet-dashboard.CpGtvHjq_Zejyye.webp",
+          "title": "Home (tablet)"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/tablet-library.BO2TkB0B_18dM2n.webp",
+          "title": "Library (tablet)"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/player.CP0mun0n_ZQn0Ai.webp",
+          "title": "Player"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/tv-dashboard.fuR2qQ0y_1kfTvk.webp",
+          "title": "Home (TV)",
+          "platform": "androidtv"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/tv-details.DBqg8wAy_u6WY5.webp",
+          "title": "Details (TV)",
+          "platform": "androidtv"
+        }
+      ],
+      "repoStats": null
     },
     {
       "id": "infuse",
