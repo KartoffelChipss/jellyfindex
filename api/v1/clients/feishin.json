@@ -1,0 +1,92 @@
+{
+  "id": "feishin",
+  "url": "https://jellyfindex.com/clients/feishin",
+  "name": "Feishin",
+  "developerName": "jeffvli",
+  "developerGithub": "jeffvli",
+  "dateAdded": "2026-12-18T00:00:00.000Z",
+  "dateCreated": "2022-07-25T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "GPL-3.0",
+    "url": "https://github.com/jeffvli/feishin/blob/development/LICENSE"
+  },
+  "shortDescription": "A modern, open-source desktop and web music player for Jellyfin, Navidrome and OpenSubsonic servers, with an mpv playback backend and synced lyrics.",
+  "description": "Feishin is a free, open-source music player for self-hosted music servers. It is a rewrite of Sonixd and runs as a desktop app on Windows, macOS and Linux, or in the browser as a web app you can use from the hosted version or run yourself with Docker.\n\nFeishin is built for large libraries: you browse by album, artist, track, genre and playlist in a modern interface, with a full-screen player and a home page that surfaces what you play most. The desktop app can play through mpv for high-quality audio, or through the built-in web player.\n\n## Features\n\n- **mpv or web playback:** The desktop app can use mpv as its audio backend. The web version uses the browser player.\n- **Lyrics:** Synced and unsynced lyrics, with built-in lyrics fetching on desktop.\n- **Scrobbling:** Reports what you play back to your server.\n- **Multiple servers:** Add and switch between several servers.\n- **Custom themes:** Load your own themes on the desktop app.\n- **Self-hostable web app:** Run the web version with Docker and optionally lock it to your own server.\n\n## Compatibility\n\nWorks with Jellyfin, Navidrome and OpenSubsonic-compatible servers. Smart playlist editing is only available for Navidrome.",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "web"
+  ],
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "pricing": "free",
+  "music": "main",
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/jeffvli/feishin"
+    },
+    {
+      "type": "website",
+      "url": "https://feishin.vercel.app",
+      "label": "Hosted web app"
+    },
+    {
+      "type": "flathub",
+      "url": "https://flathub.org/en/apps/org.jeffvli.feishin"
+    },
+    {
+      "type": "aur",
+      "url": "https://aur.archlinux.org/packages/feishin-bin"
+    },
+    {
+      "type": "translations",
+      "url": "https://hosted.weblate.org/projects/feishin/"
+    },
+    {
+      "type": "discord",
+      "url": "https://discord.gg/FVKpcMDy5f"
+    }
+  ],
+  "installationLink": {
+    "type": "github",
+    "url": "https://github.com/jeffvli/feishin/releases/latest"
+  },
+  "installationInstructions": {
+    "linux": "Install Feishin from [Flathub](https://flathub.org/en/apps/org.jeffvli.feishin), or download the AppImage, `.deb` or `.tar.xz` from the [latest release](https://github.com/jeffvli/feishin/releases/latest). Arch users can install `feishin-bin` from the [AUR](https://aur.archlinux.org/packages/feishin-bin).\n\nTo use the mpv backend, install mpv from your package manager and set its path in Feishin on first launch.",
+    "macos": "1. Download the `.dmg` for your Mac (Apple silicon `arm64` or Intel `x64`) from the [latest release](https://github.com/jeffvli/feishin/releases/latest).\n2. On macOS 12 or later, you may need to [remove the app from quarantine](https://github.com/jeffvli/feishin/issues/104#issuecomment-1553914730) before it opens.\n3. For media keys to work, allow Feishin as a Trusted Accessibility Client when prompted, then restart the app.",
+    "web": "Use the hosted version at [feishin.vercel.app](https://feishin.vercel.app), or run it yourself with Docker:\n\n```bash\ndocker run --name feishin -p 9180:9180 ghcr.io/jeffvli/feishin:latest\n```\n\nSet `SERVER_TYPE=jellyfin`, `SERVER_NAME` and `SERVER_URL` (plus `SERVER_LOCK=true`) to pre-configure and lock the server. See the [README](https://github.com/jeffvli/feishin#web-and-docker) for all options."
+  },
+  "features": {
+    "gapless-playback": true,
+    "lyrics": true,
+    "multi-server": true
+  },
+  "relatedPlugins": [],
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.DBfLev9d_ZdH39a.webp",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/home.DdWv7WG5_aKXJt.webp",
+      "title": "Home"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/album_detail.6rL2sRJb_Z1C190O.webp",
+      "title": "Album"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/album_artist_detail.B85OpZ90_Z1Y96vC.webp",
+      "title": "Artist"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/full_screen_player.BVgSn2Bv_Z1f1uiQ.webp",
+      "title": "Full-screen player"
+    }
+  ],
+  "repoStats": null
+}

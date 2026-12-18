@@ -1,0 +1,84 @@
+{
+  "id": "manet",
+  "url": "https://jellyfindex.com/clients/manet",
+  "name": "Manet",
+  "developerName": "Tilo Software",
+  "dateAdded": "2026-12-18T00:00:00.000Z",
+  "dateCreated": "2023-12-18T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": false,
+  "shortDescription": "A native Jellyfin music player for iPhone, iPad and Mac with offline downloads, lyrics, CarPlay, Siri and Shortcuts support.",
+  "description": "Manet is a music player for Jellyfin on iPhone and iPad, built with native iOS technologies so it looks and feels like part of the system. It is made by Tilo Software, a one-person indie studio.\n\nThe app is free to use. An optional Manet+ subscription supports development and unlocks extras, including the Mac app.\n\n## Features\n\n- **Offline playback:** Download music to listen without a connection or to save mobile data.\n- **Lyrics:** Built-in lyrics support (requires Jellyfin 10.9 or later).\n- **CarPlay:** A native CarPlay interface for controlling playback in the car.\n- **Siri:** Play artists, playlists, albums and tracks by voice.\n- **Shortcuts:** Start playback as part of a larger automation.\n- **Gain normalization:** Keeps volume consistent across your library.\n\n### Manet+\n\n- **Mac app:** Use Manet on macOS.\n- **6-band equalizer.**\n- **Toggle music libraries:** Leave libraries out of shuffle, for example seasonal music.\n- **Ignore tracks:** Automatically skip tracks you never want to hear.\n- **Custom app icons.**\n\n## Compatibility\n\nRequires a Jellyfin server and iOS 18 or later.",
+  "platforms": [
+    "ios",
+    "macos"
+  ],
+  "mainPlatform": "ios",
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "pricing": "freemium",
+  "music": "main",
+  "links": [
+    {
+      "type": "website",
+      "url": "https://tilosoftware.io/manet"
+    },
+    {
+      "type": "app-store",
+      "url": "https://apps.apple.com/us/app/manet-music/id6470928235"
+    },
+    {
+      "type": "other",
+      "url": "https://tilosoftware.io/manet/releases",
+      "label": "Release notes"
+    },
+    {
+      "type": "other",
+      "url": "https://mastodon.social/@manetmusic",
+      "label": "Mastodon"
+    },
+    {
+      "type": "other",
+      "url": "https://bsky.app/profile/manetapp.bsky.social",
+      "label": "Bluesky"
+    }
+  ],
+  "installationLink": {
+    "type": "app-store",
+    "url": "https://apps.apple.com/us/app/manet-music/id6470928235"
+  },
+  "installationInstructions": {},
+  "features": {
+    "offline-download": true,
+    "lyrics": true,
+    "carplay": true
+  },
+  "relatedPlugins": [],
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.Egokxk8H_1uSrlU.webp",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/home.CvejVroy_8xB0Q.webp",
+      "title": "Home",
+      "platform": "ios"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/album.BfZpZ_65_3FHDO.webp",
+      "title": "Album",
+      "platform": "ios"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/player.BUvWY5hp_rV6Nr.webp",
+      "title": "Player",
+      "platform": "ios"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/macos.CafWRugV_1gpDNz.webp",
+      "title": "Mac app",
+      "platform": "macos"
+    }
+  ],
+  "repoStats": null
+}

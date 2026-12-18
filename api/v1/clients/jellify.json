@@ -1,0 +1,110 @@
+{
+  "id": "jellify",
+  "url": "https://jellyfindex.com/clients/jellify",
+  "name": "Jellify",
+  "developerName": "Jellify Music",
+  "developerGithub": "Jellify-Music",
+  "dateAdded": "2026-12-18T00:00:00.000Z",
+  "dateCreated": "2024-08-09T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": true,
+  "license": {
+    "name": "MIT",
+    "url": "https://github.com/Jellify-Music/App/blob/main/LICENSE"
+  },
+  "shortDescription": "A free, open-source Jellyfin music player for iOS and Android with a familiar streaming-app design, offline playback, gapless playback, Instant Mixes, CarPlay and Android Auto.",
+  "description": "Jellify is a free, open-source music player for Jellyfin on iOS and Android, built with React Native. It puts your library's artwork front and center, with an interface that feels instantly familiar if you have used the big streaming apps.\n\nBeyond browsing your library, Jellify helps you discover music you already own: it uses Jellyfin's Instant Mix and suggestions to surface similar artists and items, and gives you quick access to recently played tracks, artists and playlists from the home screen.\n\n## Features\n\n- **Offline playback:** Download music and manage storage from within the app.\n- **Gapless playback** between tracks.\n- **Discovery:** Similar artists and Jellyfin Instant Mixes.\n- **Playlists:** Create, edit and reorder playlists.\n- **CarPlay and Android Auto** support.\n- **Google Cast** support (early stage).\n- **Quick Connect** login and switching between music libraries.\n- **Playback reporting:** Reports plays to Jellyfin, including the Last.fm plugin.\n- **Light and dark modes** with different theme colors.\n- **Over-the-air updates:** Small app updates are applied automatically.\n\n## Compatibility\n\nRequires a Jellyfin server. Metrics and error reporting are opt-in.",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "pricing": "free",
+  "music": "main",
+  "links": [
+    {
+      "type": "github",
+      "url": "https://github.com/Jellify-Music/App"
+    },
+    {
+      "type": "website",
+      "url": "https://jellify.app"
+    },
+    {
+      "type": "app-store",
+      "url": "https://apps.apple.com/us/app/jellify/id6736884612"
+    },
+    {
+      "type": "google-play",
+      "url": "https://play.google.com/store/apps/details?id=com.cosmonautical.jellify"
+    },
+    {
+      "type": "discord",
+      "url": "https://discord.gg/yf8fBatktn"
+    },
+    {
+      "type": "donation",
+      "url": "https://github.com/sponsors/anultravioletaurora",
+      "label": "GitHub Sponsors"
+    },
+    {
+      "type": "donation",
+      "url": "https://patreon.com/anultravioletaurora",
+      "label": "Patreon"
+    },
+    {
+      "type": "donation",
+      "url": "https://ko-fi.com/jellify",
+      "label": "Ko-fi"
+    }
+  ],
+  "installationInstructions": {
+    "android": "Install Jellify from [Google Play](https://play.google.com/store/apps/details?id=com.cosmonautical.jellify), or download an APK from the [latest release](https://github.com/Jellify-Music/App/releases/latest). A `foss` APK build is also available there.\n\nTo get updates automatically, add `https://github.com/Jellify-Music/App` as an app in [Obtainium](https://github.com/ImranR98/Obtainium).",
+    "ios": "Install Jellify from the [App Store](https://apps.apple.com/us/app/jellify/id6736884612), or join the [TestFlight beta](https://testflight.apple.com/join/etVSc7ZQ).\n\nYou can also sideload the `.ipa` from the [latest release](https://github.com/Jellify-Music/App/releases/latest) with [AltStore](https://altstore.io) or a similar tool."
+  },
+  "features": {
+    "offline-download": true,
+    "gapless-playback": true,
+    "chromecast": true,
+    "android-auto": true,
+    "carplay": true,
+    "quick-connect": true
+  },
+  "relatedPlugins": [],
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.BYEXQxii_ZsQP9S.svg",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/home.DJ85N5Xi_Z11lyAa.webp",
+      "title": "Home"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/library.BGCQ7RPd_Z2pHaBb.webp",
+      "title": "Library"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/artist.BVEA7GVh_2snTqE.webp",
+      "title": "Artist"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/album.DOkhhr81_1U9zUC.webp",
+      "title": "Album"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/player.C3f-Kwbz_8XQmC.webp",
+      "title": "Player"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/player_queue.DAijR-Be_1XUrcT.webp",
+      "title": "Queue"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/search.B8ib2Nmc_Z18Cqfa.webp",
+      "title": "Search"
+    }
+  ],
+  "repoStats": null
+}

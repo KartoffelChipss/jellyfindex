@@ -1,0 +1,92 @@
+{
+  "id": "symfonium",
+  "url": "https://jellyfindex.com/clients/symfonium",
+  "name": "Symfonium",
+  "developerName": "Tolriq",
+  "dateAdded": "2026-12-18T00:00:00.000Z",
+  "submittedBy": "KartoffelChipss",
+  "openSource": false,
+  "shortDescription": "A polished Android music player for Jellyfin and other servers, with offline caching, gapless playback, a Hi-Res DSP and equalizer, casting, and Android Auto, TV and Wear OS support.",
+  "description": "Symfonium is a music player for Android that plays your own collection from Jellyfin and many other sources. It combines several servers and cloud or local storage into one library, and is known for its depth of customization and audio features.\n\nIt runs on Android phones and tablets, Android TV, Wear OS and Android Auto. Symfonium is closed source and paid: you can try every feature for free, then unlock it with a one-time purchase. There are no ads or subscriptions.\n\n## Features\n\n- **Offline caching:** Download playlists and favorites, with an automatic rolling cache.\n- **Gapless playback** and smart fades between tracks.\n- **Lyrics:** Embedded and word-synced lyrics.\n- **Hi-Res audio:** Hi-Res DSP with a parametric or graphic equalizer, AutoEQ import, ReplayGain, DSD playback and USB DAC exclusive mode.\n- **Casting:** Chromecast (with transcoding), UPnP/DLNA, Sonos and Kodi.\n- **Smart playlists and mixes:** Personal mixes and automatically generated queues.\n- **Audiobooks:** Chapters, playback speed and progress tracking.\n- **Customization:** Configurable home screen, layouts and shareable styles.\n\n## Compatibility\n\nWorks with Jellyfin, Emby, Plex, Subsonic/OpenSubsonic, Navidrome and Audiobookshelf, as well as SMB, WebDAV, local files and several cloud storage providers. Sources can be combined into one library.\n\n## Pricing\n\nFree trial, then a one-time purchase through Google Play. The price varies by country. A license can also be bought outside Google Play for a single device.",
+  "platforms": [
+    "android",
+    "androidtv",
+    "wearos"
+  ],
+  "mainPlatform": "android",
+  "official": false,
+  "beta": false,
+  "abandoned": false,
+  "ignoreAbandonedCheck": false,
+  "pricing": "one-time-purchase",
+  "music": "main",
+  "links": [
+    {
+      "type": "website",
+      "url": "https://symfonium.app/"
+    },
+    {
+      "type": "google-play",
+      "url": "https://play.google.com/store/apps/details?id=app.symfonik.music.player"
+    },
+    {
+      "type": "documentation",
+      "url": "https://docs.symfonium.app/"
+    },
+    {
+      "type": "other",
+      "url": "https://support.symfonium.app/",
+      "label": "Community forum"
+    }
+  ],
+  "installationLink": {
+    "type": "google-play",
+    "url": "https://play.google.com/store/apps/details?id=app.symfonik.music.player"
+  },
+  "installationInstructions": {},
+  "features": {
+    "offline-download": true,
+    "gapless-playback": true,
+    "lyrics": true,
+    "chromecast": true,
+    "dlna": true,
+    "android-auto": true,
+    "multi-server": true
+  },
+  "relatedPlugins": [],
+  "aiUsage": "unknown",
+  "logo": "https://jellyfindex.com/_astro/logo.CKl04QoR_Z19bu5m.svg",
+  "previewImages": [
+    {
+      "image": "https://jellyfindex.com/_astro/home.FY6l4-t0_11rzsu.webp",
+      "title": "Home"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/library.C3fpUJvK_u0YTx.webp",
+      "title": "Library"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/now-playing.BLxj4IsF_Z1oM2I3.webp",
+      "title": "Now playing"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/lyrics.jOyeGJbE_fFdBs.webp",
+      "title": "Synced lyrics"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/equalizer.DVTwp3Ic_lFfOa.webp",
+      "title": "Parametric equalizer"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/android-tv.C3ZLVrhL_ZBm5kD.webp",
+      "title": "Android TV",
+      "platform": "androidtv"
+    },
+    {
+      "image": "https://jellyfindex.com/_astro/wear-os.DIkBCCAk_ZuFcIM.webp",
+      "title": "Wear OS",
+      "platform": "wearos"
+    }
+  ],
+  "repoStats": null
+}

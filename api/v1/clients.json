@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T08:57:15.304Z",
-  "count": 26,
+  "generatedAt": "2026-12-18T14:32:17.251Z",
+  "count": 30,
   "clients": [
     {
       "id": "afinity",
@@ -170,6 +170,98 @@
         "lastActivity": "2026-12-17T02:05:07Z",
         "isArchived": false
       }
+    },
+    {
+      "id": "feishin",
+      "url": "https://jellyfindex.com/clients/feishin",
+      "name": "Feishin",
+      "developerName": "jeffvli",
+      "developerGithub": "jeffvli",
+      "dateAdded": "2026-12-18T00:00:00.000Z",
+      "dateCreated": "2022-07-25T00:00:00.000Z",
+      "submittedBy": "KartoffelChipss",
+      "openSource": true,
+      "license": {
+        "name": "GPL-3.0",
+        "url": "https://github.com/jeffvli/feishin/blob/development/LICENSE"
+      },
+      "shortDescription": "A modern, open-source desktop and web music player for Jellyfin, Navidrome and OpenSubsonic servers, with an mpv playback backend and synced lyrics.",
+      "description": "Feishin is a free, open-source music player for self-hosted music servers. It is a rewrite of Sonixd and runs as a desktop app on Windows, macOS and Linux, or in the browser as a web app you can use from the hosted version or run yourself with Docker.\n\nFeishin is built for large libraries: you browse by album, artist, track, genre and playlist in a modern interface, with a full-screen player and a home page that surfaces what you play most. The desktop app can play through mpv for high-quality audio, or through the built-in web player.\n\n## Features\n\n- **mpv or web playback:** The desktop app can use mpv as its audio backend. The web version uses the browser player.\n- **Lyrics:** Synced and unsynced lyrics, with built-in lyrics fetching on desktop.\n- **Scrobbling:** Reports what you play back to your server.\n- **Multiple servers:** Add and switch between several servers.\n- **Custom themes:** Load your own themes on the desktop app.\n- **Self-hostable web app:** Run the web version with Docker and optionally lock it to your own server.\n\n## Compatibility\n\nWorks with Jellyfin, Navidrome and OpenSubsonic-compatible servers. Smart playlist editing is only available for Navidrome.",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "official": false,
+      "beta": false,
+      "abandoned": false,
+      "ignoreAbandonedCheck": false,
+      "pricing": "free",
+      "music": "main",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/jeffvli/feishin"
+        },
+        {
+          "type": "website",
+          "url": "https://feishin.vercel.app",
+          "label": "Hosted web app"
+        },
+        {
+          "type": "flathub",
+          "url": "https://flathub.org/en/apps/org.jeffvli.feishin"
+        },
+        {
+          "type": "aur",
+          "url": "https://aur.archlinux.org/packages/feishin-bin"
+        },
+        {
+          "type": "translations",
+          "url": "https://hosted.weblate.org/projects/feishin/"
+        },
+        {
+          "type": "discord",
+          "url": "https://discord.gg/FVKpcMDy5f"
+        }
+      ],
+      "installationLink": {
+        "type": "github",
+        "url": "https://github.com/jeffvli/feishin/releases/latest"
+      },
+      "installationInstructions": {
+        "linux": "Install Feishin from [Flathub](https://flathub.org/en/apps/org.jeffvli.feishin), or download the AppImage, `.deb` or `.tar.xz` from the [latest release](https://github.com/jeffvli/feishin/releases/latest). Arch users can install `feishin-bin` from the [AUR](https://aur.archlinux.org/packages/feishin-bin).\n\nTo use the mpv backend, install mpv from your package manager and set its path in Feishin on first launch.",
+        "macos": "1. Download the `.dmg` for your Mac (Apple silicon `arm64` or Intel `x64`) from the [latest release](https://github.com/jeffvli/feishin/releases/latest).\n2. On macOS 12 or later, you may need to [remove the app from quarantine](https://github.com/jeffvli/feishin/issues/104#issuecomment-1553914730) before it opens.\n3. For media keys to work, allow Feishin as a Trusted Accessibility Client when prompted, then restart the app.",
+        "web": "Use the hosted version at [feishin.vercel.app](https://feishin.vercel.app), or run it yourself with Docker:\n\n```bash\ndocker run --name feishin -p 9180:9180 ghcr.io/jeffvli/feishin:latest\n```\n\nSet `SERVER_TYPE=jellyfin`, `SERVER_NAME` and `SERVER_URL` (plus `SERVER_LOCK=true`) to pre-configure and lock the server. See the [README](https://github.com/jeffvli/feishin#web-and-docker) for all options."
+      },
+      "features": {
+        "gapless-playback": true,
+        "lyrics": true,
+        "multi-server": true
+      },
+      "relatedPlugins": [],
+      "aiUsage": "unknown",
+      "logo": "https://jellyfindex.com/_astro/logo.DBfLev9d_ZdH39a.webp",
+      "previewImages": [
+        {
+          "image": "https://jellyfindex.com/_astro/home.DdWv7WG5_aKXJt.webp",
+          "title": "Home"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/album_detail.6rL2sRJb_Z1C190O.webp",
+          "title": "Album"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/album_artist_detail.B85OpZ90_Z1Y96vC.webp",
+          "title": "Artist"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/full_screen_player.BVgSn2Bv_Z1f1uiQ.webp",
+          "title": "Full-screen player"
+        }
+      ],
+      "repoStats": null
     },
     {
       "id": "finamp",
@@ -454,6 +546,116 @@
         {
           "image": "https://jellyfindex.com/_astro/3.cRWpW-NP_ZsXrT3.webp",
           "title": "Now playing"
+        }
+      ],
+      "repoStats": null
+    },
+    {
+      "id": "jellify",
+      "url": "https://jellyfindex.com/clients/jellify",
+      "name": "Jellify",
+      "developerName": "Jellify Music",
+      "developerGithub": "Jellify-Music",
+      "dateAdded": "2026-12-18T00:00:00.000Z",
+      "dateCreated": "2024-08-09T00:00:00.000Z",
+      "submittedBy": "KartoffelChipss",
+      "openSource": true,
+      "license": {
+        "name": "MIT",
+        "url": "https://github.com/Jellify-Music/App/blob/main/LICENSE"
+      },
+      "shortDescription": "A free, open-source Jellyfin music player for iOS and Android with a familiar streaming-app design, offline playback, gapless playback, Instant Mixes, CarPlay and Android Auto.",
+      "description": "Jellify is a free, open-source music player for Jellyfin on iOS and Android, built with React Native. It puts your library's artwork front and center, with an interface that feels instantly familiar if you have used the big streaming apps.\n\nBeyond browsing your library, Jellify helps you discover music you already own: it uses Jellyfin's Instant Mix and suggestions to surface similar artists and items, and gives you quick access to recently played tracks, artists and playlists from the home screen.\n\n## Features\n\n- **Offline playback:** Download music and manage storage from within the app.\n- **Gapless playback** between tracks.\n- **Discovery:** Similar artists and Jellyfin Instant Mixes.\n- **Playlists:** Create, edit and reorder playlists.\n- **CarPlay and Android Auto** support.\n- **Google Cast** support (early stage).\n- **Quick Connect** login and switching between music libraries.\n- **Playback reporting:** Reports plays to Jellyfin, including the Last.fm plugin.\n- **Light and dark modes** with different theme colors.\n- **Over-the-air updates:** Small app updates are applied automatically.\n\n## Compatibility\n\nRequires a Jellyfin server. Metrics and error reporting are opt-in.",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "official": false,
+      "beta": false,
+      "abandoned": false,
+      "ignoreAbandonedCheck": false,
+      "pricing": "free",
+      "music": "main",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/Jellify-Music/App"
+        },
+        {
+          "type": "website",
+          "url": "https://jellify.app"
+        },
+        {
+          "type": "app-store",
+          "url": "https://apps.apple.com/us/app/jellify/id6736884612"
+        },
+        {
+          "type": "google-play",
+          "url": "https://play.google.com/store/apps/details?id=com.cosmonautical.jellify"
+        },
+        {
+          "type": "discord",
+          "url": "https://discord.gg/yf8fBatktn"
+        },
+        {
+          "type": "donation",
+          "url": "https://github.com/sponsors/anultravioletaurora",
+          "label": "GitHub Sponsors"
+        },
+        {
+          "type": "donation",
+          "url": "https://patreon.com/anultravioletaurora",
+          "label": "Patreon"
+        },
+        {
+          "type": "donation",
+          "url": "https://ko-fi.com/jellify",
+          "label": "Ko-fi"
+        }
+      ],
+      "installationInstructions": {
+        "android": "Install Jellify from [Google Play](https://play.google.com/store/apps/details?id=com.cosmonautical.jellify), or download an APK from the [latest release](https://github.com/Jellify-Music/App/releases/latest). A `foss` APK build is also available there.\n\nTo get updates automatically, add `https://github.com/Jellify-Music/App` as an app in [Obtainium](https://github.com/ImranR98/Obtainium).",
+        "ios": "Install Jellify from the [App Store](https://apps.apple.com/us/app/jellify/id6736884612), or join the [TestFlight beta](https://testflight.apple.com/join/etVSc7ZQ).\n\nYou can also sideload the `.ipa` from the [latest release](https://github.com/Jellify-Music/App/releases/latest) with [AltStore](https://altstore.io) or a similar tool."
+      },
+      "features": {
+        "offline-download": true,
+        "gapless-playback": true,
+        "chromecast": true,
+        "android-auto": true,
+        "carplay": true,
+        "quick-connect": true
+      },
+      "relatedPlugins": [],
+      "aiUsage": "unknown",
+      "logo": "https://jellyfindex.com/_astro/logo.BYEXQxii_ZsQP9S.svg",
+      "previewImages": [
+        {
+          "image": "https://jellyfindex.com/_astro/home.DJ85N5Xi_Z11lyAa.webp",
+          "title": "Home"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/library.BGCQ7RPd_Z2pHaBb.webp",
+          "title": "Library"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/artist.BVEA7GVh_2snTqE.webp",
+          "title": "Artist"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/album.DOkhhr81_1U9zUC.webp",
+          "title": "Album"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/player.C3f-Kwbz_8XQmC.webp",
+          "title": "Player"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/player_queue.DAijR-Be_1XUrcT.webp",
+          "title": "Queue"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/search.B8ib2Nmc_Z18Cqfa.webp",
+          "title": "Search"
         }
       ],
       "repoStats": null
@@ -1334,6 +1536,90 @@
       "repoStats": null
     },
     {
+      "id": "manet",
+      "url": "https://jellyfindex.com/clients/manet",
+      "name": "Manet",
+      "developerName": "Tilo Software",
+      "dateAdded": "2026-12-18T00:00:00.000Z",
+      "dateCreated": "2023-12-18T00:00:00.000Z",
+      "submittedBy": "KartoffelChipss",
+      "openSource": false,
+      "shortDescription": "A native Jellyfin music player for iPhone, iPad and Mac with offline downloads, lyrics, CarPlay, Siri and Shortcuts support.",
+      "description": "Manet is a music player for Jellyfin on iPhone and iPad, built with native iOS technologies so it looks and feels like part of the system. It is made by Tilo Software, a one-person indie studio.\n\nThe app is free to use. An optional Manet+ subscription supports development and unlocks extras, including the Mac app.\n\n## Features\n\n- **Offline playback:** Download music to listen without a connection or to save mobile data.\n- **Lyrics:** Built-in lyrics support (requires Jellyfin 10.9 or later).\n- **CarPlay:** A native CarPlay interface for controlling playback in the car.\n- **Siri:** Play artists, playlists, albums and tracks by voice.\n- **Shortcuts:** Start playback as part of a larger automation.\n- **Gain normalization:** Keeps volume consistent across your library.\n\n### Manet+\n\n- **Mac app:** Use Manet on macOS.\n- **6-band equalizer.**\n- **Toggle music libraries:** Leave libraries out of shuffle, for example seasonal music.\n- **Ignore tracks:** Automatically skip tracks you never want to hear.\n- **Custom app icons.**\n\n## Compatibility\n\nRequires a Jellyfin server and iOS 18 or later.",
+      "platforms": [
+        "ios",
+        "macos"
+      ],
+      "mainPlatform": "ios",
+      "official": false,
+      "beta": false,
+      "abandoned": false,
+      "ignoreAbandonedCheck": false,
+      "pricing": "freemium",
+      "music": "main",
+      "links": [
+        {
+          "type": "website",
+          "url": "https://tilosoftware.io/manet"
+        },
+        {
+          "type": "app-store",
+          "url": "https://apps.apple.com/us/app/manet-music/id6470928235"
+        },
+        {
+          "type": "other",
+          "url": "https://tilosoftware.io/manet/releases",
+          "label": "Release notes"
+        },
+        {
+          "type": "other",
+          "url": "https://mastodon.social/@manetmusic",
+          "label": "Mastodon"
+        },
+        {
+          "type": "other",
+          "url": "https://bsky.app/profile/manetapp.bsky.social",
+          "label": "Bluesky"
+        }
+      ],
+      "installationLink": {
+        "type": "app-store",
+        "url": "https://apps.apple.com/us/app/manet-music/id6470928235"
+      },
+      "installationInstructions": {},
+      "features": {
+        "offline-download": true,
+        "lyrics": true,
+        "carplay": true
+      },
+      "relatedPlugins": [],
+      "aiUsage": "unknown",
+      "logo": "https://jellyfindex.com/_astro/logo.Egokxk8H_1uSrlU.webp",
+      "previewImages": [
+        {
+          "image": "https://jellyfindex.com/_astro/home.CvejVroy_8xB0Q.webp",
+          "title": "Home",
+          "platform": "ios"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/album.BfZpZ_65_3FHDO.webp",
+          "title": "Album",
+          "platform": "ios"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/player.BUvWY5hp_rV6Nr.webp",
+          "title": "Player",
+          "platform": "ios"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/macos.CafWRugV_1gpDNz.webp",
+          "title": "Mac app",
+          "platform": "macos"
+        }
+      ],
+      "repoStats": null
+    },
+    {
       "id": "moonfin",
       "url": "https://jellyfindex.com/clients/moonfin",
       "name": "Moonfin",
@@ -1971,6 +2257,98 @@
         "lastActivity": "2026-12-14T16:14:19Z",
         "isArchived": false
       }
+    },
+    {
+      "id": "symfonium",
+      "url": "https://jellyfindex.com/clients/symfonium",
+      "name": "Symfonium",
+      "developerName": "Tolriq",
+      "dateAdded": "2026-12-18T00:00:00.000Z",
+      "submittedBy": "KartoffelChipss",
+      "openSource": false,
+      "shortDescription": "A polished Android music player for Jellyfin and other servers, with offline caching, gapless playback, a Hi-Res DSP and equalizer, casting, and Android Auto, TV and Wear OS support.",
+      "description": "Symfonium is a music player for Android that plays your own collection from Jellyfin and many other sources. It combines several servers and cloud or local storage into one library, and is known for its depth of customization and audio features.\n\nIt runs on Android phones and tablets, Android TV, Wear OS and Android Auto. Symfonium is closed source and paid: you can try every feature for free, then unlock it with a one-time purchase. There are no ads or subscriptions.\n\n## Features\n\n- **Offline caching:** Download playlists and favorites, with an automatic rolling cache.\n- **Gapless playback** and smart fades between tracks.\n- **Lyrics:** Embedded and word-synced lyrics.\n- **Hi-Res audio:** Hi-Res DSP with a parametric or graphic equalizer, AutoEQ import, ReplayGain, DSD playback and USB DAC exclusive mode.\n- **Casting:** Chromecast (with transcoding), UPnP/DLNA, Sonos and Kodi.\n- **Smart playlists and mixes:** Personal mixes and automatically generated queues.\n- **Audiobooks:** Chapters, playback speed and progress tracking.\n- **Customization:** Configurable home screen, layouts and shareable styles.\n\n## Compatibility\n\nWorks with Jellyfin, Emby, Plex, Subsonic/OpenSubsonic, Navidrome and Audiobookshelf, as well as SMB, WebDAV, local files and several cloud storage providers. Sources can be combined into one library.\n\n## Pricing\n\nFree trial, then a one-time purchase through Google Play. The price varies by country. A license can also be bought outside Google Play for a single device.",
+      "platforms": [
+        "android",
+        "androidtv",
+        "wearos"
+      ],
+      "mainPlatform": "android",
+      "official": false,
+      "beta": false,
+      "abandoned": false,
+      "ignoreAbandonedCheck": false,
+      "pricing": "one-time-purchase",
+      "music": "main",
+      "links": [
+        {
+          "type": "website",
+          "url": "https://symfonium.app/"
+        },
+        {
+          "type": "google-play",
+          "url": "https://play.google.com/store/apps/details?id=app.symfonik.music.player"
+        },
+        {
+          "type": "documentation",
+          "url": "https://docs.symfonium.app/"
+        },
+        {
+          "type": "other",
+          "url": "https://support.symfonium.app/",
+          "label": "Community forum"
+        }
+      ],
+      "installationLink": {
+        "type": "google-play",
+        "url": "https://play.google.com/store/apps/details?id=app.symfonik.music.player"
+      },
+      "installationInstructions": {},
+      "features": {
+        "offline-download": true,
+        "gapless-playback": true,
+        "lyrics": true,
+        "chromecast": true,
+        "dlna": true,
+        "android-auto": true,
+        "multi-server": true
+      },
+      "relatedPlugins": [],
+      "aiUsage": "unknown",
+      "logo": "https://jellyfindex.com/_astro/logo.CKl04QoR_Z19bu5m.svg",
+      "previewImages": [
+        {
+          "image": "https://jellyfindex.com/_astro/home.FY6l4-t0_11rzsu.webp",
+          "title": "Home"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/library.C3fpUJvK_u0YTx.webp",
+          "title": "Library"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/now-playing.BLxj4IsF_Z1oM2I3.webp",
+          "title": "Now playing"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/lyrics.jOyeGJbE_fFdBs.webp",
+          "title": "Synced lyrics"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/equalizer.DVTwp3Ic_lFfOa.webp",
+          "title": "Parametric equalizer"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/android-tv.C3ZLVrhL_ZBm5kD.webp",
+          "title": "Android TV",
+          "platform": "androidtv"
+        },
+        {
+          "image": "https://jellyfindex.com/_astro/wear-os.DIkBCCAk_ZuFcIM.webp",
+          "title": "Wear OS",
+          "platform": "wearos"
+        }
+      ],
+      "repoStats": null
     },
     {
       "id": "wholphin",
