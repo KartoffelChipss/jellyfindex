@@ -1,0 +1,1 @@
+Install Tuvora from [Google Play](https://play.google.com/store/apps/details?id=com.tuvora.mobile), or download the full version from [tuvora.co/apk](https://tuvora.co/apk). Both include Jellyfin support.

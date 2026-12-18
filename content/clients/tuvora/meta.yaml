@@ -1,0 +1,53 @@
+name: Tuvora
+logo: ./logo.webp
+developerName: paradox-kush
+developerGithub: paradox-kush
+dateAdded: 2026-12-18
+dateCreated: 2026-07-01
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: GPL-3.0
+    url: https://github.com/paradox-kush/TuvoraMobile/blob/main/LICENSE
+shortDescription: A free, open-source player for Jellyfin and Emby servers and your own IPTV playlists, on Android, Android TV, Fire TV, Apple devices, Windows and Linux.
+platforms: [android, androidtv, fireos, ios, tvos, macos, windows, linux]
+mainPlatform: androidtv
+pricing: free
+music: none
+installationLink:
+    type: website
+    url: https://tuvora.co
+    label: Downloads
+links:
+    - type: website
+      url: https://tuvora.co
+    - type: github
+      url: https://github.com/paradox-kush/tuvora
+      label: Community hub
+    - type: github
+      url: https://github.com/paradox-kush/TuvoraMobile
+      label: Source (phone & iOS)
+    - type: github
+      url: https://github.com/paradox-kush/TuvoraTV
+      label: Source (TV)
+    - type: github
+      url: https://github.com/paradox-kush/TuvoraDesktop
+      label: Source (desktop)
+    - type: google-play
+      url: https://play.google.com/store/apps/details?id=com.tuvora.mobile
+    - type: documentation
+      url: https://tuvora.co/jellyfin-player
+      label: Jellyfin setup
+    - type: discord
+      url: https://discord.gg/wFu9T2nS8X
+previewImages:
+    - image: ./preview-images/phone-home.webp
+      title: Home (phone)
+      platform: android
+    - image: ./preview-images/tv-sports.webp
+      title: Sports (TV)
+      platform: androidtv
+features:
+    multi-server: true
+    user-profiles: true
+    quick-connect: true
