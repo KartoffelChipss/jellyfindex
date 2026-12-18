@@ -1,0 +1,57 @@
+name: Jellify
+logo: ./logo.svg
+developerName: Jellify Music
+developerGithub: Jellify-Music
+dateAdded: 2026-12-18
+dateCreated: 2024-08-09
+submittedBy: KartoffelChipss
+openSource: true
+license:
+    name: MIT
+    url: https://github.com/Jellify-Music/App/blob/main/LICENSE
+shortDescription: A free, open-source Jellyfin music player for iOS and Android with a familiar streaming-app design, offline playback, gapless playback, Instant Mixes, CarPlay and Android Auto.
+platforms: [ios, android]
+pricing: free
+music: main
+links:
+    - type: github
+      url: https://github.com/Jellify-Music/App
+    - type: website
+      url: https://jellify.app
+    - type: app-store
+      url: https://apps.apple.com/us/app/jellify/id6736884612
+    - type: google-play
+      url: https://play.google.com/store/apps/details?id=com.cosmonautical.jellify
+    - type: discord
+      url: https://discord.gg/yf8fBatktn
+    - type: donation
+      url: https://github.com/sponsors/anultravioletaurora
+      label: GitHub Sponsors
+    - type: donation
+      url: https://patreon.com/anultravioletaurora
+      label: Patreon
+    - type: donation
+      url: https://ko-fi.com/jellify
+      label: Ko-fi
+previewImages:
+    - image: ./preview-images/home.webp
+      title: Home
+    - image: ./preview-images/library.webp
+      title: Library
+    - image: ./preview-images/artist.webp
+      title: Artist
+    - image: ./preview-images/album.webp
+      title: Album
+    - image: ./preview-images/player.webp
+      title: Player
+    - image: ./preview-images/player_queue.webp
+      title: Queue
+    - image: ./preview-images/search.webp
+      title: Search
+features:
+    offline-download: true
+    gapless-playback: true
+    chromecast: true
+    android-auto: true
+    carplay: true
+    quick-connect: true
