@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T22:16:05.303Z",
+  "generatedAt": "2026-12-19T08:44:45.916Z",
   "count": 14,
   "plugins": [
     {
@@ -43,7 +43,7 @@
       "repoStats": {
         "repo": "thatsage/jellyfin-archive-on-delete",
         "stars": 6,
-        "lastActivity": "2026-12-18T04:17:48Z",
+        "lastActivity": "2026-12-18T17:21:29Z",
         "isArchived": false
       }
     },
@@ -85,7 +85,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "IAmParadox27/jellyfin-plugin-file-transformation",
-        "stars": 608,
+        "stars": 609,
         "lastActivity": "2026-09-08T09:02:53Z",
         "isArchived": false
       }
@@ -150,7 +150,7 @@
       ],
       "repoStats": {
         "repo": "IAmParadox27/jellyfin-plugin-home-sections",
-        "stars": 573,
+        "stars": 574,
         "lastActivity": "2026-11-29T19:11:15Z",
         "isArchived": false
       }
@@ -252,7 +252,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "n00bcodr/Jellyfin-JavaScript-Injector",
-        "stars": 196,
+        "stars": 197,
         "lastActivity": "2026-12-06T15:44:22Z",
         "isArchived": false
       }
@@ -337,8 +337,8 @@
       ],
       "repoStats": {
         "repo": "n00bcodr/Jellyfin-Enhanced",
-        "stars": 2149,
-        "lastActivity": "2026-12-14T23:33:06Z",
+        "stars": 2150,
+        "lastActivity": "2026-12-19T05:38:27Z",
         "isArchived": false
       }
     },
@@ -474,7 +474,7 @@
       ],
       "repoStats": {
         "repo": "ranaldsgift/KefinTweaks",
-        "stars": 822,
+        "stars": 823,
         "lastActivity": "2026-10-25T21:30:01Z",
         "isArchived": false
       }
@@ -692,7 +692,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "IAmParadox27/jellyfin-plugin-pages",
-        "stars": 199,
+        "stars": 200,
         "lastActivity": "2026-09-16T09:19:40Z",
         "isArchived": false
       }
