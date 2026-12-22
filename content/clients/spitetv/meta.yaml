@@ -1,0 +1,23 @@
+name: SpiteTV
+logo: ./logo.webp
+developerName: Ethercycle LLC
+dateAdded: 2026-12-22
+submittedBy: t3chnaztea
+openSource: false
+shortDescription: Browse your Jellyfin movies and shows as scheduled channels on Apple TV. Pick a program in the guide or change channels with the remote.
+platforms:
+    - tvos
+mainPlatform: tvos
+pricing: free
+links:
+    - type: website
+      url: https://spitetv.com/
+    - type: app-store
+      url: https://apps.apple.com/app/id6838958021
+installationLink:
+    type: app-store
+    url: https://apps.apple.com/app/id6838958021
+previewImages:
+    - image: ./preview-images/guide.webp
+      title: Apple TV channel guide
+aiUsage: ai-assisted
