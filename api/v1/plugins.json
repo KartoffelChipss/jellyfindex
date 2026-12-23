@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T09:39:23.166Z",
+  "generatedAt": "2026-12-23T09:16:50.853Z",
   "count": 14,
   "plugins": [
     {
@@ -43,7 +43,7 @@
       "repoStats": {
         "repo": "thatsage/jellyfin-archive-on-delete",
         "stars": 7,
-        "lastActivity": "2026-12-21T11:46:50Z",
+        "lastActivity": "2026-12-23T03:44:11Z",
         "isArchived": false
       }
     },
@@ -85,7 +85,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "IAmParadox27/jellyfin-plugin-file-transformation",
-        "stars": 611,
+        "stars": 613,
         "lastActivity": "2026-09-08T09:02:53Z",
         "isArchived": false
       }
@@ -253,7 +253,7 @@
       "repoStats": {
         "repo": "n00bcodr/Jellyfin-JavaScript-Injector",
         "stars": 198,
-        "lastActivity": "2026-12-06T15:44:22Z",
+        "lastActivity": "2026-12-23T04:35:22Z",
         "isArchived": false
       }
     },
@@ -337,8 +337,8 @@
       ],
       "repoStats": {
         "repo": "n00bcodr/Jellyfin-Enhanced",
-        "stars": 2155,
-        "lastActivity": "2026-12-22T03:37:43Z",
+        "stars": 2159,
+        "lastActivity": "2026-12-23T08:47:29Z",
         "isArchived": false
       }
     },
@@ -399,7 +399,7 @@
       "repoStats": {
         "repo": "streamyfin/jellyfin-plugin-streamyfin",
         "stars": 322,
-        "lastActivity": "2026-12-22T09:22:58Z",
+        "lastActivity": "2026-12-23T07:30:25Z",
         "isArchived": false
       }
     },
@@ -596,7 +596,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "Moonfin-Client/Plugin",
-        "stars": 537,
+        "stars": 538,
         "lastActivity": "2026-12-17T19:05:14Z",
         "isArchived": false
       }
@@ -800,8 +800,8 @@
       ],
       "repoStats": {
         "repo": "jyourstone/jellyfin-smartlists-plugin",
-        "stars": 421,
-        "lastActivity": "2026-12-22T00:10:24Z",
+        "stars": 422,
+        "lastActivity": "2026-12-23T00:32:09Z",
         "isArchived": false
       }
     }

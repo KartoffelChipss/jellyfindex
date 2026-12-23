@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T09:39:23.189Z",
+  "generatedAt": "2026-12-23T09:16:50.870Z",
   "count": 15,
   "themes": [
     {
@@ -63,7 +63,7 @@
       ],
       "repoStats": {
         "repo": "AumGupta/abyss-jellyfin",
-        "stars": 920,
+        "stars": 922,
         "lastActivity": "2026-12-20T03:47:29Z",
         "isArchived": false
       }
