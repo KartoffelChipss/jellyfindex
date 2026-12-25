@@ -1,0 +1,39 @@
+name: RetroGuide.TV
+logo: ./logo.webp
+developerName: Adam Hunt
+developerGithub: shikyo13
+dateAdded: '2026-12-21'
+submittedBy: shikyo13
+openSource: true
+license:
+    name: MIT
+    url: https://github.com/shikyo13/RetroGuide.TV/blob/main/LICENSE
+shortDescription: Turn a Jellyfin or Plex library into scheduled TV channels on Apple TV, iPhone and iPad. Create a channel for one series or a mix of favorites without installing a server plug-in.
+platforms:
+    - tvos
+    - ios
+mainPlatform: tvos
+pricing: freemium
+music: none
+links:
+    - type: github
+      url: https://github.com/shikyo13/RetroGuide.TV
+    - type: website
+      url: https://www.retroguide.tv/jellyfin-live-tv/
+    - type: app-store
+      url: https://apps.apple.com/us/app/retroguide-tv/id6816213425
+installationLink:
+    type: app-store
+    url: https://apps.apple.com/us/app/retroguide-tv/id6816213425
+previewImages:
+    - image: ./preview-images/guide.webp
+      title: Program guide on Apple TV
+    - image: ./preview-images/connect.webp
+      title: Connecting to Jellyfin on iPhone
+    - image: ./preview-images/channel.webp
+      title: Choosing shows for a custom channel
+features:
+    direct-play: true
+    quick-connect: true
+    multi-server: true
+    parental-controls: true
