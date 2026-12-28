@@ -1,0 +1,3 @@
+AngelFin matches Jellyfin movies and television episodes to edition-compatible local or community filters. Choose which content categories to mute, skip, or leave unchanged. The plugin sends playback commands at timestamped intervals without changing the original media files.
+
+AngelFin can generate and manage filters locally. The [AngelFin community site](https://angelfin.media) also offers parental content guides that can be browsed independently of Jellyfin. Playback has been tested primarily with Moonfin; client compatibility, timing accuracy and filter coverage vary. AngelFin is under active development, and filtering should not be assumed to be comprehensive.
