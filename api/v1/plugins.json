@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T10:30:57.896Z",
+  "generatedAt": "2026-12-29T10:09:56.361Z",
   "count": 14,
   "plugins": [
     {
@@ -204,7 +204,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "intro-skipper/intro-skipper",
-        "stars": 3036,
+        "stars": 3041,
         "lastActivity": "2026-12-23T13:50:57Z",
         "isArchived": false
       }
@@ -337,8 +337,8 @@
       ],
       "repoStats": {
         "repo": "n00bcodr/Jellyfin-Enhanced",
-        "stars": 2176,
-        "lastActivity": "2026-12-28T10:27:51Z",
+        "stars": 2178,
+        "lastActivity": "2026-12-29T03:48:50Z",
         "isArchived": false
       }
     },
@@ -399,7 +399,7 @@
       "repoStats": {
         "repo": "streamyfin/jellyfin-plugin-streamyfin",
         "stars": 325,
-        "lastActivity": "2026-12-26T19:16:12Z",
+        "lastActivity": "2026-12-29T09:50:04Z",
         "isArchived": false
       }
     },
@@ -474,7 +474,7 @@
       ],
       "repoStats": {
         "repo": "ranaldsgift/KefinTweaks",
-        "stars": 824,
+        "stars": 825,
         "lastActivity": "2026-10-25T21:30:01Z",
         "isArchived": false
       }
@@ -596,7 +596,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "Moonfin-Client/Plugin",
-        "stars": 549,
+        "stars": 550,
         "lastActivity": "2026-12-26T18:36:25Z",
         "isArchived": false
       }
@@ -735,7 +735,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "danieladov/jellyfin-plugin-skin-manager",
-        "stars": 704,
+        "stars": 705,
         "lastActivity": "2026-12-08T22:20:58Z",
         "isArchived": false
       }
@@ -800,7 +800,7 @@
       ],
       "repoStats": {
         "repo": "jyourstone/jellyfin-smartlists-plugin",
-        "stars": 426,
+        "stars": 427,
         "lastActivity": "2026-12-28T00:28:48Z",
         "isArchived": false
       }
