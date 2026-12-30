@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T10:09:56.361Z",
+  "generatedAt": "2026-12-30T10:00:59.788Z",
   "count": 14,
   "plugins": [
     {
@@ -85,7 +85,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "IAmParadox27/jellyfin-plugin-file-transformation",
-        "stars": 616,
+        "stars": 618,
         "lastActivity": "2026-09-08T09:02:53Z",
         "isArchived": false
       }
@@ -204,7 +204,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "intro-skipper/intro-skipper",
-        "stars": 3041,
+        "stars": 3042,
         "lastActivity": "2026-12-23T13:50:57Z",
         "isArchived": false
       }
@@ -252,7 +252,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "n00bcodr/Jellyfin-JavaScript-Injector",
-        "stars": 201,
+        "stars": 202,
         "lastActivity": "2026-12-27T12:09:21Z",
         "isArchived": false
       }
@@ -337,8 +337,8 @@
       ],
       "repoStats": {
         "repo": "n00bcodr/Jellyfin-Enhanced",
-        "stars": 2178,
-        "lastActivity": "2026-12-29T03:48:50Z",
+        "stars": 2182,
+        "lastActivity": "2026-12-30T02:47:05Z",
         "isArchived": false
       }
     },
@@ -399,7 +399,7 @@
       "repoStats": {
         "repo": "streamyfin/jellyfin-plugin-streamyfin",
         "stars": 325,
-        "lastActivity": "2026-12-29T09:50:04Z",
+        "lastActivity": "2026-12-30T09:16:08Z",
         "isArchived": false
       }
     },
@@ -474,7 +474,7 @@
       ],
       "repoStats": {
         "repo": "ranaldsgift/KefinTweaks",
-        "stars": 825,
+        "stars": 828,
         "lastActivity": "2026-10-25T21:30:01Z",
         "isArchived": false
       }
@@ -596,7 +596,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "Moonfin-Client/Plugin",
-        "stars": 550,
+        "stars": 551,
         "lastActivity": "2026-12-26T18:36:25Z",
         "isArchived": false
       }
@@ -735,7 +735,7 @@
       "previewImages": [],
       "repoStats": {
         "repo": "danieladov/jellyfin-plugin-skin-manager",
-        "stars": 705,
+        "stars": 706,
         "lastActivity": "2026-12-08T22:20:58Z",
         "isArchived": false
       }
@@ -800,7 +800,7 @@
       ],
       "repoStats": {
         "repo": "jyourstone/jellyfin-smartlists-plugin",
-        "stars": 427,
+        "stars": 429,
         "lastActivity": "2026-12-28T00:28:48Z",
         "isArchived": false
       }
