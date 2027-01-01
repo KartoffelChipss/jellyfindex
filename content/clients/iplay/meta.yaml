@@ -6,6 +6,7 @@ dateAdded: 2026-12-18
 dateCreated: 2024-03-16
 submittedBy: KartoffelChipss
 openSource: true
+abandoned: true
 license:
     name: GPL-3.0
     url: https://github.com/saltpi/iPlay/blob/main/LICENSE
