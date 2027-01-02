@@ -1,0 +1,26 @@
+name: AngelFin
+logo: ./logo.webp
+developerName: Chris Chiappone
+developerGithub: chiappone
+dateAdded: 2026-12-28
+dateCreated: 2026-11-28
+submittedBy: chiappone
+openSource: true
+license:
+    name: MIT
+    url: https://github.com/chiappone/angelfin-plugin/blob/main/LICENSE
+shortDescription: Mute dialogue or skip scenes during playback using timestamped local and community filters, without editing media files.
+categories:
+    - general
+minimumJellyfinVersion: '12.4.0'
+aiUsage: ai-assisted
+aiDescription: AngelFin development and preparation of this listing were AI-assisted.
+links:
+    - type: github
+      url: https://github.com/chiappone/angelfin-plugin
+    - type: website
+      url: https://angelfin.app
+      label: Plugin website
+    - type: website
+      url: https://angelfin.media
+      label: Community guides
